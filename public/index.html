@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Is It Compiled or Interpreted? Speed Comes From Optimization</title>
-<meta name="description" content="Python, Java, JavaScript, Ruby and PHP all compile before they run. Measured times show optimization, not compilation, decides speed.">
+<meta name="description" content="Is Python, Java, Rust or C# compiled or interpreted? Almost all compile first; measured benchmarks show static or JIT optimization decides speed.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Literata:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
@@ -29,6 +29,11 @@
   label.power { font-size:.9rem; color:var(--muted); margin-left:auto; }
   nav { display:flex; flex-wrap:wrap; gap:1rem; font-size:.95rem; border-bottom:1px solid var(--line); padding-bottom:.75rem; margin-bottom:1.5rem; }
   footer { border-top:1px solid var(--line); margin-top:3rem; padding-top:1rem; font-size:.9rem; color:var(--muted); }
+  table { border-collapse:collapse; width:100%; font-size:.88rem; }
+  th, td { text-align:left; padding:.4rem .5rem; border-bottom:1px solid var(--line); vertical-align:top; }
+  .table-wrap { overflow-x:auto; margin:1rem 0; }
+  .byline { color:var(--muted); font-size:.9rem; }
+  h3 { font-size:1rem; font-family:var(--mono); margin-top:1.5rem; }
   a { color:var(--bar2); }
   h1, h2, nav, .label, .stops, label.power, th, code, pre, .callout { font-family:var(--mono); }
   h1, h2 { color:var(--fg); }
@@ -41,17 +46,17 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="isitcompiled.com">
 <meta property="og:title" content="Is It Compiled or Interpreted? Speed Comes From Optimization">
-<meta property="og:description" content="Python, Java, JavaScript, Ruby and PHP all compile before they run. Measured times show optimization, not compilation, decides speed.">
+<meta property="og:description" content="Is Python, Java, Rust or C# compiled or interpreted? Almost all compile first; measured benchmarks show static or JIT optimization decides speed.">
 <meta property="og:url" content="https://isitcompiled.com/">
 <meta property="og:image" content="https://isitcompiled.com/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Is It Compiled or Interpreted? Speed Comes From Optimization">
-<meta name="twitter:description" content="Python, Java, JavaScript, Ruby and PHP all compile before they run. Measured times show optimization, not compilation, decides speed.">
+<meta name="twitter:description" content="Is Python, Java, Rust or C# compiled or interpreted? Almost all compile first; measured benchmarks show static or JIT optimization decides speed.">
 <meta name="twitter:image" content="https://isitcompiled.com/og.png">
 <script defer type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "805d13da81e2488a9b852d0fa519045f"}'></script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "isitcompiled.com", "url": "https://isitcompiled.com/", "description": "Python, Java, JavaScript, Ruby and PHP all compile before they run. Measured times show optimization, not compilation, decides speed.", "inLanguage": "en", "author": {"@type": "Person", "@id": "https://adamzacharywasserman.com/#person", "name": "Adam Zachary Wasserman", "url": "https://adamzacharywasserman.com", "sameAs": ["https://github.com/adamzwasserman", "https://adamzacharywasserman.com", "https://orcid.org/0009-0002-8865-6583", "https://www.wikidata.org/wiki/Q140256458"]}}, {"@type": "TechArticle", "headline": "Is It Compiled or Interpreted? Speed Comes From Optimization", "description": "Python, Java, JavaScript, Ruby and PHP all compile before they run. Measured times show optimization, not compilation, decides speed.", "url": "https://isitcompiled.com/", "mainEntityOfPage": "https://isitcompiled.com/", "datePublished": "2026-10-05", "dateModified": "2026-10-05", "inLanguage": "en", "author": {"@type": "Person", "@id": "https://adamzacharywasserman.com/#person", "name": "Adam Zachary Wasserman", "url": "https://adamzacharywasserman.com", "sameAs": ["https://github.com/adamzwasserman", "https://adamzacharywasserman.com", "https://orcid.org/0009-0002-8865-6583", "https://www.wikidata.org/wiki/Q140256458"]}, "publisher": {"@type": "Organization", "name": "isitcompiled.com", "url": "https://isitcompiled.com/"}, "image": "https://isitcompiled.com/og.png"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "isitcompiled.com", "url": "https://isitcompiled.com/", "description": "Is Python, Java, Rust or C# compiled or interpreted? Almost all compile first; measured benchmarks show static or JIT optimization decides speed.", "inLanguage": "en", "author": {"@type": "Person", "@id": "https://adamzacharywasserman.com/#person", "name": "Adam Zachary Wasserman", "url": "https://adamzacharywasserman.com", "sameAs": ["https://github.com/adamzwasserman", "https://adamzacharywasserman.com", "https://orcid.org/0009-0002-8865-6583", "https://www.wikidata.org/wiki/Q140256458"]}}, {"@type": "TechArticle", "headline": "Is It Compiled or Interpreted? Speed Comes From Optimization", "description": "Is Python, Java, Rust or C# compiled or interpreted? Almost all compile first; measured benchmarks show static or JIT optimization decides speed.", "url": "https://isitcompiled.com/", "mainEntityOfPage": "https://isitcompiled.com/", "datePublished": "2026-10-05", "dateModified": "2026-12-11", "inLanguage": "en", "author": {"@type": "Person", "@id": "https://adamzacharywasserman.com/#person", "name": "Adam Zachary Wasserman", "url": "https://adamzacharywasserman.com", "sameAs": ["https://github.com/adamzwasserman", "https://adamzacharywasserman.com", "https://orcid.org/0009-0002-8865-6583", "https://www.wikidata.org/wiki/Q140256458"]}, "publisher": {"@type": "Organization", "name": "isitcompiled.com", "url": "https://isitcompiled.com/"}, "image": "https://isitcompiled.com/og.png"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Python compiled or interpreted?", "acceptedAnswer": {"@type": "Answer", "text": "Python is compiled to bytecode first and executed by the Python Virtual Machine (CPython), not interpreted straight from source text. Because CPython disables its JIT by default, it runs slower than JIT-compiled runtimes such as PyPy."}}, {"@type": "Question", "name": "Is Rust compiled or interpreted?", "acceptedAnswer": {"@type": "Answer", "text": "Rust is compiled ahead of time to native machine code by rustc and LLVM, with no virtual machine, no JIT compiler, and no garbage collector. Release builds (cargo build --release) apply full static optimization."}}, {"@type": "Question", "name": "Is C# compiled or interpreted?", "acceptedAnswer": {"@type": "Answer", "text": "C# is compiled in two stages: Roslyn compiles source code to Common Intermediate Language (IL), and the .NET CLR's RyuJIT compiles IL to native machine code at runtime, while NativeAOT can compile ahead of time."}}, {"@type": "Question", "name": "Is Java compiled or interpreted?", "acceptedAnswer": {"@type": "Answer", "text": "Java is compiled twice: javac compiles source code to JVM bytecode ahead of time, and OpenJDK's HotSpot JVM compiles hot bytecode into native machine code with its tiered JIT. In our test, turning on the JIT sped Java up 80x."}}, {"@type": "Question", "name": "Does compiled automatically mean fast?", "acceptedAnswer": {"@type": "Answer", "text": "No. Speed comes from optimization, not compilation alone. In our benchmarks, unoptimized C++ (-O0) took 2,027 ns and Java without JIT (-Xint) took 3,235 ns, both slower than CPython at 1,531 ns."}}]}]}</script>
 </head>
 <body>
 <nav><a href="/">Speed</a><a href="/memory.html">Memory</a><a href="/languages.html">Languages</a><a href="/objections.html">Objections</a><a href="/check-our-work.html">Check our work</a><label class="power"><input type="checkbox" id="power"> Show technical details</label></nav>
@@ -100,10 +105,38 @@
 <div class="row"><div class="label"><span>Plain functions</span><span id="chv"></span></div><div class="track"><div class="fill honest" id="chf"></div></div></div>
 <p class="note" id="csays"></p>
 
+<h2>Compiled vs interpreted: quick comparison</h2>
+<p>People frequently ask &ldquo;is Python compiled or interpreted?&rdquo; alongside Rust, C#, Java, Go, and JavaScript. Almost every mainstream language compiles first; what differs is the compilation target, whether a virtual machine runs bytecode, and when optimization happens.</p>
+<div class="table-wrap">
+<table>
+<tr><th>Language</th><th>Compilation target</th><th>Execution model</th><th>AOT / JIT</th><th>Runtime / VM</th><th>Startup vs peak</th></tr>
+<tr><td><a href="/rust.html">Rust</a></td><td>Native machine code</td><td>AOT (<code>rustc</code> + LLVM)</td><td>AOT only</td><td>None (no GC)</td><td>Instant / C++-class</td></tr>
+<tr><td><a href="/csharp.html">C#</a></td><td>CIL bytecode (or native)</td><td>Roslyn to IL, then RyuJIT</td><td>Tiered JIT + NativeAOT</td><td>.NET CLR (GC)</td><td>Fast / high peak</td></tr>
+<tr><td><a href="/java.html">Java</a></td><td>JVM bytecode (<code>.class</code>)</td><td><code>javac</code> to bytecode, then JIT</td><td>Tiered JIT + GraalVM AOT</td><td>HotSpot JVM (GC)</td><td>Warmup / near-C++</td></tr>
+<tr><td><a href="/python.html">Python</a></td><td>Bytecode (<code>.pyc</code>)</td><td>CPython to bytecode + PVM</td><td>CPython: no; PyPy: JIT</td><td>Python VM (GC)</td><td>Fast / slower CPU</td></tr>
+<tr><td><a href="/go.html">Go</a></td><td>Native machine code</td><td>AOT (<code>gc</code> compiler)</td><td>AOT only</td><td>Go runtime (GC)</td><td>Instant / fast peak</td></tr>
+<tr><td><a href="/javascript.html">JavaScript</a></td><td>Engine bytecode</td><td>Compiled on first call + JIT</td><td>V8 tiered JIT</td><td>JS engine (V8)</td><td>Fast / strong peak</td></tr>
+<tr><td><a href="/cpp.html">C++</a></td><td>Native machine code</td><td>AOT (GCC, Clang, MSVC)</td><td>AOT only</td><td>None (no GC)</td><td>Instant / peak speed</td></tr>
+</table>
+</div>
+<p>Compare all 14 languages: <a href="/rust.html">Rust</a> &middot; <a href="/csharp.html">C#</a> &middot; <a href="/java.html">Java</a> &middot; <a href="/python.html">Python</a> &middot; <a href="/go.html">Go</a> &middot; <a href="/javascript.html">JavaScript</a> &middot; <a href="/languages.html">Full 14-language table</a>.</p>
+
 <h2>Common objections</h2>
 <p>Isn't Python interpreted? Isn't Java interpreted until the JIT starts? <a href="/objections.html">Read the answers</a>, or <a href="/check-our-work.html">check our work</a>.</p>
 
 <p>Optimization is half of the story. <a href="/memory.html">How your data sits in memory</a> decides the other half.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>Is Python compiled or interpreted?</h3>
+<p>Python is compiled to bytecode first and executed by the Python Virtual Machine (CPython), not interpreted straight from source text. Because CPython disables its JIT by default, it runs slower than JIT-compiled runtimes such as PyPy. <a href="/python.html">Read the Python breakdown.</a></p>
+<h3>Is Rust compiled or interpreted?</h3>
+<p>Rust is compiled ahead of time to native machine code by <code>rustc</code> and LLVM, with no virtual machine, no JIT compiler, and no garbage collector. Release builds (<code>cargo build --release</code>) apply full static optimization. <a href="/rust.html">Read the Rust breakdown.</a></p>
+<h3>Is C# compiled or interpreted?</h3>
+<p>C# is compiled in two stages: Roslyn compiles source code to Common Intermediate Language (IL), and the .NET CLR's RyuJIT compiles IL to native machine code at runtime, while NativeAOT can compile ahead of time. <a href="/csharp.html">Read the C# breakdown.</a></p>
+<h3>Is Java compiled or interpreted?</h3>
+<p>Java is compiled twice: <code>javac</code> compiles source code to JVM bytecode ahead of time, and OpenJDK's HotSpot JVM compiles hot bytecode into native machine code with its tiered JIT. In our test, turning on the JIT sped Java up 80x. <a href="/java.html">Read the Java breakdown.</a></p>
+<h3>Does compiled automatically mean fast?</h3>
+<p>No. Speed comes from optimization, not compilation alone. In our benchmarks, unoptimized C++ (<code>-O0</code>) took 2,027 ns and Java without JIT (<code>-Xint</code>) took 3,235 ns, both slower than CPython at 1,531 ns.</p>
 
 <p><strong>What does this mean for your code? Find out here:</strong> <a href="https://honestcode.software">honestcode.software</a></p>
 
@@ -254,7 +287,7 @@ setInterval(() => {
 <footer>
 <p>Is it compiled or interpreted? <a href="/python.html">Python</a> &middot; <a href="/java.html">Java</a> &middot; <a href="/javascript.html">JavaScript</a> &middot; <a href="/typescript.html">TypeScript</a> &middot; <a href="/cpp.html">C++</a> &middot; <a href="/csharp.html">C#</a> &middot; <a href="/go.html">Go language</a> &middot; <a href="/rust.html">Rust</a> &middot; <a href="/kotlin.html">Kotlin</a> &middot; <a href="/swift.html">Swift</a> &middot; <a href="/ruby.html">Ruby</a> &middot; <a href="/php.html">PHP</a> &middot; <a href="/lua.html">Lua</a> &middot; <a href="/perl.html">Perl</a></p>
 <p><a href="/compiled-vs-interpreted.html">Compiled vs interpreted</a> &middot; <a href="/languages.html">All languages</a> &middot; <a href="/objections.html">Objections</a> &middot; <a href="/check-our-work.html">Check our work</a> &middot; <a href="/about.html">About the author</a> &middot; <a href="/privacy.html">Privacy</a></p>
-<p class="byline">By <a href="https://adamzacharywasserman.com/">Adam Zachary Wasserman</a>, author of <a href="https://honestcode.software">Honest Code</a>. Updated <time datetime="2026-10-05">5 October 2026</time>. Every number comes from <a href="/check-our-work.html">code you can rerun</a>.</p>
+<p class="byline">By <a href="https://adamzacharywasserman.com/">Adam Zachary Wasserman</a>, author of <a href="https://honestcode.software">Honest Code</a>. Updated <time datetime="2026-12-11">11 December 2026</time>. Every number comes from <a href="/check-our-work.html">code you can rerun</a>.</p>
 </footer>
 </body>
 </html>

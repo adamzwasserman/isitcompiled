@@ -3,26 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Is Rust Compiled or Interpreted? The Short Answer</title>
-<meta name="description" content="Rust is compiled ahead of time to machine code, through the LLVM compiler backend. It has no virtual machine and no garbage collector.">
+<title>Is Rust Compiled or Interpreted? Machine Code via LLVM</title>
+<meta name="description" content="Rust is compiled ahead of time to native machine code by rustc and LLVM. No virtual machine, no JIT, and no garbage collector; release builds run at -O3.">
 <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
 <meta name="author" content="Adam Zachary Wasserman">
 <link rel="canonical" href="https://isitcompiled.com/rust.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0a0c'/%3E%3Ctext x='4' y='23' font-family='monospace' font-size='18' font-weight='700' fill='%232a9d8f'%3E%3E_%3C/text%3E%3C/svg%3E">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="isitcompiled.com">
-<meta property="og:title" content="Is Rust Compiled or Interpreted? The Short Answer">
-<meta property="og:description" content="Rust is compiled ahead of time to machine code, through the LLVM compiler backend. It has no virtual machine and no garbage collector.">
+<meta property="og:title" content="Is Rust Compiled or Interpreted? Machine Code via LLVM">
+<meta property="og:description" content="Rust is compiled ahead of time to native machine code by rustc and LLVM. No virtual machine, no JIT, and no garbage collector; release builds run at -O3.">
 <meta property="og:url" content="https://isitcompiled.com/rust.html">
 <meta property="og:image" content="https://isitcompiled.com/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Is Rust Compiled or Interpreted? The Short Answer">
-<meta name="twitter:description" content="Rust is compiled ahead of time to machine code, through the LLVM compiler backend. It has no virtual machine and no garbage collector.">
+<meta name="twitter:title" content="Is Rust Compiled or Interpreted? Machine Code via LLVM">
+<meta name="twitter:description" content="Rust is compiled ahead of time to native machine code by rustc and LLVM. No virtual machine, no JIT, and no garbage collector; release builds run at -O3.">
 <meta name="twitter:image" content="https://isitcompiled.com/og.png">
 <script defer type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "805d13da81e2488a9b852d0fa519045f"}'></script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Is Rust Compiled or Interpreted? The Short Answer", "description": "Rust is compiled ahead of time to machine code, through the LLVM compiler backend. It has no virtual machine and no garbage collector.", "url": "https://isitcompiled.com/rust.html", "mainEntityOfPage": "https://isitcompiled.com/rust.html", "datePublished": "2026-10-05", "dateModified": "2026-10-05", "inLanguage": "en", "author": {"@type": "Person", "name": "Adam Zachary Wasserman", "url": "https://honestcode.software", "sameAs": ["https://github.com/adamzwasserman", "https://adamzacharywasserman.com", "https://orcid.org/0009-0002-8865-6583", "https://www.wikidata.org/wiki/Q140256458"]}, "publisher": {"@type": "Organization", "name": "isitcompiled.com", "url": "https://isitcompiled.com/"}, "image": "https://isitcompiled.com/og.png"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Is it compiled?", "item": "https://isitcompiled.com/"}, {"@type": "ListItem", "position": 2, "name": "Is Rust compiled?", "item": "https://isitcompiled.com/rust.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Rust interpreted?", "acceptedAnswer": {"@type": "Answer", "text": "No. Rust is compiled ahead of time to machine code. Miri is an interpreter for checking programs, not for running them."}}, {"@type": "Question", "name": "Does Rust have a garbage collector?", "acceptedAnswer": {"@type": "Answer", "text": "No. Rust frees memory through its ownership rules at compile time."}}, {"@type": "Question", "name": "Why are Rust debug builds slow?", "acceptedAnswer": {"@type": "Answer", "text": "Debug builds turn optimization off. Release builds turn it on."}}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Is Rust Compiled or Interpreted? Machine Code via LLVM", "description": "Rust is compiled ahead of time to native machine code by rustc and LLVM. No virtual machine, no JIT, and no garbage collector; release builds run at -O3.", "url": "https://isitcompiled.com/rust.html", "mainEntityOfPage": "https://isitcompiled.com/rust.html", "datePublished": "2026-10-05", "dateModified": "2026-12-11", "inLanguage": "en", "author": {"@type": "Person", "@id": "https://adamzacharywasserman.com/#person", "name": "Adam Zachary Wasserman", "url": "https://adamzacharywasserman.com", "sameAs": ["https://github.com/adamzwasserman", "https://adamzacharywasserman.com", "https://orcid.org/0009-0002-8865-6583", "https://www.wikidata.org/wiki/Q140256458"]}, "publisher": {"@type": "Organization", "name": "isitcompiled.com", "url": "https://isitcompiled.com/"}, "image": "https://isitcompiled.com/og.png"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Is it compiled?", "item": "https://isitcompiled.com/"}, {"@type": "ListItem", "position": 2, "name": "Is Rust compiled?", "item": "https://isitcompiled.com/rust.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Rust compiled to machine code or bytecode?", "acceptedAnswer": {"@type": "Answer", "text": "Rust compiles ahead of time to native machine code, not bytecode. rustc lowers Rust source through MIR to LLVM IR, and LLVM emits native binaries for the target CPU (or WebAssembly when targeting wasm32)."}}, {"@type": "Question", "name": "Is Rust ever interpreted?", "acceptedAnswer": {"@type": "Answer", "text": "No, not for running programs. Miri is an official interpreter for Rust's MIR intermediate representation, used during testing to catch undefined behavior in unsafe code rather than to execute production software."}}, {"@type": "Question", "name": "Does Rust have a virtual machine or garbage collector?", "acceptedAnswer": {"@type": "Answer", "text": "No. Rust executables run directly on the operating system with no virtual machine and no tracing garbage collector. Memory is freed deterministically at compile time via ownership and borrowing rules."}}, {"@type": "Question", "name": "Why are Rust debug builds slow compared to release builds?", "acceptedAnswer": {"@type": "Answer", "text": "Debug builds (cargo build) default to opt-level 0 for fast compilation and include runtime overflow checks. Release builds (cargo build --release) compile with opt-level 3, enabling LLVM's full static optimizer."}}, {"@type": "Question", "name": "How does Rust compare to C++, Go, and C#?", "acceptedAnswer": {"@type": "Answer", "text": "Like C++ and Go, Rust compiles ahead of time to native machine code, though Go ships a garbage-collected runtime while Rust and C++ do not. Unlike C# and Java, which default to bytecode plus a runtime JIT, Rust completes all optimization before the binary starts."}}]}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Literata:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
@@ -36,7 +36,7 @@
   nav { display:flex; flex-wrap:wrap; gap:1rem; font-size:.95rem; border-bottom:1px solid var(--line); padding-bottom:.75rem; margin-bottom:1.5rem; }
   footer { border-top:1px solid var(--line); margin-top:3rem; padding-top:1rem; font-size:.9rem; color:var(--muted); }
   table { border-collapse:collapse; width:100%; font-size:.95rem; }
-  th, td { text-align:left; padding:.4rem .5rem; border-bottom:1px solid var(--line); }
+  th, td { text-align:left; padding:.4rem .5rem; border-bottom:1px solid var(--line); vertical-align:top; }
   td.n, th.n { text-align:right; }
   h1, h2, nav, .label, .stops, label.power, th, code, pre, .callout { font-family:var(--mono); }
   h1, h2 { color:var(--fg); }
@@ -50,25 +50,38 @@
 <nav><a href="/">Speed</a><a href="/memory.html">Memory</a><a href="/languages.html">Languages</a><a href="/objections.html">Objections</a><a href="/check-our-work.html">Check our work</a></nav>
 <main>
 <h1>Is Rust compiled or interpreted?</h1>
-<p class="answer">Rust is compiled ahead of time to machine code, through the LLVM compiler backend. It has no virtual machine and no garbage collector.</p>
+<p class="answer">Rust is a compiled language, not an interpreted one. The standard compiler, <code>rustc</code>, checks ownership and borrowing rules and uses the LLVM backend to compile source code ahead of time into native machine code. Rust has no virtual machine, no JIT compiler, and no garbage collector; <code>cargo build --release</code> enables full static optimization.</p>
+<h2>Rust execution model at a glance</h2>
+<table>
+<tr><th>Property</th><th>Rust (<code>rustc</code> + LLVM)</th></tr>
+<tr><td>Compilation target</td><td>Native machine code (ELF, Mach-O, PE; optional WebAssembly via <code>wasm32</code>)</td></tr>
+<tr><td>Execution model</td><td>Ahead-of-time (AOT) compiled through MIR and LLVM IR (optional Cranelift backend for fast debug builds)</td></tr>
+<tr><td>AOT / JIT support</td><td>AOT only; no runtime JIT compiler</td></tr>
+<tr><td>Runtime / VM</td><td>None (no VM, no tracing garbage collector; minimal startup runtime)</td></tr>
+<tr><td>Typical startup vs peak speed</td><td>Near-instant startup; C/C++-class peak speed in <code>--release</code> (<code>opt-level = 3</code>)</td></tr>
+</table>
 <h2>How it runs your code</h2>
-<p>The Rust compiler, rustc, checks ownership and borrowing rules, then LLVM turns the program into machine code. Debug builds use no optimization. Release builds, made with <code>cargo build --release</code>, use optimization level 3 by default. Miri, an interpreter for Rust, exists to detect undefined behavior, and nobody uses it to run production programs.</p>
-<h2>Does that make Rust slow?</h2>
-<p>Rust's speed comes from ahead-of-time optimization, like C++, and from having no garbage collector. A debug build can run far slower than a release build, so always time a release build.</p>
+<p>The Rust compiler, <code>rustc</code>, parses source code, lowers it to HIR and MIR to verify ownership, lifetimes, and borrowing rules, and then hands LLVM IR to LLVM to emit optimized native machine code. Debug builds (<code>cargo build</code>) leave optimization off for faster iteration. Release builds (<code>cargo build --release</code>) compile with optimization level 3 by default. Miri, an interpreter for Rust's MIR, exists to detect undefined behavior in unsafe code during testing and is not used to run production programs.</p>
+<h2>Does that make Rust fast?</h2>
+<p>Rust's speed comes from ahead-of-time static optimization in LLVM, predictable memory layout, and the absence of a garbage collector. Because debug builds run with <code>opt-level = 0</code> and runtime overflow checks, they can be an order of magnitude slower than release builds—always benchmark <code>--release</code>.</p>
 <h2>Questions</h2>
-<h3>Is Rust interpreted?</h3>
-<p>No. Rust is compiled ahead of time to machine code. Miri is an interpreter for checking programs, not for running them.</p>
-<h3>Does Rust have a garbage collector?</h3>
-<p>No. Rust frees memory through its ownership rules at compile time.</p>
-<h3>Why are Rust debug builds slow?</h3>
-<p>Debug builds turn optimization off. Release builds turn it on.</p>
-<h2>Related</h2>
-<p><a href="/cpp.html">Is C++ compiled?</a> &middot; <a href="/go.html">Is Go compiled?</a> &middot; <a href="/swift.html">Is Swift compiled?</a> &middot; <a href="/compiled-vs-interpreted.html">Compiled vs interpreted</a> &middot; <a href="/">Why optimization decides speed</a></p>
+<h3>Is Rust compiled to machine code or bytecode?</h3>
+<p>Rust compiles ahead of time to native machine code, not bytecode. <code>rustc</code> lowers Rust source through MIR to LLVM IR, and LLVM emits native binaries for the target CPU (or WebAssembly when targeting <code>wasm32</code>).</p>
+<h3>Is Rust ever interpreted?</h3>
+<p>No, not for running programs. Miri is an official interpreter for Rust's MIR intermediate representation, used during testing to catch undefined behavior in unsafe code rather than to execute production software.</p>
+<h3>Does Rust have a virtual machine or garbage collector?</h3>
+<p>No. Rust executables run directly on the operating system with no virtual machine and no tracing garbage collector. Memory is freed deterministically at compile time via ownership and borrowing rules.</p>
+<h3>Why are Rust debug builds slow compared to release builds?</h3>
+<p>Debug builds (<code>cargo build</code>) default to <code>opt-level = 0</code> for fast compilation and include runtime overflow checks. Release builds (<code>cargo build --release</code>) compile with <code>opt-level = 3</code>, enabling LLVM's full static optimizer.</p>
+<h3>How does Rust compare to C++, Go, and C#?</h3>
+<p>Like <a href="/cpp.html">C++</a> and <a href="/go.html">Go</a>, Rust compiles ahead of time to native machine code, though Go ships a garbage-collected runtime while Rust and C++ do not. Unlike <a href="/csharp.html">C#</a> and <a href="/java.html">Java</a>, which default to bytecode plus a runtime JIT, Rust completes all optimization before the binary starts.</p>
+<h2>Compare with other languages</h2>
+<p>Compare with <a href="/cpp.html">C++</a> &middot; <a href="/go.html">Go</a> &middot; <a href="/csharp.html">C#</a> &middot; <a href="/java.html">Java</a> &middot; <a href="/python.html">Python</a> &middot; <a href="/javascript.html">JavaScript</a> &middot; <a href="/swift.html">Swift</a> &middot; <a href="/compiled-vs-interpreted.html">Compiled vs interpreted</a> &middot; <a href="/">Why optimization decides speed</a></p>
 </main>
 <footer>
 <p>Is it compiled or interpreted? <a href="/python.html">Python</a> &middot; <a href="/java.html">Java</a> &middot; <a href="/javascript.html">JavaScript</a> &middot; <a href="/typescript.html">TypeScript</a> &middot; <a href="/cpp.html">C++</a> &middot; <a href="/csharp.html">C#</a> &middot; <a href="/go.html">Go language</a> &middot; <a href="/rust.html">Rust</a> &middot; <a href="/kotlin.html">Kotlin</a> &middot; <a href="/swift.html">Swift</a> &middot; <a href="/ruby.html">Ruby</a> &middot; <a href="/php.html">PHP</a> &middot; <a href="/lua.html">Lua</a> &middot; <a href="/perl.html">Perl</a></p>
-<p><a href="/compiled-vs-interpreted.html">Compiled vs interpreted</a> &middot; <a href="/languages.html">All languages</a> &middot; <a href="/objections.html">Objections</a> &middot; <a href="/check-our-work.html">Check our work</a> &middot; <a href="/about.html">About the author</a></p>
-<p class="byline">By Adam Zachary Wasserman, author of <a href="https://honestcode.software">Honest Code</a>. Updated <time datetime="2026-10-05">5 October 2026</time>. Every number comes from <a href="/check-our-work.html">code you can rerun</a>.</p>
+<p><a href="/compiled-vs-interpreted.html">Compiled vs interpreted</a> &middot; <a href="/languages.html">All languages</a> &middot; <a href="/objections.html">Objections</a> &middot; <a href="/check-our-work.html">Check our work</a> &middot; <a href="/about.html">About the author</a> &middot; <a href="/privacy.html">Privacy</a></p>
+<p class="byline">By <a href="https://adamzacharywasserman.com/">Adam Zachary Wasserman</a>, author of <a href="https://honestcode.software">Honest Code</a>. Updated <time datetime="2026-12-11">11 December 2026</time>. Every number comes from <a href="/check-our-work.html">code you can rerun</a>.</p>
 </footer>
 </body>
 </html>

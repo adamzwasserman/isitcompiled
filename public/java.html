@@ -3,26 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Is Java Compiled or Interpreted? The Short Answer</title>
-<meta name="description" content="Java is both: the compiler javac turns source into bytecode before the program runs, and the JVM compiles hot bytecode into machine code while the program...">
+<title>Is Java Compiled or Interpreted? javac, JVM &amp; HotSpot</title>
+<meta name="description" content="Java compiles twice: javac compiles source to bytecode, and the HotSpot JVM JIT compiles hot methods to machine code. Benchmarks show 80x JIT speedup.">
 <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
 <meta name="author" content="Adam Zachary Wasserman">
 <link rel="canonical" href="https://isitcompiled.com/java.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0a0c'/%3E%3Ctext x='4' y='23' font-family='monospace' font-size='18' font-weight='700' fill='%232a9d8f'%3E%3E_%3C/text%3E%3C/svg%3E">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="isitcompiled.com">
-<meta property="og:title" content="Is Java Compiled or Interpreted? The Short Answer">
-<meta property="og:description" content="Java is both: the compiler javac turns source into bytecode before the program runs, and the JVM compiles hot bytecode into machine code while the program...">
+<meta property="og:title" content="Is Java Compiled or Interpreted? javac, JVM &amp; HotSpot">
+<meta property="og:description" content="Java compiles twice: javac compiles source to bytecode, and the HotSpot JVM JIT compiles hot methods to machine code. Benchmarks show 80x JIT speedup.">
 <meta property="og:url" content="https://isitcompiled.com/java.html">
 <meta property="og:image" content="https://isitcompiled.com/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Is Java Compiled or Interpreted? The Short Answer">
-<meta name="twitter:description" content="Java is both: the compiler javac turns source into bytecode before the program runs, and the JVM compiles hot bytecode into machine code while the program...">
+<meta name="twitter:title" content="Is Java Compiled or Interpreted? javac, JVM &amp; HotSpot">
+<meta name="twitter:description" content="Java compiles twice: javac compiles source to bytecode, and the HotSpot JVM JIT compiles hot methods to machine code. Benchmarks show 80x JIT speedup.">
 <meta name="twitter:image" content="https://isitcompiled.com/og.png">
 <script defer type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "805d13da81e2488a9b852d0fa519045f"}'></script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Is Java Compiled or Interpreted? The Short Answer", "description": "Java is both: the compiler javac turns source into bytecode before the program runs, and the JVM compiles hot bytecode into machine code while the program...", "url": "https://isitcompiled.com/java.html", "mainEntityOfPage": "https://isitcompiled.com/java.html", "datePublished": "2026-10-05", "dateModified": "2026-10-05", "inLanguage": "en", "author": {"@type": "Person", "name": "Adam Zachary Wasserman", "url": "https://honestcode.software", "sameAs": ["https://github.com/adamzwasserman", "https://adamzacharywasserman.com", "https://orcid.org/0009-0002-8865-6583", "https://www.wikidata.org/wiki/Q140256458"]}, "publisher": {"@type": "Organization", "name": "isitcompiled.com", "url": "https://isitcompiled.com/"}, "image": "https://isitcompiled.com/og.png"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Is it compiled?", "item": "https://isitcompiled.com/"}, {"@type": "ListItem", "position": 2, "name": "Is Java compiled?", "item": "https://isitcompiled.com/java.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Java an interpreted language?", "acceptedAnswer": {"@type": "Answer", "text": "Not as a whole. javac compiles source to bytecode, and the JVM compiles hot bytecode to machine code. With the JIT off, using the -Xint flag, the JVM runs bytecode without making machine code."}}, {"@type": "Question", "name": "Does Java compile to machine code?", "acceptedAnswer": {"@type": "Answer", "text": "javac produces bytecode. The JVM compiles hot bytecode to machine code with its JIT. GraalVM Native Image can also compile a Java program ahead of time into a native executable."}}, {"@type": "Question", "name": "Why is Java fast if it runs on a virtual machine?", "acceptedAnswer": {"@type": "Answer", "text": "Because of the JIT. In our test the full JIT took the class version of the program from 3,235 ns to 40 ns per call."}}, {"@type": "Question", "name": "What is the JVM?", "acceptedAnswer": {"@type": "Answer", "text": "The Java Virtual Machine runs bytecode. HotSpot is the JVM in OpenJDK, and it includes the JIT compilers."}}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Is Java Compiled or Interpreted? javac, JVM & HotSpot", "description": "Java compiles twice: javac compiles source to bytecode, and the HotSpot JVM JIT compiles hot methods to machine code. Benchmarks show 80x JIT speedup.", "url": "https://isitcompiled.com/java.html", "mainEntityOfPage": "https://isitcompiled.com/java.html", "datePublished": "2026-10-05", "dateModified": "2026-12-11", "inLanguage": "en", "author": {"@type": "Person", "@id": "https://adamzacharywasserman.com/#person", "name": "Adam Zachary Wasserman", "url": "https://adamzacharywasserman.com", "sameAs": ["https://github.com/adamzwasserman", "https://adamzacharywasserman.com", "https://orcid.org/0009-0002-8865-6583", "https://www.wikidata.org/wiki/Q140256458"]}, "publisher": {"@type": "Organization", "name": "isitcompiled.com", "url": "https://isitcompiled.com/"}, "image": "https://isitcompiled.com/og.png"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Is it compiled?", "item": "https://isitcompiled.com/"}, {"@type": "ListItem", "position": 2, "name": "Is Java compiled?", "item": "https://isitcompiled.com/java.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Java compiled or interpreted?", "acceptedAnswer": {"@type": "Answer", "text": "Java is compiled in two stages, not purely interpreted. javac compiles source code into JVM bytecode ahead of time, and the HotSpot JVM executes that bytecode while its tiered JIT compilers translate frequently called methods into native machine code."}}, {"@type": "Question", "name": "Does Java compile to machine code?", "acceptedAnswer": {"@type": "Answer", "text": "javac outputs JVM bytecode rather than CPU instructions, but HotSpot's JIT compiles hot bytecode into native machine code at runtime. GraalVM Native Image can also compile a Java program ahead of time into a standalone native executable."}}, {"@type": "Question", "name": "Why is Java fast if it runs on a virtual machine?", "acceptedAnswer": {"@type": "Answer", "text": "Because HotSpot's optimizing JIT compiles hot methods to machine code and performs escape analysis and inlining. In our JMH benchmark, the full JIT dropped the class-code runtime from 3,235 ns (-Xint) to 40 ns per call."}}, {"@type": "Question", "name": "What is the JVM?", "acceptedAnswer": {"@type": "Answer", "text": "The Java Virtual Machine executes JVM bytecode, manages memory and garbage collection, and hosts the JIT compilers. HotSpot is the standard JVM shipped in OpenJDK."}}]}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Literata:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
@@ -36,7 +36,7 @@
   nav { display:flex; flex-wrap:wrap; gap:1rem; font-size:.95rem; border-bottom:1px solid var(--line); padding-bottom:.75rem; margin-bottom:1.5rem; }
   footer { border-top:1px solid var(--line); margin-top:3rem; padding-top:1rem; font-size:.9rem; color:var(--muted); }
   table { border-collapse:collapse; width:100%; font-size:.95rem; }
-  th, td { text-align:left; padding:.4rem .5rem; border-bottom:1px solid var(--line); }
+  th, td { text-align:left; padding:.4rem .5rem; border-bottom:1px solid var(--line); vertical-align:top; }
   td.n, th.n { text-align:right; }
   h1, h2, nav, .label, .stops, label.power, th, code, pre, .callout { font-family:var(--mono); }
   h1, h2 { color:var(--fg); }
@@ -50,9 +50,18 @@
 <nav><a href="/">Speed</a><a href="/memory.html">Memory</a><a href="/languages.html">Languages</a><a href="/objections.html">Objections</a><a href="/check-our-work.html">Check our work</a></nav>
 <main>
 <h1>Is Java compiled or interpreted?</h1>
-<p class="answer">Java is both: the compiler javac turns source into bytecode before the program runs, and the JVM compiles hot bytecode into machine code while the program runs.</p>
+<p class="answer">Java is both statically compiled and JIT-compiled, not purely interpreted. First, <code>javac</code> compiles <code>.java</code> source files ahead of time into platform-independent JVM bytecode (<code>.class</code> files). At runtime, the Java Virtual Machine (HotSpot in OpenJDK) starts executing that bytecode and uses its tiered JIT compilers (C1 and C2) to compile hot methods into native machine code.</p>
+<h2>Java execution model at a glance</h2>
+<table>
+<tr><th>Property</th><th>Java (<code>javac</code> + OpenJDK HotSpot JVM)</th></tr>
+<tr><td>Compilation target</td><td>JVM bytecode (<code>.class</code> / <code>.jar</code> files), or native binary via GraalVM Native Image</td></tr>
+<tr><td>Execution model</td><td>Two-stage: <code>javac</code> compiles to bytecode ahead of time; JVM executes bytecode and JIT-compiles hot paths</td></tr>
+<tr><td>AOT / JIT support</td><td>Tiered JIT (HotSpot C1 + C2) by default; GraalVM Native Image offers full AOT compilation</td></tr>
+<tr><td>Runtime / VM</td><td>Java Virtual Machine (OpenJDK HotSpot) with generational garbage collection</td></tr>
+<tr><td>Typical startup vs peak speed</td><td>Moderate warmup latency; near-C++ peak speed (40 ns class / 23 ns functions vs 3,235 ns with <code>-Xint</code>)</td></tr>
+</table>
 <h2>How it runs your code</h2>
-<p>javac does almost no optimizing. The JVM starts the program on the bytecode and watches which methods run often. It compiles those methods into machine code with a JIT compiler. HotSpot, the JVM in OpenJDK, has two JIT compilers, a first tier and a second tier, and the default uses both. With the JIT off, the JVM never makes machine code.</p>
+<p><code>javac</code> does almost no optimizing. The JVM starts the program on the bytecode and watches which methods run often. It compiles those methods into machine code with a JIT compiler. HotSpot, the JVM in OpenJDK, has two JIT compilers, a first tier (C1) and a second tier (C2), and the default uses both. With the JIT off (<code>-Xint</code>), the JVM never makes machine code.</p>
 <h2>Does that make Java slow?</h2>
 <p>Nearly all of Java's speed comes from the JIT. With the full JIT, the class version of our program allocated about 0 bytes per call, because HotSpot saw that the Order object never left the method and removed it. The plain-function version still allocated 56 bytes per call.</p>
 <h2>What we measured</h2>
@@ -60,21 +69,21 @@
 <table><tr><th>Setting</th><th class="n">Class code</th><th class="n">Plain functions</th></tr><tr><td>JIT off (-Xint)</td><td class="n">3,235</td><td class="n">2,464</td></tr><tr><td>First-tier JIT only</td><td class="n">212</td><td class="n">128</td></tr><tr><td>Second-tier JIT only</td><td class="n">48</td><td class="n">35</td></tr><tr><td>Full JIT (default)</td><td class="n">40</td><td class="n">23</td></tr></table>
 <p>Java with the JIT off is slower than CPython on this program. Nobody runs Java that way, and that is the point: the JIT is where the speed comes from. Runs used OpenJDK 21 with JMH, three forks of five one-second iterations.</p>
 <h2>Questions</h2>
-<h3>Is Java an interpreted language?</h3>
-<p>Not as a whole. javac compiles source to bytecode, and the JVM compiles hot bytecode to machine code. With the JIT off, using the -Xint flag, the JVM runs bytecode without making machine code.</p>
+<h3>Is Java compiled or interpreted?</h3>
+<p>Java is compiled in two stages, not purely interpreted. <code>javac</code> compiles source code into JVM bytecode ahead of time, and the HotSpot JVM executes that bytecode while its tiered JIT compilers translate frequently called methods into native machine code.</p>
 <h3>Does Java compile to machine code?</h3>
-<p>javac produces bytecode. The JVM compiles hot bytecode to machine code with its JIT. GraalVM Native Image can also compile a Java program ahead of time into a native executable.</p>
+<p><code>javac</code> outputs JVM bytecode rather than CPU instructions, but HotSpot's JIT compiles hot bytecode into native machine code at runtime. GraalVM Native Image can also compile a Java program ahead of time into a standalone native executable.</p>
 <h3>Why is Java fast if it runs on a virtual machine?</h3>
-<p>Because of the JIT. In our test the full JIT took the class version of the program from 3,235 ns to 40 ns per call.</p>
+<p>Because HotSpot's optimizing JIT compiles hot methods to machine code and performs escape analysis and inlining. In our JMH benchmark, the full JIT dropped the class-code runtime from 3,235 ns (<code>-Xint</code>) to 40 ns per call.</p>
 <h3>What is the JVM?</h3>
-<p>The Java Virtual Machine runs bytecode. HotSpot is the JVM in OpenJDK, and it includes the JIT compilers.</p>
-<h2>Related</h2>
-<p><a href="/kotlin.html">Is Kotlin compiled?</a> &middot; <a href="/csharp.html">Is C# compiled?</a> &middot; <a href="/javascript.html">Is JavaScript compiled?</a> &middot; <a href="/compiled-vs-interpreted.html">Compiled vs interpreted</a> &middot; <a href="/">Why optimization decides speed</a></p>
+<p>The Java Virtual Machine executes JVM bytecode, manages memory and garbage collection, and hosts the JIT compilers. HotSpot is the standard JVM shipped in OpenJDK.</p>
+<h2>Compare with other languages</h2>
+<p>Compare with <a href="/rust.html">Rust</a> &middot; <a href="/csharp.html">C#</a> &middot; <a href="/python.html">Python</a> &middot; <a href="/go.html">Go</a> &middot; <a href="/javascript.html">JavaScript</a> &middot; <a href="/kotlin.html">Kotlin</a> &middot; <a href="/compiled-vs-interpreted.html">Compiled vs interpreted</a> &middot; <a href="/">Why optimization decides speed</a></p>
 </main>
 <footer>
 <p>Is it compiled or interpreted? <a href="/python.html">Python</a> &middot; <a href="/java.html">Java</a> &middot; <a href="/javascript.html">JavaScript</a> &middot; <a href="/typescript.html">TypeScript</a> &middot; <a href="/cpp.html">C++</a> &middot; <a href="/csharp.html">C#</a> &middot; <a href="/go.html">Go language</a> &middot; <a href="/rust.html">Rust</a> &middot; <a href="/kotlin.html">Kotlin</a> &middot; <a href="/swift.html">Swift</a> &middot; <a href="/ruby.html">Ruby</a> &middot; <a href="/php.html">PHP</a> &middot; <a href="/lua.html">Lua</a> &middot; <a href="/perl.html">Perl</a></p>
-<p><a href="/compiled-vs-interpreted.html">Compiled vs interpreted</a> &middot; <a href="/languages.html">All languages</a> &middot; <a href="/objections.html">Objections</a> &middot; <a href="/check-our-work.html">Check our work</a> &middot; <a href="/about.html">About the author</a></p>
-<p class="byline">By Adam Zachary Wasserman, author of <a href="https://honestcode.software">Honest Code</a>. Updated <time datetime="2026-10-05">5 October 2026</time>. Every number comes from <a href="/check-our-work.html">code you can rerun</a>.</p>
+<p><a href="/compiled-vs-interpreted.html">Compiled vs interpreted</a> &middot; <a href="/languages.html">All languages</a> &middot; <a href="/objections.html">Objections</a> &middot; <a href="/check-our-work.html">Check our work</a> &middot; <a href="/about.html">About the author</a> &middot; <a href="/privacy.html">Privacy</a></p>
+<p class="byline">By <a href="https://adamzacharywasserman.com/">Adam Zachary Wasserman</a>, author of <a href="https://honestcode.software">Honest Code</a>. Updated <time datetime="2026-12-11">11 December 2026</time>. Every number comes from <a href="/check-our-work.html">code you can rerun</a>.</p>
 </footer>
 </body>
 </html>
