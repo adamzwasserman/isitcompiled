@@ -302,3 +302,323 @@ A: No. Perl keeps an op tree in memory. It does not save bytecode.
 
 Q: Does Perl have a JIT?
 A: No mainstream Perl implementation has a JIT.
+
+## Is C compiled or interpreted?
+URL: https://isitcompiled.com/c.html
+
+C is a compiled language, not an interpreted one. Compilers such as GCC, Clang, and MSVC translate C source code ahead of time directly into native CPU machine code, linked into a standalone executable with no virtual machine, no JIT compiler, and no garbage collector. As with C++, optimization flags (-O0 vs -O2/-O3) determine real speed.
+
+Q: Is C compiled or interpreted?
+A: C is compiled ahead of time to native machine code by compilers such as GCC, Clang, and MSVC. Production C is never interpreted.
+
+Q: Does C have a virtual machine or runtime?
+A: No virtual machine and no garbage collector. A C executable runs directly on the CPU with only a tiny startup stub and the C standard library (libc).
+
+Q: Is C always faster than Python or Java?
+A: Only when compiled with optimization enabled. As our C++ benchmark demonstrates, unoptimized native code (-O0) can be slower than bytecode VMs and far slower than Java's JIT.
+
+Q: What does GCC actually output when compiling C?
+A: GCC translates C into GIMPLE/RTL intermediate representations, optimizes them, emits CPU assembly, and invokes the assembler and linker to create a native executable.
+
+Q: How does C compare to Rust, Zig, and C++?
+A: All four compile AOT to native machine code with no garbage collector. Rust enforces memory safety at compile time, Zig offers modern manual memory management and cross-compilation, and C++ adds zero-cost abstractions and templates.
+
+## Is SQL compiled or interpreted?
+URL: https://isitcompiled.com/sql.html
+
+SQL is compiled by the database engine before it executes, not interpreted textually row by row. When you send a SQL query, the database parses it into an AST, runs a cost-based query optimizer to build an execution plan, and compiles that plan into VM bytecode (as in SQLite) or even native machine code via LLVM JIT (as in PostgreSQL and DuckDB).
+
+Q: Is SQL compiled or interpreted?
+A: SQL is compiled by the database engine into an optimized execution plan—and often into bytecode (SQLite's VDBE) or native machine code via LLVM JIT (PostgreSQL)—before executing against table data.
+
+Q: Does SQLite compile SQL to bytecode?
+A: Yes. SQLite compiles every SQL query into a bytecode program for its internal Virtual Database Engine (VDBE). Running EXPLAIN SELECT ... prints the compiled bytecode instructions.
+
+Q: Does PostgreSQL have a JIT compiler?
+A: Yes. Since PostgreSQL 11, PostgreSQL includes an LLVM-based JIT compiler that compiles expensive WHERE clauses, projections, and tuple deforming directly to native machine code.
+
+Q: Why are prepared statements faster in SQL?
+A: Prepared statements let the database parse, analyze, and compile the query plan once and reuse that compiled plan across repeated executions with different parameter values.
+
+Q: Why is SQL different from languages like Python or Rust?
+A: SQL is a declarative query language rather than a general-purpose imperative language, so its compiler chooses entire algorithms (hash join vs nested loop, index scan vs full scan) automatically.
+
+## Is Zig compiled or interpreted?
+URL: https://isitcompiled.com/zig.html
+
+Zig is a compiled language, not an interpreted one. The zig compiler translates Zig source ahead of time directly into native machine code (using LLVM for release optimization or Zig's fast self-hosted x86-64/Wasm backends) with no virtual machine, no JIT, and no garbage collector. Zig also evaluates comptime code during compilation.
+
+Q: Is Zig compiled or interpreted?
+A: Zig is compiled ahead of time to native machine code. It has no virtual machine and no runtime interpreter.
+
+Q: What does comptime do in Zig?
+A: comptime runs ordinary Zig code inside the compiler at build time—replacing C macros and C++ templates with compile-time evaluation that leaves zero runtime overhead in the emitted binary.
+
+Q: Does Zig use LLVM?
+A: Yes for optimized release builds and broad target support, alongside Zig's own self-hosted native backends (such as x86-64 and WebAssembly) built for fast incremental compilation.
+
+Q: Does Zig have a garbage collector?
+A: No. Zig uses explicit manual memory management where functions accept an allocator parameter directly.
+
+Q: How does Zig compare to C and Rust?
+A: All three compile AOT to native machine code with no VM or GC. C is the minimal baseline, Rust enforces memory safety via a borrow checker, and Zig focuses on simplicity, explicit allocators, and seamless C interoperability.
+
+## Is Dart compiled or interpreted?
+URL: https://isitcompiled.com/dart.html
+
+Dart is a compiled language that deliberately supports both JIT and AOT compilation. During development (such as Flutter hot reload), the Dart VM JIT-compiles code for instant iteration; for production mobile, desktop, and server releases, dart compile exe compiles Dart ahead of time directly into native ARM or x86-64 machine code—and to JavaScript or WebAssembly on the web.
+
+Q: Is Dart compiled or interpreted?
+A: Dart is compiled—using JIT compilation in development for fast hot reload, and AOT compilation to native machine code (or JS/Wasm on the web) for production releases.
+
+Q: How does Flutter compile Dart?
+A: In debug builds, Flutter runs Dart on the Dart VM with a JIT compiler so stateful hot reload works. In release builds (iOS, Android, desktop), Flutter compiles Dart AOT into native ARM or x86-64 machine code.
+
+Q: Can Dart compile to WebAssembly?
+A: Yes. Dart supports compiling to WebAssembly (dart2wasm) using WasmGC alongside its mature JavaScript compiler (dart2js).
+
+Q: Does Dart have a garbage collector?
+A: Yes. Even AOT-compiled Dart binaries include a compact runtime with a generational garbage collector and isolated memory heaps (isolates) that avoid shared-memory locks.
+
+Q: How does Dart compare to Kotlin, Swift, and TypeScript?
+A: Like Swift, production Dart compiles AOT to native code; like Kotlin, it targets multiple platforms; on the web it competes directly with TypeScript.
+
+## Is Elixir compiled or interpreted?
+URL: https://isitcompiled.com/elixir.html
+
+Elixir is a compiled language, not an interpreted one. The Elixir compiler expands macros, translates Elixir source into Erlang Abstract Format, and compiles it to BEAM bytecode (.beam files). At runtime, Erlang/OTP's BEAM virtual machine uses its built-in BeamAsm JIT compiler to translate BEAM bytecode directly into native machine code.
+
+Q: Is Elixir compiled or interpreted?
+A: Elixir is compiled to Erlang BEAM bytecode (.beam files), and on Erlang/OTP 24+ the BEAM VM JIT-compiles that bytecode to native machine code using BeamAsm.
+
+Q: Are Elixir .exs scripts interpreted?
+A: No. The .exs extension tells Elixir to compile the script in memory without writing a .beam file to disk, then execute the compiled code on the BEAM VM.
+
+Q: Does Elixir have a JIT compiler?
+A: Yes. Elixir inherits Erlang/OTP's BeamAsm JIT compiler (introduced in OTP 24 for x86-64 and OTP 25 for ARM64), which compiles BEAM instructions to native code at module load time.
+
+Q: How does Elixir run on the Erlang VM?
+A: Elixir compiles down to the exact same BEAM bytecode format as Erlang, giving Elixir zero-overhead interoperability with Erlang libraries and OTP's preemptive scheduler.
+
+Q: How does Elixir compare to Ruby and Go?
+A: Though Elixir's syntax resembles Ruby, its runtime is the battle-tested Erlang BEAM VM with load-time JIT and immutable processes—closer in concurrency goals to Go.
+
+## Is R compiled or interpreted?
+URL: https://isitcompiled.com/r.html
+
+Modern GNU R compiles functions to bytecode before running them on a virtual machine, rather than interpreting raw source text. Since R 3.4, R's built-in bytecode compiler (compiler::enableJIT(3)) is enabled by default, compiling loops and functions to bytecode on the fly—while most heavy numerical work executes inside pre-compiled C, C++, and Fortran libraries.
+
+Q: Is R compiled or interpreted?
+A: Modern GNU R compiles packages and functions to bytecode by default and runs them on an internal bytecode VM, while delegating vectorized math to AOT-compiled C and Fortran libraries.
+
+Q: Does R have a JIT compiler?
+A: GNU R's enableJIT compiles R functions to VM bytecode automatically, not to native CPU machine code. Alternative implementations such as FastR (on GraalVM) add a true native machine-code JIT.
+
+Q: Why are vectorized operations in R so much faster than for loops?
+A: Because a vectorized call hands an entire array to pre-compiled C or Fortran loops (such as BLAS/LAPACK), avoiding R's per-iteration bytecode dispatch and dynamic dispatch overhead.
+
+Q: How does R compare to Python and Julia?
+A: Like CPython, GNU R pairs a bytecode VM with C/Fortran native extensions. Julia takes the opposite route: LLVM JIT-compiles user loops directly to native machine code.
+
+Q: Can you write compiled code inside an R package?
+A: Yes. Packages routinely use Rcpp or R's C/Fortran API to compile performance-critical functions ahead of time into native shared libraries.
+
+## Is Scala compiled or interpreted?
+URL: https://isitcompiled.com/scala.html
+
+Scala is a compiled language, not an interpreted one. Its compiler, scalac, performs static type checking and compiles Scala source ahead of time into standard JVM bytecode (.class files), which HotSpot then JIT-compiles to native machine code at runtime. Scala can also compile directly to JavaScript (Scala.js) or native machine code via LLVM (Scala Native).
+
+Q: Is Scala compiled or interpreted?
+A: Scala is compiled. scalac compiles Scala source to JVM bytecode by default, or to native machine code via Scala Native and JavaScript via Scala.js.
+
+Q: Why does Scala have a REPL if it is compiled?
+A: Scala's REPL compiles each entered expression to JVM bytecode on the fly and executes it on the JVM—it is compiling behind the scenes, not interpreting source text.
+
+Q: Is Scala as fast as Java?
+A: On the JVM, Scala executes on the same HotSpot JIT as Java and reaches comparable peak speed when written without unnecessary boxing or allocation overhead.
+
+Q: Can Scala compile to native machine code?
+A: Yes. Scala Native compiles Scala ahead of time through LLVM into standalone native binaries, and GraalVM Native Image can AOT-compile Scala JVM apps.
+
+Q: How does Scala compare to Kotlin and Haskell?
+A: Like Kotlin and Java, Scala primarily targets JVM bytecode + JIT. Its functional type system draws heavily from Haskell and OCaml.
+
+## Is Haskell compiled or interpreted?
+URL: https://isitcompiled.com/haskell.html
+
+Haskell is a compiled language. The Glasgow Haskell Compiler (ghc) compiles Haskell source ahead of time through Core and STG intermediate representations into optimized native machine code (using GHC's native code generator or LLVM). GHC also ships ghci, an interactive bytecode interpreter used for development and REPL exploration rather than production.
+
+Q: Is Haskell compiled or interpreted?
+A: Production Haskell is compiled ahead of time to native machine code by GHC. Interactive development uses ghci, which compiles expressions to bytecode and runs them interactively.
+
+Q: Does Haskell have a virtual machine?
+A: No bytecode VM for compiled binaries. GHC emits native machine code linked with the GHC Runtime System (RTS), which handles garbage collection and lightweight threads.
+
+Q: Does GHC use LLVM?
+A: GHC has its own fast native code generator by default and an optional LLVM backend (-fllvm) that can vectorize tight numerical loops.
+
+Q: Why can Haskell code sometimes use lots of memory?
+A: Because Haskell is lazy by default, unevaluated expressions accumulate as heap thunks ('space leaks') unless GHC's strictness analyzer or strict data fields force evaluation.
+
+Q: How does Haskell compare to OCaml and Rust?
+A: Like OCaml, Haskell compiles AOT to native code with a GC and rich static types (OCaml is strict by default). Unlike Rust, Haskell embeds a garbage-collected runtime.
+
+## Is Mojo compiled or interpreted?
+URL: https://isitcompiled.com/mojo.html
+
+Mojo is a compiled language, not an interpreted one. Despite its Python-compatible syntax, Mojo compiles ahead of time through MLIR (Multi-Level Intermediate Representation) and LLVM directly into native CPU and GPU machine code, with no bytecode virtual machine and no tracing garbage collector. Static types and compile-time metaprogramming run before execution.
+
+Q: Is Mojo compiled or interpreted?
+A: Mojo is compiled to native machine code using MLIR and LLVM. It is not interpreted, even though its syntax closely mirrors Python.
+
+Q: Why is Mojo much faster than CPython?
+A: Because CPython runs dynamically typed bytecode on a VM with no native machine-code JIT, whereas Mojo compiles statically typed, SIMD-vectorized code ahead of time via MLIR and LLVM.
+
+Q: Does Mojo have a garbage collector?
+A: No. Mojo uses an ownership and lifetime model inspired by Rust so memory is freed deterministically without garbage-collection pauses.
+
+Q: Can Mojo call existing Python libraries?
+A: Yes. Mojo can interoperate with CPython modules when needed, though calls crossing into CPython objects run at CPython speed while native Mojo code runs at compiled machine-code speed.
+
+Q: How does Mojo compare to Rust, Julia, and Python?
+A: Like Rust and C++, Mojo compiles AOT with no GC. Like Julia, it targets high-performance scientific and AI workloads without leaving a high-level syntax.
+
+## Is Julia compiled or interpreted?
+URL: https://isitcompiled.com/julia.html
+
+Julia is a compiled language—specifically, just-in-time (JIT / ahead-of-first-execution) compiled directly to native machine code through LLVM. The first time you call a Julia function with a given set of argument types, Julia infers concrete types, specializes the method, and compiles it via LLVM into native CPU instructions—no bytecode VM loop runs your hot code.
+
+Q: Is Julia compiled or interpreted?
+A: Julia is JIT-compiled to native machine code using LLVM. It does not run hot code through a bytecode interpreter like CPython or GNU R.
+
+Q: Why does Julia feel slow the very first time a function runs?
+A: That first-call pause—known as TTFX (Time To First Execution)—is LLVM compiling the specialized native machine code for those argument types. Every subsequent call runs at full compiled speed.
+
+Q: Can Julia compile standalone ahead-of-time executables?
+A: Yes. Tools such as PackageCompiler.jl and emerging static-compilation work allow building ahead-of-time system images and native binaries.
+
+Q: Does Julia have a garbage collector?
+A: Yes. Julia uses a tracing garbage collector, though type-stable numeric loops operating on stack values or pre-allocated arrays trigger minimal GC activity.
+
+Q: How does Julia compare to Python, R, and Mojo?
+A: Unlike Python and R (which rely on C/Fortran extensions for fast loops), Julia compiles user loops directly with LLVM. Mojo pursues similar goals with AOT compilation and no GC.
+
+## Is Bash compiled or interpreted?
+URL: https://isitcompiled.com/bash.html
+
+Bash is a genuinely interpreted language—one of the rare mainstream languages where the word 'interpreted' is literally accurate. The bash shell parses commands into in-memory command structures as it reads a script, expands variables and globs dynamically on every execution, and runs builtins or forks external OS processes with no bytecode compiler and no JIT.
+
+Q: Is Bash compiled or interpreted?
+A: Bash is truly interpreted. Unlike Python, JavaScript, or PHP, Bash does not compile scripts to bytecode and has no JIT compiler.
+
+Q: Why is Bash a good contrast to Python and JavaScript?
+A: Because Bash shows what an actual interpreter looks like: dynamic parsing, runtime string expansion, and zero bytecode compilation. Calling Python and JavaScript 'interpreted' lumps them in with Bash even though they compile code first.
+
+Q: Can you compile a Bash script to a binary?
+A: Tools like shc wrap a script in C code that still invokes /bin/sh or bash at runtime to interpret it—they obfuscate the script rather than genuinely compiling Bash semantics to machine code.
+
+Q: Why are Unix pipelines in Bash fast?
+A: Because Bash only wires file descriptors together; the actual data processing happens inside AOT-compiled native programs like rg, sed, awk, or sort.
+
+Q: How does Bash compare to Perl and Python?
+A: Both Perl (whole-file op tree) and Python (bytecode VM) compile an entire script before running it; Bash parses and interprets commands dynamically as execution proceeds.
+
+## Is WebAssembly compiled or interpreted?
+URL: https://isitcompiled.com/webassembly.html
+
+WebAssembly (Wasm) is compiled twice: source languages like Rust, C, C++, Go, and Zig compile ahead of time into compact, statically typed .wasm binary bytecode, and then the host runtime (V8, SpiderMonkey, Wasmtime, WasmEdge) compiles that .wasm module into native CPU machine code via streaming JIT or AOT compilation before or during execution.
+
+Q: Is WebAssembly compiled or interpreted?
+A: WebAssembly is a compiled binary bytecode format. Source languages compile to .wasm ahead of time, and modern Wasm engines compile .wasm to native CPU machine code via JIT or AOT.
+
+Q: Is WebAssembly native machine code?
+A: No. .wasm is portable, architecture-independent bytecode for an abstract stack machine. The host runtime translates it to native x86-64 or ARM64 machine code while enforcing sandboxing.
+
+Q: Why is WebAssembly faster to compile than JavaScript?
+A: Because .wasm is already parsed, validated, and statically typed in a compact binary format, engines can stream-compile it directly to machine code without parsing text or guessing runtime types.
+
+Q: Can WebAssembly run outside the browser?
+A: Yes. WASI (WebAssembly System Interface) and runtimes like Wasmtime, Wasmer, and WasmEdge run compiled Wasm modules on servers, CLIs, and edge platforms.
+
+Q: How does WebAssembly compare to Java bytecode and JavaScript?
+A: Like JVM bytecode and .NET IL, Wasm is portable typed bytecode compiled to native code by a runtime—designed to pair cleanly with JavaScript and systems languages like Rust and Zig.
+
+## Is COBOL compiled or interpreted?
+URL: https://isitcompiled.com/cobol.html
+
+COBOL is a compiled language, not an interpreted one. On mainframes, IBM Enterprise COBOL compiles COBOL source ahead of time directly into native z/Architecture machine code (leveraging hardware decimal arithmetic instructions). On Linux, macOS, and Windows, GnuCOBOL compiles COBOL to C and then compiles that C via GCC or Clang into native machine code.
+
+Q: Is COBOL compiled or interpreted?
+A: COBOL is compiled ahead of time to native machine code—directly to IBM z/Architecture machine code on mainframes, or via C to native binaries in GnuCOBOL.
+
+Q: Does COBOL run on a virtual machine?
+A: Not in standard mainframe or GnuCOBOL deployments, where it compiles to native CPU machine code. Commercial variants like Micro Focus Visual COBOL optionally compile COBOL to JVM bytecode or .NET IL.
+
+Q: How does GnuCOBOL compile COBOL?
+A: GnuCOBOL translates COBOL source code into C code and then invokes a native C compiler (such as GCC or Clang) to produce a native executable or shared library.
+
+Q: Why is COBOL still used in banking and government systems?
+A: Because AOT-compiled COBOL delivers deterministic fixed-point decimal math, massive batch I/O throughput, and decades of battle-tested production stability on mainframes.
+
+Q: How does COBOL compare to C and Java?
+A: Like C, mainframe COBOL compiles AOT to native hardware instructions with no VM; enterprise systems often pair COBOL batch cores with Java or C# services.
+
+## Is OCaml compiled or interpreted?
+URL: https://isitcompiled.com/ocaml.html
+
+OCaml is a compiled language that ships two official compilers from the same codebase: ocamlopt compiles OCaml ahead of time directly into fast native machine code (no virtual machine, no JIT), while ocamlc compiles OCaml into portable bytecode run by a lightweight C virtual machine (ocamlrun) for rapid iteration and debugging.
+
+Q: Is OCaml compiled or interpreted?
+A: OCaml is compiled. Production builds use ocamlopt to compile ahead of time to native machine code, while ocamlc compiles to bytecode for a fast VM and REPL.
+
+Q: Does OCaml have a virtual machine?
+A: Only when compiled with the bytecode compiler (ocamlc). Native binaries built with ocamlopt run directly on the CPU with no bytecode VM.
+
+Q: Does OCaml have a garbage collector?
+A: Yes. OCaml embeds a fast generational garbage collector (extended for shared-memory parallelism with domains in OCaml 5).
+
+Q: Why is OCaml famous for building compilers?
+A: Strict evaluation, algebraic data types, exhaustive pattern matching, fast native execution via ocamlopt, and rapid compile cycles make OCaml ideal for writing parsers, type checkers, and compilers.
+
+Q: How does OCaml compare to Haskell and Rust?
+A: Like Haskell, OCaml compiles AOT to native code with Hindley-Milner types, but OCaml is strict by default. Rust drew heavily on OCaml's type system while removing the garbage collector.
+
+## JIT vs AOT compilation: how modern runtimes trade startup for peak speed
+URL: https://isitcompiled.com/jit-vs-aot.html
+
+Ahead-of-time (AOT) compilation optimizes your code before the program ever starts, yielding instant startup and tiny memory footprints (C, C++, Rust, Go, Zig, Swift). Just-in-time (JIT) compilation compiles bytecode to native machine code while the program runs, trading warmup time and memory for profile-guided runtime optimization (Java HotSpot, .NET RyuJIT, V8, PyPy).
+
+Q: What is the main difference between JIT and AOT compilation?
+A: AOT compiles source to native machine code at build time before the program runs; JIT compiles bytecode to native machine code at runtime while the program executes.
+
+Q: Can a JIT compiler be faster than AOT compilation?
+A: Yes on polymorphic object-oriented code, because a JIT sees real runtime types and call frequencies and can speculatively inline virtual methods—as seen in our harness where Java HotSpot (40 ns) beat C++ -O2 (106 ns) on class code.
+
+Q: Why do serverless functions and CLIs prefer AOT?
+A: Short-lived processes exit before a JIT has time to warm up and amortize its compilation cost. AOT binaries (Rust, Go, C++, NativeAOT, GraalVM Native Image) start in milliseconds with far lower RAM.
+
+Q: Can one language support both JIT and AOT?
+A: Yes. C# (.NET RyuJIT + NativeAOT), Java (HotSpot + GraalVM Native Image), Dart (Flutter JIT dev + AOT release), and Kotlin all support both.
+
+Q: What is Profile-Guided Optimization (PGO)?
+A: PGO brings some JIT benefits to AOT compilers: you run an instrumented AOT binary on representative workloads, feed the recorded profile back into GCC, Clang, Go, or Rust, and recompile a better-optimized static binary.
+
+## Bytecode vs machine code: what your compiler actually outputs
+URL: https://isitcompiled.com/bytecode-vs-machine-code.html
+
+Machine code consists of binary instructions decoded and executed directly by a physical CPU architecture (x86-64, ARM64). Bytecode is a compact, portable instruction set designed for a software virtual machine (CPython, JVM, .NET CLR, V8, BEAM, WebAssembly). Bytecode is still compiled output—and when paired with a JIT compiler, hot bytecode turns into machine code at runtime.
+
+Q: What is the difference between bytecode and machine code?
+A: Machine code executes directly on a physical CPU (like x86-64 or ARM64), whereas bytecode is a portable intermediate instruction format executed by a virtual machine or compiled to machine code by a JIT.
+
+Q: Is bytecode compiled code?
+A: Yes. Bytecode is produced by a compiler from source code. Languages like Python, Java, C#, Ruby, and PHP all compile source to bytecode before executing it.
+
+Q: Why do languages compile to bytecode instead of machine code?
+A: Portability, sandboxing, smaller distribution artifacts, and faster build times. One .jar, .dll, or .wasm binary can run on Windows, Linux, macOS, x86-64, and ARM64 wherever a compatible runtime exists.
+
+Q: What is the difference between stack-based and register-based bytecode?
+A: Stack-based VMs (JVM, CPython, WebAssembly) push and pop operands on an evaluation stack using tiny instructions; register-based VMs (Lua, Android Dalvik/ART) operate on virtual registers, using fewer instructions per operation.
+
+Q: Is WebAssembly bytecode or machine code?
+A: WebAssembly is portable binary bytecode for an abstract stack machine—designed so browsers and server runtimes can compile it to native machine code in a single streaming pass.

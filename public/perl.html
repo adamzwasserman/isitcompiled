@@ -3,26 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Is Perl Compiled or Interpreted? The Short Answer</title>
-<meta name="description" content="Perl compiles your entire program into an internal op tree in memory before executing it. It does not emit portable bytecode and has no JIT.">
+<title>Is Perl Compiled or Interpreted? Op Tree Execution Explained</title>
+<meta name="description" content="Perl compiles your entire program into an internal op tree in memory before running it—neither line-by-line interpretation nor saved bytecode, with no JIT.">
 <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
 <meta name="author" content="Adam Zachary Wasserman">
 <link rel="canonical" href="https://isitcompiled.com/perl.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0a0c'/%3E%3Ctext x='4' y='23' font-family='monospace' font-size='18' font-weight='700' fill='%232a9d8f'%3E%3E_%3C/text%3E%3C/svg%3E">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="isitcompiled.com">
-<meta property="og:title" content="Is Perl Compiled or Interpreted? The Short Answer">
-<meta property="og:description" content="Perl compiles your entire program into an internal op tree in memory before executing it. It does not emit portable bytecode and has no JIT.">
+<meta property="og:title" content="Is Perl Compiled or Interpreted? Op Tree Execution Explained">
+<meta property="og:description" content="Perl compiles your entire program into an internal op tree in memory before running it—neither line-by-line interpretation nor saved bytecode, with no JIT.">
 <meta property="og:url" content="https://isitcompiled.com/perl.html">
 <meta property="og:image" content="https://isitcompiled.com/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Is Perl Compiled or Interpreted? The Short Answer">
-<meta name="twitter:description" content="Perl compiles your entire program into an internal op tree in memory before executing it. It does not emit portable bytecode and has no JIT.">
+<meta name="twitter:title" content="Is Perl Compiled or Interpreted? Op Tree Execution Explained">
+<meta name="twitter:description" content="Perl compiles your entire program into an internal op tree in memory before running it—neither line-by-line interpretation nor saved bytecode, with no JIT.">
 <meta name="twitter:image" content="https://isitcompiled.com/og.png">
 <script defer type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "805d13da81e2488a9b852d0fa519045f"}'></script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Is Perl Compiled or Interpreted? The Short Answer", "description": "Perl compiles your entire program into an internal op tree in memory before executing it. It does not emit portable bytecode and has no JIT.", "url": "https://isitcompiled.com/perl.html", "mainEntityOfPage": "https://isitcompiled.com/perl.html", "datePublished": "2026-10-05", "dateModified": "2026-12-11", "inLanguage": "en", "author": {"@type": "Person", "@id": "https://adamzacharywasserman.com/#person", "name": "Adam Zachary Wasserman", "url": "https://adamzacharywasserman.com", "sameAs": ["https://github.com/adamzwasserman", "https://adamzacharywasserman.com", "https://orcid.org/0009-0002-8865-6583", "https://www.wikidata.org/wiki/Q140256458"]}, "publisher": {"@type": "Organization", "name": "isitcompiled.com", "url": "https://isitcompiled.com/"}, "image": "https://isitcompiled.com/og.png"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Is it compiled?", "item": "https://isitcompiled.com/"}, {"@type": "ListItem", "position": 2, "name": "Is Perl compiled?", "item": "https://isitcompiled.com/perl.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Perl interpreted or compiled?", "acceptedAnswer": {"@type": "Answer", "text": "Both words fit loosely. Perl compiles the whole program to an op tree first, then executes the tree."}}, {"@type": "Question", "name": "Does Perl compile to bytecode?", "acceptedAnswer": {"@type": "Answer", "text": "No. Perl keeps an op tree in memory. It does not save bytecode."}}, {"@type": "Question", "name": "Does Perl have a JIT?", "acceptedAnswer": {"@type": "Answer", "text": "No mainstream Perl implementation has a JIT."}}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Is Perl Compiled or Interpreted? Op Tree Execution Explained", "description": "Perl compiles your entire program into an internal op tree in memory before running it—neither line-by-line interpretation nor saved bytecode, with no JIT.", "url": "https://isitcompiled.com/perl.html", "mainEntityOfPage": "https://isitcompiled.com/perl.html", "datePublished": "2026-10-05", "dateModified": "2026-12-14", "inLanguage": "en", "author": {"@type": "Person", "@id": "https://adamzacharywasserman.com/#person", "name": "Adam Zachary Wasserman", "url": "https://adamzacharywasserman.com", "sameAs": ["https://github.com/adamzwasserman", "https://adamzacharywasserman.com", "https://orcid.org/0009-0002-8865-6583", "https://www.wikidata.org/wiki/Q140256458"]}, "publisher": {"@type": "Organization", "name": "isitcompiled.com", "url": "https://isitcompiled.com/"}, "image": "https://isitcompiled.com/og.png"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Is it compiled?", "item": "https://isitcompiled.com/"}, {"@type": "ListItem", "position": 2, "name": "Is Perl compiled?", "item": "https://isitcompiled.com/perl.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Perl compiled or interpreted?", "acceptedAnswer": {"@type": "Answer", "text": "Both labels fit loosely: Perl compiles the entire source file into an in-memory op tree before execution begins (catching syntax errors up front), then executes that op tree via a C runloop."}}, {"@type": "Question", "name": "Does Perl compile to bytecode like Python?", "acceptedAnswer": {"@type": "Answer", "text": "No. Unlike Python (which saves .pyc bytecode files), Perl builds an internal op tree directly in memory and discards it when the process exits."}}, {"@type": "Question", "name": "Does Perl have a JIT compiler?", "acceptedAnswer": {"@type": "Answer", "text": "No mainstream Perl 5 distribution ships a JIT compiler. Raku (formerly Perl 6) runs on MoarVM, which does include a JIT compiler."}}, {"@type": "Question", "name": "Why are Perl regular expressions fast without a JIT?", "acceptedAnswer": {"@type": "Answer", "text": "Perl's regex engine is compiled to its own internal bytecode and executed in optimized C, bypassing normal Perl op dispatch during pattern matching."}}, {"@type": "Question", "name": "How does Perl compare to Python, Ruby, and Bash?", "acceptedAnswer": {"@type": "Answer", "text": "Unlike Bash (which parses and executes commands dynamically line by line), Perl compiles the full script before running—closer in spirit to Python, Ruby, and Lua."}}]}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Literata:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
@@ -36,39 +36,56 @@
   nav { display:flex; flex-wrap:wrap; gap:1rem; font-size:.95rem; border-bottom:1px solid var(--line); padding-bottom:.75rem; margin-bottom:1.5rem; }
   footer { border-top:1px solid var(--line); margin-top:3rem; padding-top:1rem; font-size:.9rem; color:var(--muted); }
   table { border-collapse:collapse; width:100%; font-size:.95rem; }
-  th, td { text-align:left; padding:.4rem .5rem; border-bottom:1px solid var(--line); }
+  th, td { text-align:left; padding:.4rem .5rem; border-bottom:1px solid var(--line); vertical-align:top; }
   td.n, th.n { text-align:right; }
   h1, h2, nav, .label, .stops, label.power, th, code, pre, .callout { font-family:var(--mono); }
   h1, h2 { color:var(--fg); }
   input { accent-color:var(--bar2); }
   .answer { border-left:4px solid var(--gold); background:var(--box); padding:.75rem 1rem; border-radius:0 6px 6px 0; font-size:1.05rem; }
+  .callout { border:1px solid var(--line); border-left:4px solid var(--bar2); background:var(--box); padding:.85rem 1rem; border-radius:0 6px 6px 0; font-size:.92rem; margin-top:2rem; font-family:var(--serif); }
+  .callout strong { font-family:var(--mono); color:var(--fg); }
   .byline { color:var(--muted); font-size:.9rem; }
   h3 { font-size:1rem; font-family:var(--mono); margin-top:1.5rem; }
 </style>
 </head>
 <body>
-<nav><a href="/">Speed</a><a href="/memory.html">Memory</a><a href="/languages.html">Languages</a><a href="/objections.html">Objections</a><a href="/check-our-work.html">Check our work</a></nav>
+<nav><a href="/">Speed</a><a href="/memory.html">Memory</a><a href="/languages.html">Languages</a><a href="/compiled-vs-interpreted.html">Compiled vs interpreted</a><a href="/objections.html">Objections</a><a href="/check-our-work.html">Check our work</a></nav>
 <main>
 <h1>Is Perl compiled or interpreted?</h1>
-<p class="answer">Perl compiles your whole program to an internal tree of operations before it runs, and then it runs the tree. It does not produce bytecode, and it has no JIT.</p>
+<p class="answer">Perl sits between classic compilation and interpretation: before executing a single line of runtime code, Perl 5 parses and compiles your entire program into an in-memory tree of internal operations (an op tree) and then walks that op tree to run it. Unlike Python, Perl does not write bytecode files to disk, and mainstream Perl has no JIT compiler.</p>
+<h2>Perl execution model at a glance</h2>
+<table>
+<tr><th>Property</th><th>Perl 5 (<code>perl</code>)</th></tr>
+<tr><td>Compilation target</td><td>In-memory op tree (linked C structs representing compiled operations; not saved as bytecode)</td></tr>
+<tr><td>Execution model</td><td>Whole-program compilation to an op tree at startup, followed by a C runloop executing ops in order</td></tr>
+<tr><td>AOT / JIT support</td><td>Compile phase at startup (including <code>BEGIN</code> blocks); no mainstream JIT compiler</td></tr>
+<tr><td>Runtime / VM</td><td><code>perl</code> C runtime with reference-counted memory management</td></tr>
+<tr><td>Typical startup vs peak speed</td><td>Very fast startup; strong C-backed regex/text speed, modest loop speed without a JIT</td></tr>
+</table>
 <h2>How it runs your code</h2>
-<p>Perl 5 builds an op tree in memory and executes it by walking the tree in order. The tree is not saved to disk, so Perl has no bytecode file the way Python has .pyc files. Perl is therefore not quite a bytecode virtual machine, and it is not a line-by-line interpreter either.</p>
+<p>When you invoke <code>perl script.pl</code>, Perl first runs a complete compile phase: it parses the entire program, executes any <code>BEGIN</code> blocks, folds constants, and threads together an optimized C op tree in memory. Only after compilation finishes does the runtime phase begin walking the op tree. Because the op tree is never serialized to disk, Perl has no <code>.pyc</code>-style bytecode cache.</p>
 <h2>Does that make Perl slow?</h2>
-<p>We have not measured Perl on this site. Perl has no JIT, so its speed comes from the care that went into the interpreter loop and its operations.</p>
+<p>We have not measured Perl in our harness. Because Perl 5 has no JIT compiler, pure-Perl numeric loops pay op-dispatch overhead similar to un-JITted bytecode VMs, while text processing and regular expressions run fast because the heavy lifting executes inside highly tuned C code.</p>
+
 <h2>Questions</h2>
-<h3>Is Perl interpreted or compiled?</h3>
-<p>Both words fit loosely. Perl compiles the whole program to an op tree first, then executes the tree.</p>
-<h3>Does Perl compile to bytecode?</h3>
-<p>No. Perl keeps an op tree in memory. It does not save bytecode.</p>
-<h3>Does Perl have a JIT?</h3>
-<p>No mainstream Perl implementation has a JIT.</p>
-<h2>Related</h2>
-<p><a href="/python.html">Is Python compiled?</a> &middot; <a href="/ruby.html">Is Ruby compiled?</a> &middot; <a href="/lua.html">Is Lua compiled?</a> &middot; <a href="/compiled-vs-interpreted.html">Compiled vs interpreted</a> &middot; <a href="/">Why optimization decides speed</a></p>
+<h3>Is Perl compiled or interpreted?</h3>
+<p>Both labels fit loosely: Perl compiles the entire source file into an in-memory op tree before execution begins (catching syntax errors up front), then executes that op tree via a C runloop.</p>
+<h3>Does Perl compile to bytecode like Python?</h3>
+<p>No. Unlike <a href="/python.html">Python</a> (which saves <code>.pyc</code> bytecode files), Perl builds an internal op tree directly in memory and discards it when the process exits.</p>
+<h3>Does Perl have a JIT compiler?</h3>
+<p>No mainstream Perl 5 distribution ships a JIT compiler. Raku (formerly Perl 6) runs on MoarVM, which does include a JIT compiler.</p>
+<h3>Why are Perl regular expressions fast without a JIT?</h3>
+<p>Perl's regex engine is compiled to its own internal bytecode and executed in optimized C, bypassing normal Perl op dispatch during pattern matching.</p>
+<h3>How does Perl compare to Python, Ruby, and Bash?</h3>
+<p>Unlike <a href="/bash.html">Bash</a> (which parses and executes commands dynamically line by line), Perl compiles the full script before running—closer in spirit to <a href="/python.html">Python</a>, <a href="/ruby.html">Ruby</a>, and <a href="/lua.html">Lua</a>.</p>
+<div class="callout"><strong>Why architecture beats language labels:</strong> Across every runtime measured on this site, plain functions without hidden object state ran 2&times; to 5&times; faster than equivalent class-based code. Explore the 16 state-elimination principles in <a href="https://honestcode.software/">Honest Code</a>, the structural verification thesis in <a href="https://openhonest.org/finite-testability.html">Finite Testability</a>, or more empirical research at <a href="https://adamzacharywasserman.com/">adamzacharywasserman.com</a>.</div>
+<h2>Compare with other languages</h2>
+<p>Compare with <a href="/python.html">Python</a> &middot; <a href="/ruby.html">Ruby</a> &middot; <a href="/lua.html">Lua</a> &middot; <a href="/php.html">PHP</a> &middot; <a href="/bash.html">Bash</a> &middot; <a href="/jit-vs-aot.html">JIT vs AOT</a> &middot; <a href="/bytecode-vs-machine-code.html">Bytecode vs machine code</a> &middot; <a href="/compiled-vs-interpreted.html">Compiled vs interpreted</a> &middot; <a href="/">Measured times</a></p>
 </main>
 <footer>
-<p>Is it compiled or interpreted? <a href="/python.html">Python</a> &middot; <a href="/java.html">Java</a> &middot; <a href="/javascript.html">JavaScript</a> &middot; <a href="/typescript.html">TypeScript</a> &middot; <a href="/cpp.html">C++</a> &middot; <a href="/csharp.html">C#</a> &middot; <a href="/go.html">Go language</a> &middot; <a href="/rust.html">Rust</a> &middot; <a href="/kotlin.html">Kotlin</a> &middot; <a href="/swift.html">Swift</a> &middot; <a href="/ruby.html">Ruby</a> &middot; <a href="/php.html">PHP</a> &middot; <a href="/lua.html">Lua</a> &middot; <a href="/perl.html">Perl</a></p>
-<p><a href="/compiled-vs-interpreted.html">Compiled vs interpreted</a> &middot; <a href="/languages.html">All languages</a> &middot; <a href="/objections.html">Objections</a> &middot; <a href="/check-our-work.html">Check our work</a> &middot; <a href="/about.html">About the author</a></p>
-<p class="byline">By Adam Zachary Wasserman, author of <a href="https://honestcode.software">Honest Code</a>. Updated <time datetime="2026-10-05">5 October 2026</time>. Every number comes from <a href="/check-our-work.html">code you can rerun</a>.</p>
+<p>Is it compiled or interpreted? <a href="/python.html">Python</a> &middot; <a href="/java.html">Java</a> &middot; <a href="/javascript.html">JavaScript</a> &middot; <a href="/typescript.html">TypeScript</a> &middot; <a href="/c.html">C</a> &middot; <a href="/cpp.html">C++</a> &middot; <a href="/csharp.html">C#</a> &middot; <a href="/go.html">Go</a> &middot; <a href="/rust.html">Rust</a> &middot; <a href="/zig.html">Zig</a> &middot; <a href="/kotlin.html">Kotlin</a> &middot; <a href="/swift.html">Swift</a> &middot; <a href="/dart.html">Dart</a> &middot; <a href="/scala.html">Scala</a> &middot; <a href="/elixir.html">Elixir</a> &middot; <a href="/haskell.html">Haskell</a> &middot; <a href="/ocaml.html">OCaml</a> &middot; <a href="/julia.html">Julia</a> &middot; <a href="/mojo.html">Mojo</a> &middot; <a href="/r.html">R</a> &middot; <a href="/ruby.html">Ruby</a> &middot; <a href="/php.html">PHP</a> &middot; <a href="/lua.html">Lua</a> &middot; <a href="/perl.html">Perl</a> &middot; <a href="/sql.html">SQL</a> &middot; <a href="/bash.html">Bash</a> &middot; <a href="/webassembly.html">WebAssembly</a> &middot; <a href="/cobol.html">COBOL</a></p>
+<p><a href="/compiled-vs-interpreted.html">Compiled vs interpreted</a> &middot; <a href="/jit-vs-aot.html">JIT vs AOT</a> &middot; <a href="/bytecode-vs-machine-code.html">Bytecode vs machine code</a> &middot; <a href="/languages.html">All 28 languages</a> &middot; <a href="/objections.html">Objections</a> &middot; <a href="/check-our-work.html">Check our work</a> &middot; <a href="/about.html">About the author</a> &middot; <a href="/privacy.html">Privacy</a></p>
+<p class="byline">By <a href="https://adamzacharywasserman.com/">Adam Zachary Wasserman</a>, author of <a href="https://honestcode.software">Honest Code</a>. Updated <time datetime="2026-12-14">14 December 2026</time>. Every number comes from <a href="/check-our-work.html">code you can rerun</a>.</p>
 </footer>
 </body>
 </html>

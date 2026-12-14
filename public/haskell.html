@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is Haskell Compiled or Interpreted? Native Code via GHC</title>
+<meta name="description" content="Haskell is compiled ahead of time to native machine code by GHC (native backend or LLVM), with an optional bytecode interpreter (GHCi) for interactive use.">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta name="author" content="Adam Zachary Wasserman">
+<link rel="canonical" href="https://isitcompiled.com/haskell.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0a0c'/%3E%3Ctext x='4' y='23' font-family='monospace' font-size='18' font-weight='700' fill='%232a9d8f'%3E%3E_%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="isitcompiled.com">
+<meta property="og:title" content="Is Haskell Compiled or Interpreted? Native Code via GHC">
+<meta property="og:description" content="Haskell is compiled ahead of time to native machine code by GHC (native backend or LLVM), with an optional bytecode interpreter (GHCi) for interactive use.">
+<meta property="og:url" content="https://isitcompiled.com/haskell.html">
+<meta property="og:image" content="https://isitcompiled.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Is Haskell Compiled or Interpreted? Native Code via GHC">
+<meta name="twitter:description" content="Haskell is compiled ahead of time to native machine code by GHC (native backend or LLVM), with an optional bytecode interpreter (GHCi) for interactive use.">
+<meta name="twitter:image" content="https://isitcompiled.com/og.png">
+<script defer type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "805d13da81e2488a9b852d0fa519045f"}'></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Is Haskell Compiled or Interpreted? Native Code via GHC", "description": "Haskell is compiled ahead of time to native machine code by GHC (native backend or LLVM), with an optional bytecode interpreter (GHCi) for interactive use.", "url": "https://isitcompiled.com/haskell.html", "mainEntityOfPage": "https://isitcompiled.com/haskell.html", "datePublished": "2026-12-14", "dateModified": "2026-12-14", "inLanguage": "en", "author": {"@type": "Person", "@id": "https://adamzacharywasserman.com/#person", "name": "Adam Zachary Wasserman", "url": "https://adamzacharywasserman.com", "sameAs": ["https://github.com/adamzwasserman", "https://adamzacharywasserman.com", "https://orcid.org/0009-0002-8865-6583", "https://www.wikidata.org/wiki/Q140256458"]}, "publisher": {"@type": "Organization", "name": "isitcompiled.com", "url": "https://isitcompiled.com/"}, "image": "https://isitcompiled.com/og.png"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Is it compiled?", "item": "https://isitcompiled.com/"}, {"@type": "ListItem", "position": 2, "name": "Is Haskell compiled?", "item": "https://isitcompiled.com/haskell.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Haskell compiled or interpreted?", "acceptedAnswer": {"@type": "Answer", "text": "Production Haskell is compiled ahead of time to native machine code by GHC. Interactive development uses ghci, which compiles expressions to bytecode and runs them interactively."}}, {"@type": "Question", "name": "Does Haskell have a virtual machine?", "acceptedAnswer": {"@type": "Answer", "text": "No bytecode VM for compiled binaries. GHC emits native machine code linked with the GHC Runtime System (RTS), which handles garbage collection and lightweight threads."}}, {"@type": "Question", "name": "Does GHC use LLVM?", "acceptedAnswer": {"@type": "Answer", "text": "GHC has its own fast native code generator by default and an optional LLVM backend (-fllvm) that can vectorize tight numerical loops."}}, {"@type": "Question", "name": "Why can Haskell code sometimes use lots of memory?", "acceptedAnswer": {"@type": "Answer", "text": "Because Haskell is lazy by default, unevaluated expressions accumulate as heap thunks ('space leaks') unless GHC's strictness analyzer or strict data fields force evaluation."}}, {"@type": "Question", "name": "How does Haskell compare to OCaml and Rust?", "acceptedAnswer": {"@type": "Answer", "text": "Like OCaml, Haskell compiles AOT to native code with a GC and rich static types (OCaml is strict by default). Unlike Rust, Haskell embeds a garbage-collected runtime."}}]}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Literata:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#0a0a0c; --fg:#c8c8d0; --muted:#9a9aa8; --bar:#e63946; --bar2:#2a9d8f; --bar3:#e63946; --gold:#e9c46a; --line:#1e1e26; --box:#111116; --mono:'JetBrains Mono',ui-monospace,monospace; --serif:'Literata',Georgia,serif; }
+  body { background:var(--bg); color:var(--fg); font:18px/1.6 var(--serif); max-width:42rem; margin:0 auto; padding:2rem 1rem; }
+  h1 { font-size:1.6rem; line-height:1.25; }
+  h1 em { font-style:normal; text-transform:uppercase; border-bottom:3px solid var(--bar2); }
+  h2 { font-size:1.2rem; margin-top:2rem; }
+  a { color:var(--bar2); }
+  nav { display:flex; flex-wrap:wrap; gap:1rem; font-size:.95rem; border-bottom:1px solid var(--line); padding-bottom:.75rem; margin-bottom:1.5rem; }
+  footer { border-top:1px solid var(--line); margin-top:3rem; padding-top:1rem; font-size:.9rem; color:var(--muted); }
+  table { border-collapse:collapse; width:100%; font-size:.95rem; }
+  th, td { text-align:left; padding:.4rem .5rem; border-bottom:1px solid var(--line); vertical-align:top; }
+  td.n, th.n { text-align:right; }
+  h1, h2, nav, .label, .stops, label.power, th, code, pre, .callout { font-family:var(--mono); }
+  h1, h2 { color:var(--fg); }
+  input { accent-color:var(--bar2); }
+  .answer { border-left:4px solid var(--gold); background:var(--box); padding:.75rem 1rem; border-radius:0 6px 6px 0; font-size:1.05rem; }
+  .callout { border:1px solid var(--line); border-left:4px solid var(--bar2); background:var(--box); padding:.85rem 1rem; border-radius:0 6px 6px 0; font-size:.92rem; margin-top:2rem; font-family:var(--serif); }
+  .callout strong { font-family:var(--mono); color:var(--fg); }
+  .byline { color:var(--muted); font-size:.9rem; }
+  h3 { font-size:1rem; font-family:var(--mono); margin-top:1.5rem; }
+</style>
+</head>
+<body>
+<nav><a href="/">Speed</a><a href="/memory.html">Memory</a><a href="/languages.html">Languages</a><a href="/compiled-vs-interpreted.html">Compiled vs interpreted</a><a href="/objections.html">Objections</a><a href="/check-our-work.html">Check our work</a></nav>
+<main>
+<h1>Is Haskell compiled or interpreted?</h1>
+<p class="answer">Haskell is a compiled language. The Glasgow Haskell Compiler (<code>ghc</code>) compiles Haskell source ahead of time through Core and STG intermediate representations into optimized native machine code (using GHC's native code generator or LLVM). GHC also ships <code>ghci</code>, an interactive bytecode interpreter used for development and REPL exploration rather than production.</p>
+<h2>Haskell execution model at a glance</h2>
+<table>
+<tr><th>Property</th><th>Haskell (GHC — native codegen / LLVM / GHCi)</th></tr>
+<tr><td>Compilation target</td><td>Native machine code (ELF, Mach-O, PE; optional WebAssembly / JavaScript backends in GHC)</td></tr>
+<tr><td>Execution model</td><td>Ahead-of-time (AOT) compiled via Core -> STG -> Cmm -> native machine code (lazy evaluation via thunks)</td></tr>
+<tr><td>AOT / JIT support</td><td>AOT static compilation (<code>-O1</code> / <code>-O2</code>); bytecode interpreter in <code>ghci</code> for interactive dev</td></tr>
+<tr><td>Runtime / VM</td><td>No VM; embedded GHC Runtime System (RTS) provides generational GC and green-thread scheduler</td></tr>
+<tr><td>Typical startup vs peak speed</td><td>Fast startup; high compiled throughput when strictness analysis eliminates unnecessary thunks</td></tr>
+</table>
+<h2>How it runs your code</h2>
+<p>GHC type-checks Haskell, desugars it into a tiny typed lambda calculus called Core, performs aggressive pure-functional optimizations (stream fusion, inlining, strictness analysis, worker/wrapper unboxing), lowers through STG and Cmm, and emits native CPU instructions via GHC's native backend or LLVM. Production Haskell executables embed the GHC Runtime System (RTS) for green threads and garbage collection.</p>
+<h2>Does that make Haskell fast?</h2>
+<p>With <code>-O2</code> enabled, GHC's purity-enabled optimizations can fuse intermediate lists away completely and produce tight unboxed native loops. However, Haskell's default lazy evaluation allocates thunks if strictness is not analyzed or annotated—making optimization flags and data strictness decisive for real performance.</p>
+
+<h2>Questions</h2>
+<h3>Is Haskell compiled or interpreted?</h3>
+<p>Production Haskell is compiled ahead of time to native machine code by GHC. Interactive development uses <code>ghci</code>, which compiles expressions to bytecode and runs them interactively.</p>
+<h3>Does Haskell have a virtual machine?</h3>
+<p>No bytecode VM for compiled binaries. GHC emits native machine code linked with the GHC Runtime System (RTS), which handles garbage collection and lightweight threads.</p>
+<h3>Does GHC use LLVM?</h3>
+<p>GHC has its own fast native code generator by default and an optional LLVM backend (<code>-fllvm</code>) that can vectorize tight numerical loops.</p>
+<h3>Why can Haskell code sometimes use lots of memory?</h3>
+<p>Because Haskell is lazy by default, unevaluated expressions accumulate as heap thunks ('space leaks') unless GHC's strictness analyzer or strict data fields force evaluation.</p>
+<h3>How does Haskell compare to OCaml and Rust?</h3>
+<p>Like <a href="/ocaml.html">OCaml</a>, Haskell compiles AOT to native code with a GC and rich static types (OCaml is strict by default). Unlike <a href="/rust.html">Rust</a>, Haskell embeds a garbage-collected runtime.</p>
+<div class="callout"><strong>Why architecture beats language labels:</strong> Across every runtime measured on this site, plain functions without hidden object state ran 2&times; to 5&times; faster than equivalent class-based code. Explore the 16 state-elimination principles in <a href="https://honestcode.software/">Honest Code</a>, the structural verification thesis in <a href="https://openhonest.org/finite-testability.html">Finite Testability</a>, or more empirical research at <a href="https://adamzacharywasserman.com/">adamzacharywasserman.com</a>.</div>
+<h2>Compare with other languages</h2>
+<p>Compare with <a href="/ocaml.html">OCaml</a> &middot; <a href="/scala.html">Scala</a> &middot; <a href="/rust.html">Rust</a> &middot; <a href="/elixir.html">Elixir</a> &middot; <a href="/cpp.html">C++</a> &middot; <a href="/jit-vs-aot.html">JIT vs AOT</a> &middot; <a href="/bytecode-vs-machine-code.html">Bytecode vs machine code</a> &middot; <a href="/compiled-vs-interpreted.html">Compiled vs interpreted</a> &middot; <a href="/">Measured times</a></p>
+</main>
+<footer>
+<p>Is it compiled or interpreted? <a href="/python.html">Python</a> &middot; <a href="/java.html">Java</a> &middot; <a href="/javascript.html">JavaScript</a> &middot; <a href="/typescript.html">TypeScript</a> &middot; <a href="/c.html">C</a> &middot; <a href="/cpp.html">C++</a> &middot; <a href="/csharp.html">C#</a> &middot; <a href="/go.html">Go</a> &middot; <a href="/rust.html">Rust</a> &middot; <a href="/zig.html">Zig</a> &middot; <a href="/kotlin.html">Kotlin</a> &middot; <a href="/swift.html">Swift</a> &middot; <a href="/dart.html">Dart</a> &middot; <a href="/scala.html">Scala</a> &middot; <a href="/elixir.html">Elixir</a> &middot; <a href="/haskell.html">Haskell</a> &middot; <a href="/ocaml.html">OCaml</a> &middot; <a href="/julia.html">Julia</a> &middot; <a href="/mojo.html">Mojo</a> &middot; <a href="/r.html">R</a> &middot; <a href="/ruby.html">Ruby</a> &middot; <a href="/php.html">PHP</a> &middot; <a href="/lua.html">Lua</a> &middot; <a href="/perl.html">Perl</a> &middot; <a href="/sql.html">SQL</a> &middot; <a href="/bash.html">Bash</a> &middot; <a href="/webassembly.html">WebAssembly</a> &middot; <a href="/cobol.html">COBOL</a></p>
+<p><a href="/compiled-vs-interpreted.html">Compiled vs interpreted</a> &middot; <a href="/jit-vs-aot.html">JIT vs AOT</a> &middot; <a href="/bytecode-vs-machine-code.html">Bytecode vs machine code</a> &middot; <a href="/languages.html">All 28 languages</a> &middot; <a href="/objections.html">Objections</a> &middot; <a href="/check-our-work.html">Check our work</a> &middot; <a href="/about.html">About the author</a> &middot; <a href="/privacy.html">Privacy</a></p>
+<p class="byline">By <a href="https://adamzacharywasserman.com/">Adam Zachary Wasserman</a>, author of <a href="https://honestcode.software">Honest Code</a>. Updated <time datetime="2026-12-14">14 December 2026</time>. Every number comes from <a href="/check-our-work.html">code you can rerun</a>.</p>
+</footer>
+</body>
+</html>

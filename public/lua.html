@@ -3,26 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Is Lua Compiled or Interpreted? The Short Answer</title>
-<meta name="description" content="Lua is compiled to bytecode, and a small virtual machine runs the bytecode. Standard Lua has no JIT. LuaJIT, a separate implementation, does.">
+<title>Is Lua Compiled or Interpreted? Bytecode VM vs LuaJIT</title>
+<meta name="description" content="Lua compiles source to register-based bytecode before running on a tiny VM. Standard Lua has no JIT; LuaJIT compiles hot traces to machine code.">
 <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
 <meta name="author" content="Adam Zachary Wasserman">
 <link rel="canonical" href="https://isitcompiled.com/lua.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0a0c'/%3E%3Ctext x='4' y='23' font-family='monospace' font-size='18' font-weight='700' fill='%232a9d8f'%3E%3E_%3C/text%3E%3C/svg%3E">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="isitcompiled.com">
-<meta property="og:title" content="Is Lua Compiled or Interpreted? The Short Answer">
-<meta property="og:description" content="Lua is compiled to bytecode, and a small virtual machine runs the bytecode. Standard Lua has no JIT. LuaJIT, a separate implementation, does.">
+<meta property="og:title" content="Is Lua Compiled or Interpreted? Bytecode VM vs LuaJIT">
+<meta property="og:description" content="Lua compiles source to register-based bytecode before running on a tiny VM. Standard Lua has no JIT; LuaJIT compiles hot traces to machine code.">
 <meta property="og:url" content="https://isitcompiled.com/lua.html">
 <meta property="og:image" content="https://isitcompiled.com/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Is Lua Compiled or Interpreted? The Short Answer">
-<meta name="twitter:description" content="Lua is compiled to bytecode, and a small virtual machine runs the bytecode. Standard Lua has no JIT. LuaJIT, a separate implementation, does.">
+<meta name="twitter:title" content="Is Lua Compiled or Interpreted? Bytecode VM vs LuaJIT">
+<meta name="twitter:description" content="Lua compiles source to register-based bytecode before running on a tiny VM. Standard Lua has no JIT; LuaJIT compiles hot traces to machine code.">
 <meta name="twitter:image" content="https://isitcompiled.com/og.png">
 <script defer type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "805d13da81e2488a9b852d0fa519045f"}'></script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Is Lua Compiled or Interpreted? The Short Answer", "description": "Lua is compiled to bytecode, and a small virtual machine runs the bytecode. Standard Lua has no JIT. LuaJIT, a separate implementation, does.", "url": "https://isitcompiled.com/lua.html", "mainEntityOfPage": "https://isitcompiled.com/lua.html", "datePublished": "2026-10-05", "dateModified": "2026-12-11", "inLanguage": "en", "author": {"@type": "Person", "@id": "https://adamzacharywasserman.com/#person", "name": "Adam Zachary Wasserman", "url": "https://adamzacharywasserman.com", "sameAs": ["https://github.com/adamzwasserman", "https://adamzacharywasserman.com", "https://orcid.org/0009-0002-8865-6583", "https://www.wikidata.org/wiki/Q140256458"]}, "publisher": {"@type": "Organization", "name": "isitcompiled.com", "url": "https://isitcompiled.com/"}, "image": "https://isitcompiled.com/og.png"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Is it compiled?", "item": "https://isitcompiled.com/"}, {"@type": "ListItem", "position": 2, "name": "Is Lua compiled?", "item": "https://isitcompiled.com/lua.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Lua interpreted?", "acceptedAnswer": {"@type": "Answer", "text": "Standard Lua compiles to bytecode and runs it on a virtual machine. It does not execute source text directly."}}, {"@type": "Question", "name": "Does Lua have a JIT?", "acceptedAnswer": {"@type": "Answer", "text": "Standard Lua does not. LuaJIT does."}}, {"@type": "Question", "name": "Why is LuaJIT faster than Lua?", "acceptedAnswer": {"@type": "Answer", "text": "LuaJIT compiles hot code to machine code while the program runs. Standard Lua keeps stepping through bytecode."}}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Is Lua Compiled or Interpreted? Bytecode VM vs LuaJIT", "description": "Lua compiles source to register-based bytecode before running on a tiny VM. Standard Lua has no JIT; LuaJIT compiles hot traces to machine code.", "url": "https://isitcompiled.com/lua.html", "mainEntityOfPage": "https://isitcompiled.com/lua.html", "datePublished": "2026-10-05", "dateModified": "2026-12-14", "inLanguage": "en", "author": {"@type": "Person", "@id": "https://adamzacharywasserman.com/#person", "name": "Adam Zachary Wasserman", "url": "https://adamzacharywasserman.com", "sameAs": ["https://github.com/adamzwasserman", "https://adamzacharywasserman.com", "https://orcid.org/0009-0002-8865-6583", "https://www.wikidata.org/wiki/Q140256458"]}, "publisher": {"@type": "Organization", "name": "isitcompiled.com", "url": "https://isitcompiled.com/"}, "image": "https://isitcompiled.com/og.png"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Is it compiled?", "item": "https://isitcompiled.com/"}, {"@type": "ListItem", "position": 2, "name": "Is Lua compiled?", "item": "https://isitcompiled.com/lua.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Lua compiled or interpreted?", "acceptedAnswer": {"@type": "Answer", "text": "Lua is compiled to register-based bytecode before it runs, either automatically on load or ahead of time with luac. A virtual machine then executes that bytecode."}}, {"@type": "Question", "name": "Does standard Lua have a JIT compiler?", "acceptedAnswer": {"@type": "Answer", "text": "No. Official PUC-Rio Lua prioritizes ANSI-C portability and tiny binary size over JIT complexity. LuaJIT is a separate implementation that includes a high-performance tracing JIT."}}, {"@type": "Question", "name": "Why is LuaJIT so much faster than standard Lua?", "acceptedAnswer": {"@type": "Answer", "text": "LuaJIT detects hot loops at runtime and compiles them into specialized native machine code, eliminating bytecode dispatch and dynamic type-checking overhead on hot paths."}}, {"@type": "Question", "name": "Can you precompile Lua scripts?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The luac tool compiles .lua files into binary bytecode chunks that load faster without re-parsing source text (though they still run on the Lua VM)."}}, {"@type": "Question", "name": "How does Lua compare to Python and JavaScript?", "acceptedAnswer": {"@type": "Answer", "text": "Like Python, standard Lua runs bytecode on a VM with no JIT while an alternate runtime (LuaJIT, like PyPy) adds a tracing JIT. Like JavaScript, Lua is heavily embedded inside host engines (games, Redis, Nginx/OpenResty)."}}]}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Literata:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
@@ -36,39 +36,56 @@
   nav { display:flex; flex-wrap:wrap; gap:1rem; font-size:.95rem; border-bottom:1px solid var(--line); padding-bottom:.75rem; margin-bottom:1.5rem; }
   footer { border-top:1px solid var(--line); margin-top:3rem; padding-top:1rem; font-size:.9rem; color:var(--muted); }
   table { border-collapse:collapse; width:100%; font-size:.95rem; }
-  th, td { text-align:left; padding:.4rem .5rem; border-bottom:1px solid var(--line); }
+  th, td { text-align:left; padding:.4rem .5rem; border-bottom:1px solid var(--line); vertical-align:top; }
   td.n, th.n { text-align:right; }
   h1, h2, nav, .label, .stops, label.power, th, code, pre, .callout { font-family:var(--mono); }
   h1, h2 { color:var(--fg); }
   input { accent-color:var(--bar2); }
   .answer { border-left:4px solid var(--gold); background:var(--box); padding:.75rem 1rem; border-radius:0 6px 6px 0; font-size:1.05rem; }
+  .callout { border:1px solid var(--line); border-left:4px solid var(--bar2); background:var(--box); padding:.85rem 1rem; border-radius:0 6px 6px 0; font-size:.92rem; margin-top:2rem; font-family:var(--serif); }
+  .callout strong { font-family:var(--mono); color:var(--fg); }
   .byline { color:var(--muted); font-size:.9rem; }
   h3 { font-size:1rem; font-family:var(--mono); margin-top:1.5rem; }
 </style>
 </head>
 <body>
-<nav><a href="/">Speed</a><a href="/memory.html">Memory</a><a href="/languages.html">Languages</a><a href="/objections.html">Objections</a><a href="/check-our-work.html">Check our work</a></nav>
+<nav><a href="/">Speed</a><a href="/memory.html">Memory</a><a href="/languages.html">Languages</a><a href="/compiled-vs-interpreted.html">Compiled vs interpreted</a><a href="/objections.html">Objections</a><a href="/check-our-work.html">Check our work</a></nav>
 <main>
 <h1>Is Lua compiled or interpreted?</h1>
-<p class="answer">Lua is compiled to bytecode, and a small virtual machine runs the bytecode. Standard Lua has no JIT. LuaJIT, a separate implementation, does.</p>
+<p class="answer">Lua is compiled to bytecode before it executes, never interpreted line by line. Standard PUC-Rio Lua compiles source code on load (or ahead of time via <code>luac</code>) into compact register-based bytecode and runs it on a tiny virtual machine with no JIT. LuaJIT, an independent implementation, adds a tracing JIT compiler that emits near-C native machine code.</p>
+<h2>Lua execution model at a glance</h2>
+<table>
+<tr><th>Property</th><th>Lua (PUC-Rio Lua 5.4 / LuaJIT)</th></tr>
+<tr><td>Compilation target</td><td>Register-based Lua bytecode (<code>luac</code> precompilation optional); machine code under LuaJIT</td></tr>
+<tr><td>Execution model</td><td>Compiled to bytecode on load, executed by a register-based VM (tracing JIT in LuaJIT)</td></tr>
+<tr><td>AOT / JIT support</td><td>Bytecode precompilation via <code>luac</code>; no JIT in standard Lua; tracing JIT in LuaJIT</td></tr>
+<tr><td>Runtime / VM</td><td>Compact embeddable C virtual machine (~300 KB) with incremental/generational GC</td></tr>
+<tr><td>Typical startup vs peak speed</td><td>Sub-millisecond startup; modest VM speed in PUC-Rio Lua, near-C peak speed in LuaJIT</td></tr>
+</table>
 <h2>How it runs your code</h2>
-<p>Lua compiles source code to bytecode when it loads a script, and its register-based virtual machine runs the bytecode. The standard implementation is small and does little optimizing. LuaJIT compiles hot code to machine code and runs many programs several times faster, which shows again that speed belongs to the implementation and not to the language.</p>
+<p>When Lua loads a script, its single-pass compiler translates source straight into register-based VM bytecode (you can also precompile scripts to binary chunks with <code>luac</code>). Standard Lua's VM executes those bytecode instructions in a tight C loop designed for portability and tiny memory footprint. LuaJIT replaces that VM with an assembly-written interpreter plus a tracing JIT that compiles hot loops directly to native machine code.</p>
 <h2>Does that make Lua slow?</h2>
-<p>We have not measured Lua on this site. The pattern matches Python and Ruby: with no JIT, the virtual machine steps through bytecode, and an implementation with a JIT removes most of that cost.</p>
+<p>We have not yet added Lua to our measured harness, but Lua vs LuaJIT is one of the clearest proofs of this site's thesis: the exact same Lua source code runs like a bytecode VM in standard Lua and approaches C speed in LuaJIT. Speed belongs to the optimizer in the implementation, not to the language.</p>
+
 <h2>Questions</h2>
-<h3>Is Lua interpreted?</h3>
-<p>Standard Lua compiles to bytecode and runs it on a virtual machine. It does not execute source text directly.</p>
-<h3>Does Lua have a JIT?</h3>
-<p>Standard Lua does not. LuaJIT does.</p>
-<h3>Why is LuaJIT faster than Lua?</h3>
-<p>LuaJIT compiles hot code to machine code while the program runs. Standard Lua keeps stepping through bytecode.</p>
-<h2>Related</h2>
-<p><a href="/python.html">Is Python compiled?</a> &middot; <a href="/ruby.html">Is Ruby compiled?</a> &middot; <a href="/perl.html">Is Perl compiled?</a> &middot; <a href="/compiled-vs-interpreted.html">Compiled vs interpreted</a> &middot; <a href="/">Why optimization decides speed</a></p>
+<h3>Is Lua compiled or interpreted?</h3>
+<p>Lua is compiled to register-based bytecode before it runs, either automatically on load or ahead of time with <code>luac</code>. A virtual machine then executes that bytecode.</p>
+<h3>Does standard Lua have a JIT compiler?</h3>
+<p>No. Official PUC-Rio Lua prioritizes ANSI-C portability and tiny binary size over JIT complexity. LuaJIT is a separate implementation that includes a high-performance tracing JIT.</p>
+<h3>Why is LuaJIT so much faster than standard Lua?</h3>
+<p>LuaJIT detects hot loops at runtime and compiles them into specialized native machine code, eliminating bytecode dispatch and dynamic type-checking overhead on hot paths.</p>
+<h3>Can you precompile Lua scripts?</h3>
+<p>Yes. The <code>luac</code> tool compiles <code>.lua</code> files into binary bytecode chunks that load faster without re-parsing source text (though they still run on the Lua VM).</p>
+<h3>How does Lua compare to Python and JavaScript?</h3>
+<p>Like <a href="/python.html">Python</a>, standard Lua runs bytecode on a VM with no JIT while an alternate runtime (LuaJIT, like PyPy) adds a tracing JIT. Like <a href="/javascript.html">JavaScript</a>, Lua is heavily embedded inside host engines (games, Redis, Nginx/OpenResty).</p>
+<div class="callout"><strong>Why architecture beats language labels:</strong> Across every runtime measured on this site, plain functions without hidden object state ran 2&times; to 5&times; faster than equivalent class-based code. Explore the 16 state-elimination principles in <a href="https://honestcode.software/">Honest Code</a>, the structural verification thesis in <a href="https://openhonest.org/finite-testability.html">Finite Testability</a>, or more empirical research at <a href="https://adamzacharywasserman.com/">adamzacharywasserman.com</a>.</div>
+<h2>Compare with other languages</h2>
+<p>Compare with <a href="/python.html">Python</a> &middot; <a href="/ruby.html">Ruby</a> &middot; <a href="/javascript.html">JavaScript</a> &middot; <a href="/c.html">C</a> &middot; <a href="/perl.html">Perl</a> &middot; <a href="/zig.html">Zig</a> &middot; <a href="/jit-vs-aot.html">JIT vs AOT</a> &middot; <a href="/bytecode-vs-machine-code.html">Bytecode vs machine code</a> &middot; <a href="/compiled-vs-interpreted.html">Compiled vs interpreted</a> &middot; <a href="/">Measured times</a></p>
 </main>
 <footer>
-<p>Is it compiled or interpreted? <a href="/python.html">Python</a> &middot; <a href="/java.html">Java</a> &middot; <a href="/javascript.html">JavaScript</a> &middot; <a href="/typescript.html">TypeScript</a> &middot; <a href="/cpp.html">C++</a> &middot; <a href="/csharp.html">C#</a> &middot; <a href="/go.html">Go language</a> &middot; <a href="/rust.html">Rust</a> &middot; <a href="/kotlin.html">Kotlin</a> &middot; <a href="/swift.html">Swift</a> &middot; <a href="/ruby.html">Ruby</a> &middot; <a href="/php.html">PHP</a> &middot; <a href="/lua.html">Lua</a> &middot; <a href="/perl.html">Perl</a></p>
-<p><a href="/compiled-vs-interpreted.html">Compiled vs interpreted</a> &middot; <a href="/languages.html">All languages</a> &middot; <a href="/objections.html">Objections</a> &middot; <a href="/check-our-work.html">Check our work</a> &middot; <a href="/about.html">About the author</a></p>
-<p class="byline">By Adam Zachary Wasserman, author of <a href="https://honestcode.software">Honest Code</a>. Updated <time datetime="2026-10-05">5 October 2026</time>. Every number comes from <a href="/check-our-work.html">code you can rerun</a>.</p>
+<p>Is it compiled or interpreted? <a href="/python.html">Python</a> &middot; <a href="/java.html">Java</a> &middot; <a href="/javascript.html">JavaScript</a> &middot; <a href="/typescript.html">TypeScript</a> &middot; <a href="/c.html">C</a> &middot; <a href="/cpp.html">C++</a> &middot; <a href="/csharp.html">C#</a> &middot; <a href="/go.html">Go</a> &middot; <a href="/rust.html">Rust</a> &middot; <a href="/zig.html">Zig</a> &middot; <a href="/kotlin.html">Kotlin</a> &middot; <a href="/swift.html">Swift</a> &middot; <a href="/dart.html">Dart</a> &middot; <a href="/scala.html">Scala</a> &middot; <a href="/elixir.html">Elixir</a> &middot; <a href="/haskell.html">Haskell</a> &middot; <a href="/ocaml.html">OCaml</a> &middot; <a href="/julia.html">Julia</a> &middot; <a href="/mojo.html">Mojo</a> &middot; <a href="/r.html">R</a> &middot; <a href="/ruby.html">Ruby</a> &middot; <a href="/php.html">PHP</a> &middot; <a href="/lua.html">Lua</a> &middot; <a href="/perl.html">Perl</a> &middot; <a href="/sql.html">SQL</a> &middot; <a href="/bash.html">Bash</a> &middot; <a href="/webassembly.html">WebAssembly</a> &middot; <a href="/cobol.html">COBOL</a></p>
+<p><a href="/compiled-vs-interpreted.html">Compiled vs interpreted</a> &middot; <a href="/jit-vs-aot.html">JIT vs AOT</a> &middot; <a href="/bytecode-vs-machine-code.html">Bytecode vs machine code</a> &middot; <a href="/languages.html">All 28 languages</a> &middot; <a href="/objections.html">Objections</a> &middot; <a href="/check-our-work.html">Check our work</a> &middot; <a href="/about.html">About the author</a> &middot; <a href="/privacy.html">Privacy</a></p>
+<p class="byline">By <a href="https://adamzacharywasserman.com/">Adam Zachary Wasserman</a>, author of <a href="https://honestcode.software">Honest Code</a>. Updated <time datetime="2026-12-14">14 December 2026</time>. Every number comes from <a href="/check-our-work.html">code you can rerun</a>.</p>
 </footer>
 </body>
 </html>

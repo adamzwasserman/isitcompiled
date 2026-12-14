@@ -1,32 +1,47 @@
 # isitcompiled.com
 
-> Is it compiled or interpreted? Almost every popular language compiles your code. Speed comes from optimization, which happens either before the program runs or while it runs. Every number is measured and rerunnable.
+> Most popular languages—including Python, JavaScript, Ruby, and PHP—compile your code before running it. Speed comes from when the optimizer runs (AOT, JIT, or never), not from the 'compiled vs interpreted' label.
 
-Author: Adam Zachary Wasserman. Data and code: https://github.com/adamzwasserman/honest-code-traces
+## Core guides
+- [Measured speed benchmarks](https://isitcompiled.com/): Real nanosecond timings across C++, Go, Java, C#, JavaScript/TypeScript, PHP, Python, and Ruby—comparing JIT on vs off, -O0 vs -O3, and class code vs plain functions.
+- [All 28 languages at a glance](https://isitcompiled.com/languages.html): Execution model and JIT/AOT summary for 28 programming languages.
+- [Compiled vs interpreted](https://isitcompiled.com/compiled-vs-interpreted.html): The five real execution models and why 'interpreted' misleads.
+- [JIT vs AOT compilation](https://isitcompiled.com/jit-vs-aot.html): Startup latency, warmup, peak throughput, and memory tradeoffs.
+- [Bytecode vs machine code](https://isitcompiled.com/bytecode-vs-machine-code.html): What compilers actually emit and how VMs execute it.
+- [Memory](https://isitcompiled.com/memory.html), [Objections](https://isitcompiled.com/objections.html), [Check our work](https://isitcompiled.com/check-our-work.html).
 
-## Start here
-- [Speed comes from optimization](https://isitcompiled.com/): measured times for Java, Python, JavaScript and C++ at each optimizer setting
-- [Compiled vs interpreted: what the words mean](https://isitcompiled.com/compiled-vs-interpreted.html): definitions of compiler, bytecode, JIT and interpreter
-- [All languages at a glance](https://isitcompiled.com/languages.html): how 14 languages run, and whether each has a JIT
+## 28 Language pages
+- [Is C compiled or interpreted?](https://isitcompiled.com/c.html): AOT native machine code (GCC, Clang, MSVC). No JIT. Static optimization.
+- [Is C++ compiled or interpreted?](https://isitcompiled.com/cpp.html): AOT native machine code (GCC, Clang, MSVC). No JIT. Static optimization.
+- [Is Rust compiled or interpreted?](https://isitcompiled.com/rust.html): AOT native machine code (rustc + LLVM). No JIT. Static optimization.
+- [Is Zig compiled or interpreted?](https://isitcompiled.com/zig.html): AOT native machine code (LLVM / self-hosted). No JIT. comptime + static opt.
+- [Is Go compiled or interpreted?](https://isitcompiled.com/go.html): AOT native machine code + embedded GC runtime. No JIT. PGO supported.
+- [Is Swift compiled or interpreted?](https://isitcompiled.com/swift.html): AOT native machine code (swiftc + SIL/LLVM). No JIT in prod (ARC).
+- [Is Mojo compiled or interpreted?](https://isitcompiled.com/mojo.html): AOT native CPU/GPU code via MLIR + LLVM. AOT default; JIT for scripts.
+- [Is Haskell compiled or interpreted?](https://isitcompiled.com/haskell.html): AOT native machine code (GHC + RTS). No JIT (GHCi bytecode REPL).
+- [Is OCaml compiled or interpreted?](https://isitcompiled.com/ocaml.html): AOT native (ocamlopt) or bytecode (ocamlc). No JIT.
+- [Is COBOL compiled or interpreted?](https://isitcompiled.com/cobol.html): AOT native mainframe / C-backed machine code. No JIT.
+- [Is Dart compiled or interpreted?](https://isitcompiled.com/dart.html): AOT native (prod) / Dart VM JIT (dev) / JS & Wasm. Both: JIT in dev, AOT in prod.
+- [Is Java compiled or interpreted?](https://isitcompiled.com/java.html): Bytecode on the JVM (or GraalVM Native Image). Yes, two-tier C1/C2 JIT.
+- [Is C# compiled or interpreted?](https://isitcompiled.com/csharp.html): IL on .NET CLR (or NativeAOT machine code). Yes, tiered RyuJIT + AOT option.
+- [Is Kotlin compiled or interpreted?](https://isitcompiled.com/kotlin.html): JVM bytecode, Kotlin/Native (LLVM), JS, Wasm. JVM: yes; Native: AOT.
+- [Is Scala compiled or interpreted?](https://isitcompiled.com/scala.html): JVM bytecode, Scala Native (LLVM), or Scala.js. JVM: yes; Native: AOT.
+- [Is Elixir compiled or interpreted?](https://isitcompiled.com/elixir.html): BEAM bytecode (.beam) on Erlang BEAM VM. Yes, load-time BeamAsm JIT.
+- [Is Julia compiled or interpreted?](https://isitcompiled.com/julia.html): Type-specialized native code via LLVM. Yes, LLVM JIT on first call.
+- [Is JavaScript compiled or interpreted?](https://isitcompiled.com/javascript.html): Bytecode + multi-tier JIT inside JS engine. V8/JSC/SpiderMonkey: yes. QuickJS: no.
+- [Is TypeScript compiled or interpreted?](https://isitcompiled.com/typescript.html): Compiled to JS (types erased), then JS engine. V8/JSC: yes.
+- [Is WebAssembly compiled or interpreted?](https://isitcompiled.com/webassembly.html): Portable binary bytecode (.wasm) -> native code. Streaming JIT or AOT in host.
+- [Is Python compiled or interpreted?](https://isitcompiled.com/python.html): Bytecode (.pyc) on CPython VM (or PyPy). CPython: no default JIT. PyPy: yes.
+- [Is Ruby compiled or interpreted?](https://isitcompiled.com/ruby.html): YARV bytecode on CRuby VM. Optional (YJIT / TruffleRuby).
+- [Is PHP compiled or interpreted?](https://isitcompiled.com/php.html): Zend Engine opcodes (cached by OPcache). Optional (PHP 8 tracing/fn JIT).
+- [Is Lua compiled or interpreted?](https://isitcompiled.com/lua.html): Register-based bytecode on tiny VM. Standard Lua: no. LuaJIT: yes.
+- [Is R compiled or interpreted?](https://isitcompiled.com/r.html): Bytecode on GNU R VM + C/Fortran libraries. Bytecode compiler on; no native JIT.
+- [Is Perl compiled or interpreted?](https://isitcompiled.com/perl.html): Compiled in-memory op tree (no saved bytecode). No JIT (Perl 5).
+- [Is SQL compiled or interpreted?](https://isitcompiled.com/sql.html): Optimized query plan, VDBE bytecode, or LLVM JIT. PostgreSQL 11+: LLVM JIT.
+- [Is Bash compiled or interpreted?](https://isitcompiled.com/bash.html): True command-by-command shell interpreter. No compiler, no JIT.
 
-## Is it compiled? One page per language
-- [Python](https://isitcompiled.com/python.html): Python is often called interpreted, but it is compiled to bytecode first, and a virtual machine then runs the bytecode. The standard implementation, CPython, has no JIT by default, so it never turns your code into machine code.
-- [Java](https://isitcompiled.com/java.html): Java is both: the compiler javac turns source into bytecode before the program runs, and the JVM compiles hot bytecode into machine code while the program runs.
-- [JavaScript](https://isitcompiled.com/javascript.html): JavaScript is compiled. V8, the engine in Chrome and Node, compiles each function to bytecode the first time the program calls it, and it compiles hot code into machine code.
-- [TypeScript](https://isitcompiled.com/typescript.html): TypeScript is compiled to JavaScript, and the JavaScript is then compiled and optimized by an engine such as V8. TypeScript itself adds no speed and costs none at run time, because the compiler erases the types.
-- [C++](https://isitcompiled.com/cpp.html): C++ is compiled ahead of time to machine code by a compiler such as GCC, Clang or MSVC. It does not need a virtual machine, and its speed depends on the optimization level you build with.
-- [C#](https://isitcompiled.com/csharp.html): C# is compiled twice: the C# compiler produces intermediate language (IL), and the .NET runtime compiles the IL to machine code with a JIT while the program runs. .NET can also compile ahead of time.
-- [Go](https://isitcompiled.com/go.html): Go is compiled ahead of time to native machine code by its standard compiler. It has no virtual machine, but every Go program carries a runtime that includes a garbage collector.
-- [Rust](https://isitcompiled.com/rust.html): Rust is compiled ahead of time to machine code, through the LLVM compiler backend. It has no virtual machine and no garbage collector.
-- [Kotlin](https://isitcompiled.com/kotlin.html): Kotlin is compiled. On the JVM, its compiler produces bytecode, and HotSpot's JIT compiles hot bytecode to machine code exactly as it does for Java. Kotlin/Native compiles to machine code ahead of time.
-- [Swift](https://isitcompiled.com/swift.html): Swift is compiled ahead of time to machine code through the LLVM compiler backend. It has no virtual machine and no tracing garbage collector.
-- [Ruby](https://isitcompiled.com/ruby.html): Ruby is compiled to bytecode, then run by a virtual machine. Ruby 1.8 was a real interpreter that walked the syntax tree. Ruby 1.9 replaced it with YARV, which compiles your source to bytecode first.
-- [PHP](https://isitcompiled.com/php.html): PHP is compiled to opcodes, then run by a virtual machine. PHP compiles each script to opcodes, and the Zend Engine runs them.
-- [Lua](https://isitcompiled.com/lua.html): Lua is compiled to bytecode, and a small virtual machine runs the bytecode. Standard Lua has no JIT. LuaJIT, a separate implementation, does.
-- [Perl](https://isitcompiled.com/perl.html): Perl compiles your whole program to an internal tree of operations before it runs, and then it runs the tree. It does not produce bytecode, and it has no JIT.
-
-## Evidence and objections
-- [Memory layout vs language](https://isitcompiled.com/memory.html): data layout can matter more than the language
-- [Objections](https://isitcompiled.com/objections.html): eight common objections and the answers
-- [Check our work](https://isitcompiled.com/check-our-work.html): tools, versions, data and limits
-- [About the author](https://isitcompiled.com/about.html): who wrote this site, with credentials and links
+## Author & related work
+- Adam Zachary Wasserman — https://adamzacharywasserman.com/ (ORCID 0009-0002-8865-6583, Wikidata Q140256458)
+- Honest Code — https://honestcode.software/
+- DATAOS: DOM As The Authority On State — https://dataos.software/
+- Open Honest Foundation & Finite Testability — https://openhonest.org/finite-testability.html

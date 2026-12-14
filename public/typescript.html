@@ -3,26 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Is TypeScript Compiled or Interpreted? The Short Answer</title>
-<meta name="description" content="TypeScript compiles ahead of time to JavaScript, which engines like V8 then compile to bytecode and JIT-optimize to native machine code.">
+<title>Is TypeScript Compiled or Interpreted? Transpiled to JS</title>
+<meta name="description" content="TypeScript is compiled to JavaScript with types erased, then compiled to bytecode and JIT machine code by engines like V8. Measured Node 22 timings inside.">
 <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
 <meta name="author" content="Adam Zachary Wasserman">
 <link rel="canonical" href="https://isitcompiled.com/typescript.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0a0c'/%3E%3Ctext x='4' y='23' font-family='monospace' font-size='18' font-weight='700' fill='%232a9d8f'%3E%3E_%3C/text%3E%3C/svg%3E">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="isitcompiled.com">
-<meta property="og:title" content="Is TypeScript Compiled or Interpreted? The Short Answer">
-<meta property="og:description" content="TypeScript compiles ahead of time to JavaScript, which engines like V8 then compile to bytecode and JIT-optimize to native machine code.">
+<meta property="og:title" content="Is TypeScript Compiled or Interpreted? Transpiled to JS">
+<meta property="og:description" content="TypeScript is compiled to JavaScript with types erased, then compiled to bytecode and JIT machine code by engines like V8. Measured Node 22 timings inside.">
 <meta property="og:url" content="https://isitcompiled.com/typescript.html">
 <meta property="og:image" content="https://isitcompiled.com/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Is TypeScript Compiled or Interpreted? The Short Answer">
-<meta name="twitter:description" content="TypeScript compiles ahead of time to JavaScript, which engines like V8 then compile to bytecode and JIT-optimize to native machine code.">
+<meta name="twitter:title" content="Is TypeScript Compiled or Interpreted? Transpiled to JS">
+<meta name="twitter:description" content="TypeScript is compiled to JavaScript with types erased, then compiled to bytecode and JIT machine code by engines like V8. Measured Node 22 timings inside.">
 <meta name="twitter:image" content="https://isitcompiled.com/og.png">
 <script defer type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "805d13da81e2488a9b852d0fa519045f"}'></script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Is TypeScript Compiled or Interpreted? The Short Answer", "description": "TypeScript compiles ahead of time to JavaScript, which engines like V8 then compile to bytecode and JIT-optimize to native machine code.", "url": "https://isitcompiled.com/typescript.html", "mainEntityOfPage": "https://isitcompiled.com/typescript.html", "datePublished": "2026-10-05", "dateModified": "2026-12-11", "inLanguage": "en", "author": {"@type": "Person", "@id": "https://adamzacharywasserman.com/#person", "name": "Adam Zachary Wasserman", "url": "https://adamzacharywasserman.com", "sameAs": ["https://github.com/adamzwasserman", "https://adamzacharywasserman.com", "https://orcid.org/0009-0002-8865-6583", "https://www.wikidata.org/wiki/Q140256458"]}, "publisher": {"@type": "Organization", "name": "isitcompiled.com", "url": "https://isitcompiled.com/"}, "image": "https://isitcompiled.com/og.png"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Is it compiled?", "item": "https://isitcompiled.com/"}, {"@type": "ListItem", "position": 2, "name": "Is TypeScript compiled?", "item": "https://isitcompiled.com/typescript.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is TypeScript interpreted?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is compiled to JavaScript, and the JavaScript engine compiles and optimizes that code."}}, {"@type": "Question", "name": "Do types make TypeScript code faster?", "acceptedAnswer": {"@type": "Answer", "text": "No. The compiler erases types, so the running program does not see them."}}, {"@type": "Question", "name": "Can I run TypeScript without compiling it first?", "acceptedAnswer": {"@type": "Answer", "text": "Deno and Bun run TypeScript files directly. They strip the types and run the JavaScript that remains."}}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Is TypeScript Compiled or Interpreted? Transpiled to JS", "description": "TypeScript is compiled to JavaScript with types erased, then compiled to bytecode and JIT machine code by engines like V8. Measured Node 22 timings inside.", "url": "https://isitcompiled.com/typescript.html", "mainEntityOfPage": "https://isitcompiled.com/typescript.html", "datePublished": "2026-10-05", "dateModified": "2026-12-14", "inLanguage": "en", "author": {"@type": "Person", "@id": "https://adamzacharywasserman.com/#person", "name": "Adam Zachary Wasserman", "url": "https://adamzacharywasserman.com", "sameAs": ["https://github.com/adamzwasserman", "https://adamzacharywasserman.com", "https://orcid.org/0009-0002-8865-6583", "https://www.wikidata.org/wiki/Q140256458"]}, "publisher": {"@type": "Organization", "name": "isitcompiled.com", "url": "https://isitcompiled.com/"}, "image": "https://isitcompiled.com/og.png"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Is it compiled?", "item": "https://isitcompiled.com/"}, {"@type": "ListItem", "position": 2, "name": "Is TypeScript compiled?", "item": "https://isitcompiled.com/typescript.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is TypeScript compiled or interpreted?", "acceptedAnswer": {"@type": "Answer", "text": "TypeScript is compiled (transpiled) to JavaScript before running, and modern JavaScript engines compile that JavaScript to bytecode and hot paths to native machine code via a JIT."}}, {"@type": "Question", "name": "Do TypeScript types make code run faster?", "acceptedAnswer": {"@type": "Answer", "text": "No. TypeScript erases all type annotations during compilation, so V8 and other JS engines never see them. Engines still rely on runtime type feedback (inline caches) to optimize hot code."}}, {"@type": "Question", "name": "Can I run TypeScript without a build step?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Recent Node.js versions, Deno, and Bun strip TypeScript type annotations automatically on load and hand the remaining JavaScript straight to the engine."}}, {"@type": "Question", "name": "What is the difference between compiling and transpiling TypeScript?", "acceptedAnswer": {"@type": "Answer", "text": "Transpiling is simply compiling from one high-level language (TypeScript) to another (JavaScript) rather than to bytecode or machine code. Both are forms of ahead-of-time compilation."}}, {"@type": "Question", "name": "How does TypeScript compare to C# and Kotlin?", "acceptedAnswer": {"@type": "Answer", "text": "Unlike C# and Kotlin on the JVM—whose compilers emit typed IL or JVM bytecode that the runtime optimizer can trust—TypeScript erases its types to untyped JavaScript."}}]}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Literata:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
@@ -36,43 +36,59 @@
   nav { display:flex; flex-wrap:wrap; gap:1rem; font-size:.95rem; border-bottom:1px solid var(--line); padding-bottom:.75rem; margin-bottom:1.5rem; }
   footer { border-top:1px solid var(--line); margin-top:3rem; padding-top:1rem; font-size:.9rem; color:var(--muted); }
   table { border-collapse:collapse; width:100%; font-size:.95rem; }
-  th, td { text-align:left; padding:.4rem .5rem; border-bottom:1px solid var(--line); }
+  th, td { text-align:left; padding:.4rem .5rem; border-bottom:1px solid var(--line); vertical-align:top; }
   td.n, th.n { text-align:right; }
   h1, h2, nav, .label, .stops, label.power, th, code, pre, .callout { font-family:var(--mono); }
   h1, h2 { color:var(--fg); }
   input { accent-color:var(--bar2); }
   .answer { border-left:4px solid var(--gold); background:var(--box); padding:.75rem 1rem; border-radius:0 6px 6px 0; font-size:1.05rem; }
+  .callout { border:1px solid var(--line); border-left:4px solid var(--bar2); background:var(--box); padding:.85rem 1rem; border-radius:0 6px 6px 0; font-size:.92rem; margin-top:2rem; font-family:var(--serif); }
+  .callout strong { font-family:var(--mono); color:var(--fg); }
   .byline { color:var(--muted); font-size:.9rem; }
   h3 { font-size:1rem; font-family:var(--mono); margin-top:1.5rem; }
 </style>
 </head>
 <body>
-<nav><a href="/">Speed</a><a href="/memory.html">Memory</a><a href="/languages.html">Languages</a><a href="/objections.html">Objections</a><a href="/check-our-work.html">Check our work</a></nav>
+<nav><a href="/">Speed</a><a href="/memory.html">Memory</a><a href="/languages.html">Languages</a><a href="/compiled-vs-interpreted.html">Compiled vs interpreted</a><a href="/objections.html">Objections</a><a href="/check-our-work.html">Check our work</a></nav>
 <main>
 <h1>Is TypeScript compiled or interpreted?</h1>
-<p class="answer">TypeScript is compiled to JavaScript, and the JavaScript is then compiled and optimized by an engine such as V8. TypeScript itself adds no speed and costs none at run time, because the compiler erases the types.</p>
+<p class="answer">TypeScript is compiled twice: first <code>tsc</code> (or esbuild/SWC) compiles TypeScript to plain JavaScript by erasing type annotations, and then a JavaScript engine such as V8 compiles that JavaScript to bytecode and JIT-compiles hot paths to native machine code. At runtime, TypeScript adds zero overhead and zero speed of its own.</p>
+<h2>TypeScript execution model at a glance</h2>
+<table>
+<tr><th>Property</th><th>TypeScript (<code>tsc</code> + V8 / JSC / SpiderMonkey)</th></tr>
+<tr><td>Compilation target</td><td>JavaScript source (ESNext/ES2022), then engine bytecode and JIT machine code</td></tr>
+<tr><td>Execution model</td><td>Source-to-source compilation (type erasure) followed by JS engine bytecode VM + tiered JIT</td></tr>
+<tr><td>AOT / JIT support</td><td>AOT transpilation to JS; runtime tiered JIT inside V8, JavaScriptCore, or SpiderMonkey</td></tr>
+<tr><td>Runtime / VM</td><td>JavaScript engine runtime (Node.js/V8, Bun/JSC, Deno/V8, or browser engine)</td></tr>
+<tr><td>Typical startup vs peak speed</td><td>Fast startup; 1,699 ns with JIT off vs 124 ns default on Node 22 class code (99 ns plain functions)</td></tr>
+</table>
 <h2>How it runs your code</h2>
-<p>The TypeScript compiler, tsc, checks your types and emits JavaScript. The types do not reach the running program. A JavaScript engine then runs the output, and V8 compiles each function to bytecode and hot code to machine code. Deno and Bun run TypeScript files directly by stripping the types first.</p>
+<p>The TypeScript compiler (<code>tsc</code>) checks static types at build time and emits standard JavaScript with all type annotations removed. Modern runtimes such as Node.js (type stripping), Deno, and Bun can execute <code>.ts</code> files directly by stripping types in memory before handing the resulting JavaScript to V8 or JavaScriptCore.</p>
 <h2>Does that make TypeScript slow?</h2>
-<p>TypeScript's speed is JavaScript's speed. We measured our program as TypeScript on Node 22, so the V8 numbers below are the TypeScript numbers.</p>
+<p>TypeScript's runtime speed is identical to JavaScript's speed because the types vanish before execution. We measured our program as TypeScript on Node 22, so the V8 numbers below are the TypeScript numbers: turning off V8's JIT slows the exact same code by nearly 14&times;.</p>
 <h2>What we measured</h2>
 <p>One small program, an order with items, a coupon, a discount and tax, written as an average programmer would write it. Times are nanoseconds per call.</p>
-<table><tr><th>Setting</th><th class="n">Class code</th><th class="n">Plain functions</th></tr><tr><td>JIT off (--jitless)</td><td class="n">1,699</td><td class="n">856</td></tr><tr><td>Optimizing compilers off (--no-opt)</td><td class="n">1,226</td><td class="n">587</td></tr><tr><td>Default</td><td class="n">124</td><td class="n">99</td></tr></table>
-<p>Measured with mitata, one process per setting, so there is no spread figure. See the JavaScript page for the comparison with C++ and Go.</p>
+<table><tr><th>Setting</th><th class="n">Class code</th><th class="n">Plain functions</th></tr><tr><td>JIT off (<code>--jitless</code>)</td><td class="n">1,699</td><td class="n">856</td></tr><tr><td>Optimizing compilers off (<code>--no-opt</code>)</td><td class="n">1,226</td><td class="n">587</td></tr><tr><td>Default (V8 TurboFan JIT)</td><td class="n">124</td><td class="n">99</td></tr></table>
+<p>Measured with mitata on Node 22, one process per setting. See the <a href="/javascript.html">JavaScript page</a> for the comparison with C++ and Go.</p>
 <h2>Questions</h2>
-<h3>Is TypeScript interpreted?</h3>
-<p>No. It is compiled to JavaScript, and the JavaScript engine compiles and optimizes that code.</p>
-<h3>Do types make TypeScript code faster?</h3>
-<p>No. The compiler erases types, so the running program does not see them.</p>
-<h3>Can I run TypeScript without compiling it first?</h3>
-<p>Deno and Bun run TypeScript files directly. They strip the types and run the JavaScript that remains.</p>
-<h2>Related</h2>
-<p><a href="/javascript.html">Is JavaScript compiled?</a> &middot; <a href="/kotlin.html">Is Kotlin compiled?</a> &middot; <a href="/java.html">Is Java compiled?</a> &middot; <a href="/compiled-vs-interpreted.html">Compiled vs interpreted</a> &middot; <a href="/">Why optimization decides speed</a></p>
+<h3>Is TypeScript compiled or interpreted?</h3>
+<p>TypeScript is compiled (transpiled) to JavaScript before running, and modern JavaScript engines compile that JavaScript to bytecode and hot paths to native machine code via a JIT.</p>
+<h3>Do TypeScript types make code run faster?</h3>
+<p>No. TypeScript erases all type annotations during compilation, so V8 and other JS engines never see them. Engines still rely on runtime type feedback (inline caches) to optimize hot code.</p>
+<h3>Can I run TypeScript without a build step?</h3>
+<p>Yes. Recent Node.js versions, Deno, and Bun strip TypeScript type annotations automatically on load and hand the remaining JavaScript straight to the engine.</p>
+<h3>What is the difference between compiling and transpiling TypeScript?</h3>
+<p>Transpiling is simply compiling from one high-level language (TypeScript) to another (JavaScript) rather than to bytecode or machine code. Both are forms of ahead-of-time compilation.</p>
+<h3>How does TypeScript compare to C# and Kotlin?</h3>
+<p>Unlike <a href="/csharp.html">C#</a> and <a href="/kotlin.html">Kotlin</a> on the JVM—whose compilers emit typed IL or JVM bytecode that the runtime optimizer can trust—TypeScript erases its types to untyped <a href="/javascript.html">JavaScript</a>.</p>
+<div class="callout"><strong>Building fast web apps without state-library bloat:</strong> Just as optimization—not the "interpreted" label—decides JavaScript speed, treating the browser DOM as your single source of state removes an entire layer of client overhead. Read <a href="https://dataos.software/">DATAOS: DOM As The Authority On State</a> (free book online) and <a href="https://honestcode.software/">Honest Code</a> by <a href="https://adamzacharywasserman.com/">Adam Zachary Wasserman</a>.</div>
+<h2>Compare with other languages</h2>
+<p>Compare with <a href="/javascript.html">JavaScript</a> &middot; <a href="/csharp.html">C#</a> &middot; <a href="/kotlin.html">Kotlin</a> &middot; <a href="/dart.html">Dart</a> &middot; <a href="/rust.html">Rust</a> &middot; <a href="/webassembly.html">WebAssembly</a> &middot; <a href="/jit-vs-aot.html">JIT vs AOT</a> &middot; <a href="/bytecode-vs-machine-code.html">Bytecode vs machine code</a> &middot; <a href="/compiled-vs-interpreted.html">Compiled vs interpreted</a> &middot; <a href="/">Measured times</a></p>
 </main>
 <footer>
-<p>Is it compiled or interpreted? <a href="/python.html">Python</a> &middot; <a href="/java.html">Java</a> &middot; <a href="/javascript.html">JavaScript</a> &middot; <a href="/typescript.html">TypeScript</a> &middot; <a href="/cpp.html">C++</a> &middot; <a href="/csharp.html">C#</a> &middot; <a href="/go.html">Go language</a> &middot; <a href="/rust.html">Rust</a> &middot; <a href="/kotlin.html">Kotlin</a> &middot; <a href="/swift.html">Swift</a> &middot; <a href="/ruby.html">Ruby</a> &middot; <a href="/php.html">PHP</a> &middot; <a href="/lua.html">Lua</a> &middot; <a href="/perl.html">Perl</a></p>
-<p><a href="/compiled-vs-interpreted.html">Compiled vs interpreted</a> &middot; <a href="/languages.html">All languages</a> &middot; <a href="/objections.html">Objections</a> &middot; <a href="/check-our-work.html">Check our work</a> &middot; <a href="/about.html">About the author</a></p>
-<p class="byline">By Adam Zachary Wasserman, author of <a href="https://honestcode.software">Honest Code</a>. Updated <time datetime="2026-10-05">5 October 2026</time>. Every number comes from <a href="/check-our-work.html">code you can rerun</a>.</p>
+<p>Is it compiled or interpreted? <a href="/python.html">Python</a> &middot; <a href="/java.html">Java</a> &middot; <a href="/javascript.html">JavaScript</a> &middot; <a href="/typescript.html">TypeScript</a> &middot; <a href="/c.html">C</a> &middot; <a href="/cpp.html">C++</a> &middot; <a href="/csharp.html">C#</a> &middot; <a href="/go.html">Go</a> &middot; <a href="/rust.html">Rust</a> &middot; <a href="/zig.html">Zig</a> &middot; <a href="/kotlin.html">Kotlin</a> &middot; <a href="/swift.html">Swift</a> &middot; <a href="/dart.html">Dart</a> &middot; <a href="/scala.html">Scala</a> &middot; <a href="/elixir.html">Elixir</a> &middot; <a href="/haskell.html">Haskell</a> &middot; <a href="/ocaml.html">OCaml</a> &middot; <a href="/julia.html">Julia</a> &middot; <a href="/mojo.html">Mojo</a> &middot; <a href="/r.html">R</a> &middot; <a href="/ruby.html">Ruby</a> &middot; <a href="/php.html">PHP</a> &middot; <a href="/lua.html">Lua</a> &middot; <a href="/perl.html">Perl</a> &middot; <a href="/sql.html">SQL</a> &middot; <a href="/bash.html">Bash</a> &middot; <a href="/webassembly.html">WebAssembly</a> &middot; <a href="/cobol.html">COBOL</a></p>
+<p><a href="/compiled-vs-interpreted.html">Compiled vs interpreted</a> &middot; <a href="/jit-vs-aot.html">JIT vs AOT</a> &middot; <a href="/bytecode-vs-machine-code.html">Bytecode vs machine code</a> &middot; <a href="/languages.html">All 28 languages</a> &middot; <a href="/objections.html">Objections</a> &middot; <a href="/check-our-work.html">Check our work</a> &middot; <a href="/about.html">About the author</a> &middot; <a href="/privacy.html">Privacy</a></p>
+<p class="byline">By <a href="https://adamzacharywasserman.com/">Adam Zachary Wasserman</a>, author of <a href="https://honestcode.software">Honest Code</a>. Updated <time datetime="2026-12-14">14 December 2026</time>. Every number comes from <a href="/check-our-work.html">code you can rerun</a>.</p>
 </footer>
 </body>
 </html>

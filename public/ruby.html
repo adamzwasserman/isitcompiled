@@ -3,26 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Is Ruby Compiled or Interpreted? The Short Answer</title>
-<meta name="description" content="Ruby compiles source to bytecode and runs it on the YARV virtual machine. Optional YJIT compiles hot bytecode to native machine code at runtime.">
+<title>Is Ruby Compiled or Interpreted? YARV Bytecode &amp; YJIT</title>
+<meta name="description" content="Ruby compiles source to YARV bytecode before running on a VM, and ships an optional YJIT machine-code compiler. Measured Ruby 3.3.8 timings inside.">
 <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
 <meta name="author" content="Adam Zachary Wasserman">
 <link rel="canonical" href="https://isitcompiled.com/ruby.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0a0c'/%3E%3Ctext x='4' y='23' font-family='monospace' font-size='18' font-weight='700' fill='%232a9d8f'%3E%3E_%3C/text%3E%3C/svg%3E">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="isitcompiled.com">
-<meta property="og:title" content="Is Ruby Compiled or Interpreted? The Short Answer">
-<meta property="og:description" content="Ruby compiles source to bytecode and runs it on the YARV virtual machine. Optional YJIT compiles hot bytecode to native machine code at runtime.">
+<meta property="og:title" content="Is Ruby Compiled or Interpreted? YARV Bytecode &amp; YJIT">
+<meta property="og:description" content="Ruby compiles source to YARV bytecode before running on a VM, and ships an optional YJIT machine-code compiler. Measured Ruby 3.3.8 timings inside.">
 <meta property="og:url" content="https://isitcompiled.com/ruby.html">
 <meta property="og:image" content="https://isitcompiled.com/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Is Ruby Compiled or Interpreted? The Short Answer">
-<meta name="twitter:description" content="Ruby compiles source to bytecode and runs it on the YARV virtual machine. Optional YJIT compiles hot bytecode to native machine code at runtime.">
+<meta name="twitter:title" content="Is Ruby Compiled or Interpreted? YARV Bytecode &amp; YJIT">
+<meta name="twitter:description" content="Ruby compiles source to YARV bytecode before running on a VM, and ships an optional YJIT machine-code compiler. Measured Ruby 3.3.8 timings inside.">
 <meta name="twitter:image" content="https://isitcompiled.com/og.png">
 <script defer type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "805d13da81e2488a9b852d0fa519045f"}'></script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Is Ruby Compiled or Interpreted? The Short Answer", "description": "Ruby compiles source to bytecode and runs it on the YARV virtual machine. Optional YJIT compiles hot bytecode to native machine code at runtime.", "url": "https://isitcompiled.com/ruby.html", "mainEntityOfPage": "https://isitcompiled.com/ruby.html", "datePublished": "2026-10-05", "dateModified": "2026-12-11", "inLanguage": "en", "author": {"@type": "Person", "@id": "https://adamzacharywasserman.com/#person", "name": "Adam Zachary Wasserman", "url": "https://adamzacharywasserman.com", "sameAs": ["https://github.com/adamzwasserman", "https://adamzacharywasserman.com", "https://orcid.org/0009-0002-8865-6583", "https://www.wikidata.org/wiki/Q140256458"]}, "publisher": {"@type": "Organization", "name": "isitcompiled.com", "url": "https://isitcompiled.com/"}, "image": "https://isitcompiled.com/og.png"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Is it compiled?", "item": "https://isitcompiled.com/"}, {"@type": "ListItem", "position": 2, "name": "Is Ruby compiled?", "item": "https://isitcompiled.com/ruby.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Ruby interpreted?", "acceptedAnswer": {"@type": "Answer", "text": "Not in the old sense. Ruby 1.8 walked a syntax tree. Since Ruby 1.9, YARV compiles source to bytecode and a virtual machine runs it."}}, {"@type": "Question", "name": "Does Ruby have a JIT?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. YJIT is an optional JIT in the standard implementation. JRuby and TruffleRuby have JITs too."}}, {"@type": "Question", "name": "How fast is Ruby without a JIT?", "acceptedAnswer": {"@type": "Answer", "text": "On our program, Ruby 3.3.8 took 2,260 ns for the class code and 1,150 ns for plain functions."}}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Is Ruby Compiled or Interpreted? YARV Bytecode & YJIT", "description": "Ruby compiles source to YARV bytecode before running on a VM, and ships an optional YJIT machine-code compiler. Measured Ruby 3.3.8 timings inside.", "url": "https://isitcompiled.com/ruby.html", "mainEntityOfPage": "https://isitcompiled.com/ruby.html", "datePublished": "2026-10-05", "dateModified": "2026-12-14", "inLanguage": "en", "author": {"@type": "Person", "@id": "https://adamzacharywasserman.com/#person", "name": "Adam Zachary Wasserman", "url": "https://adamzacharywasserman.com", "sameAs": ["https://github.com/adamzwasserman", "https://adamzacharywasserman.com", "https://orcid.org/0009-0002-8865-6583", "https://www.wikidata.org/wiki/Q140256458"]}, "publisher": {"@type": "Organization", "name": "isitcompiled.com", "url": "https://isitcompiled.com/"}, "image": "https://isitcompiled.com/og.png"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Is it compiled?", "item": "https://isitcompiled.com/"}, {"@type": "ListItem", "position": 2, "name": "Is Ruby compiled?", "item": "https://isitcompiled.com/ruby.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Ruby compiled or interpreted?", "acceptedAnswer": {"@type": "Answer", "text": "Since Ruby 1.9, Ruby compiles source code to YARV bytecode before running it on a virtual machine. Only Ruby 1.8 and earlier walked the syntax tree directly."}}, {"@type": "Question", "name": "Does Ruby have a JIT compiler?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Standard CRuby includes YJIT (written in Rust), enabled with --yjit. Alternative runtimes like JRuby (on the JVM) and TruffleRuby (on GraalVM) also JIT-compile Ruby to native machine code."}}, {"@type": "Question", "name": "Why is Ruby often called an interpreted language?", "acceptedAnswer": {"@type": "Answer", "text": "Because you run .rb source files directly without a separate build step, and historically Ruby 1.8 was a tree-walking interpreter. Today, compilation to bytecode happens automatically under the hood."}}, {"@type": "Question", "name": "How fast is Ruby without a JIT?", "acceptedAnswer": {"@type": "Answer", "text": "On our measured benchmark, Ruby 3.3.8 without YJIT took 2,260 ns per call for class-based code and 1,150 ns per call for plain functions—nearly 2&times; faster without class overhead."}}, {"@type": "Question", "name": "How does Ruby compare to Python and PHP?", "acceptedAnswer": {"@type": "Answer", "text": "All three compile source to bytecode/opcodes for a VM. CPython and PHP share the same pattern: without a JIT, VM dispatch dominates; enabling a JIT (YJIT, PHP 8 tracing JIT, or PyPy) cuts runtime sharply."}}]}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Literata:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
@@ -36,43 +36,59 @@
   nav { display:flex; flex-wrap:wrap; gap:1rem; font-size:.95rem; border-bottom:1px solid var(--line); padding-bottom:.75rem; margin-bottom:1.5rem; }
   footer { border-top:1px solid var(--line); margin-top:3rem; padding-top:1rem; font-size:.9rem; color:var(--muted); }
   table { border-collapse:collapse; width:100%; font-size:.95rem; }
-  th, td { text-align:left; padding:.4rem .5rem; border-bottom:1px solid var(--line); }
+  th, td { text-align:left; padding:.4rem .5rem; border-bottom:1px solid var(--line); vertical-align:top; }
   td.n, th.n { text-align:right; }
   h1, h2, nav, .label, .stops, label.power, th, code, pre, .callout { font-family:var(--mono); }
   h1, h2 { color:var(--fg); }
   input { accent-color:var(--bar2); }
   .answer { border-left:4px solid var(--gold); background:var(--box); padding:.75rem 1rem; border-radius:0 6px 6px 0; font-size:1.05rem; }
+  .callout { border:1px solid var(--line); border-left:4px solid var(--bar2); background:var(--box); padding:.85rem 1rem; border-radius:0 6px 6px 0; font-size:.92rem; margin-top:2rem; font-family:var(--serif); }
+  .callout strong { font-family:var(--mono); color:var(--fg); }
   .byline { color:var(--muted); font-size:.9rem; }
   h3 { font-size:1rem; font-family:var(--mono); margin-top:1.5rem; }
 </style>
 </head>
 <body>
-<nav><a href="/">Speed</a><a href="/memory.html">Memory</a><a href="/languages.html">Languages</a><a href="/objections.html">Objections</a><a href="/check-our-work.html">Check our work</a></nav>
+<nav><a href="/">Speed</a><a href="/memory.html">Memory</a><a href="/languages.html">Languages</a><a href="/compiled-vs-interpreted.html">Compiled vs interpreted</a><a href="/objections.html">Objections</a><a href="/check-our-work.html">Check our work</a></nav>
 <main>
 <h1>Is Ruby compiled or interpreted?</h1>
-<p class="answer">Ruby is compiled to bytecode, then run by a virtual machine. Ruby 1.8 was a real interpreter that walked the syntax tree. Ruby 1.9 replaced it with YARV, which compiles your source to bytecode first.</p>
+<p class="answer">Modern Ruby is compiled to bytecode before it runs, not interpreted line by line. Since Ruby 1.9, the standard MRI runtime compiles Ruby source into YARV bytecode instructions and executes them on a stack-based virtual machine. Ruby 3.1+ also includes YJIT, an optional just-in-time compiler that turns hot bytecode into native machine code.</p>
+<h2>Ruby execution model at a glance</h2>
+<table>
+<tr><th>Property</th><th>Ruby (CRuby / YARV + YJIT)</th></tr>
+<tr><td>Compilation target</td><td>YARV bytecode in memory (native machine code when <code>--yjit</code> is enabled)</td></tr>
+<tr><td>Execution model</td><td>Source compiled to YARV bytecode, executed by the YARV VM; optional Lazy Basic Block Versioning JIT (YJIT)</td></tr>
+<tr><td>AOT / JIT support</td><td>Bytecode compilation on load; built-in YJIT (opt-in via <code>--yjit</code>); JRuby and TruffleRuby also JIT</td></tr>
+<tr><td>Runtime / VM</td><td>CRuby / YARV virtual machine with generational/incremental garbage collector</td></tr>
+<tr><td>Typical startup vs peak speed</td><td>Fast startup; 2,260 ns class code / 1,150 ns plain functions without JIT on Ruby 3.3.8</td></tr>
+</table>
 <h2>How it runs your code</h2>
-<p>Ruby 3.3 runs the bytecode on the YARV virtual machine. Ruby also has a JIT called YJIT, which you switch on. The Ruby in our test image comes from a Debian build that leaves YJIT out, so we have no JIT numbers for Ruby.</p>
+<p>Ruby 1.8 genuinely walked an abstract syntax tree as a tree-walking interpreter. Ruby 1.9 replaced that engine with YARV (Yet Another Ruby VM), which parses and compiles your source into bytecode instructions before executing them. Enabling <code>ruby --yjit</code> activates Shopify's Rust-built YJIT compiler, which specializes and compiles hot Ruby methods directly to native x86-64 or ARM64 machine code.</p>
 <h2>Does that make Ruby slow?</h2>
-<p>We cannot show what the JIT does for Ruby. Our numbers show Ruby without a JIT: slower than CPython and slower than PHP, on both the class code and the plain functions.</p>
+<p>Our Debian test image ships Ruby 3.3.8 compiled without YJIT, so our measurements below show Ruby's bytecode VM with no JIT: slower than CPython and slower than PHP on both class code and plain functions. Turning on YJIT, or running on TruffleRuby/JRuby, changes that curve sharply—proving again that optimization, not the language label, sets speed.</p>
 <h2>What we measured</h2>
 <p>One small program, an order with items, a coupon, a discount and tax, written as an average programmer would write it. Times are nanoseconds per call.</p>
 <table><tr><th>Setting</th><th class="n">Class code</th><th class="n">Plain functions</th></tr><tr><td>Ruby 3.3.8, no JIT</td><td class="n">2,260</td><td class="n">1,150</td></tr></table>
 <p>Measured with benchmark-ips. The class-code runs gave 2.26 and 2.36 microseconds per call, and the plain-function runs gave 1.15 and 1.16.</p>
 <h2>Questions</h2>
-<h3>Is Ruby interpreted?</h3>
-<p>Not in the old sense. Ruby 1.8 walked a syntax tree. Since Ruby 1.9, YARV compiles source to bytecode and a virtual machine runs it.</p>
-<h3>Does Ruby have a JIT?</h3>
-<p>Yes. YJIT is an optional JIT in the standard implementation. JRuby and TruffleRuby have JITs too.</p>
+<h3>Is Ruby compiled or interpreted?</h3>
+<p>Since Ruby 1.9, Ruby compiles source code to YARV bytecode before running it on a virtual machine. Only Ruby 1.8 and earlier walked the syntax tree directly.</p>
+<h3>Does Ruby have a JIT compiler?</h3>
+<p>Yes. Standard CRuby includes YJIT (written in Rust), enabled with <code>--yjit</code>. Alternative runtimes like JRuby (on the JVM) and TruffleRuby (on GraalVM) also JIT-compile Ruby to native machine code.</p>
+<h3>Why is Ruby often called an interpreted language?</h3>
+<p>Because you run <code>.rb</code> source files directly without a separate build step, and historically Ruby 1.8 was a tree-walking interpreter. Today, compilation to bytecode happens automatically under the hood.</p>
 <h3>How fast is Ruby without a JIT?</h3>
-<p>On our program, Ruby 3.3.8 took 2,260 ns for the class code and 1,150 ns for plain functions.</p>
-<h2>Related</h2>
-<p><a href="/python.html">Is Python compiled?</a> &middot; <a href="/php.html">Is PHP compiled?</a> &middot; <a href="/lua.html">Is Lua compiled?</a> &middot; <a href="/compiled-vs-interpreted.html">Compiled vs interpreted</a> &middot; <a href="/">Why optimization decides speed</a></p>
+<p>On our measured benchmark, Ruby 3.3.8 without YJIT took 2,260 ns per call for class-based code and 1,150 ns per call for plain functions—nearly 2&times; faster without class overhead.</p>
+<h3>How does Ruby compare to Python and PHP?</h3>
+<p>All three compile source to bytecode/opcodes for a VM. <a href="/python.html">CPython</a> and <a href="/php.html">PHP</a> share the same pattern: without a JIT, VM dispatch dominates; enabling a JIT (YJIT, PHP 8 tracing JIT, or PyPy) cuts runtime sharply.</p>
+<div class="callout"><strong>Why architecture beats language labels:</strong> Across every runtime measured on this site, plain functions without hidden object state ran 2&times; to 5&times; faster than equivalent class-based code. Explore the 16 state-elimination principles in <a href="https://honestcode.software/">Honest Code</a>, the structural verification thesis in <a href="https://openhonest.org/finite-testability.html">Finite Testability</a>, or more empirical research at <a href="https://adamzacharywasserman.com/">adamzacharywasserman.com</a>.</div>
+<h2>Compare with other languages</h2>
+<p>Compare with <a href="/python.html">Python</a> &middot; <a href="/php.html">PHP</a> &middot; <a href="/elixir.html">Elixir</a> &middot; <a href="/javascript.html">JavaScript</a> &middot; <a href="/lua.html">Lua</a> &middot; <a href="/perl.html">Perl</a> &middot; <a href="/jit-vs-aot.html">JIT vs AOT</a> &middot; <a href="/bytecode-vs-machine-code.html">Bytecode vs machine code</a> &middot; <a href="/compiled-vs-interpreted.html">Compiled vs interpreted</a> &middot; <a href="/">Measured times</a></p>
 </main>
 <footer>
-<p>Is it compiled or interpreted? <a href="/python.html">Python</a> &middot; <a href="/java.html">Java</a> &middot; <a href="/javascript.html">JavaScript</a> &middot; <a href="/typescript.html">TypeScript</a> &middot; <a href="/cpp.html">C++</a> &middot; <a href="/csharp.html">C#</a> &middot; <a href="/go.html">Go language</a> &middot; <a href="/rust.html">Rust</a> &middot; <a href="/kotlin.html">Kotlin</a> &middot; <a href="/swift.html">Swift</a> &middot; <a href="/ruby.html">Ruby</a> &middot; <a href="/php.html">PHP</a> &middot; <a href="/lua.html">Lua</a> &middot; <a href="/perl.html">Perl</a></p>
-<p><a href="/compiled-vs-interpreted.html">Compiled vs interpreted</a> &middot; <a href="/languages.html">All languages</a> &middot; <a href="/objections.html">Objections</a> &middot; <a href="/check-our-work.html">Check our work</a> &middot; <a href="/about.html">About the author</a></p>
-<p class="byline">By Adam Zachary Wasserman, author of <a href="https://honestcode.software">Honest Code</a>. Updated <time datetime="2026-10-05">5 October 2026</time>. Every number comes from <a href="/check-our-work.html">code you can rerun</a>.</p>
+<p>Is it compiled or interpreted? <a href="/python.html">Python</a> &middot; <a href="/java.html">Java</a> &middot; <a href="/javascript.html">JavaScript</a> &middot; <a href="/typescript.html">TypeScript</a> &middot; <a href="/c.html">C</a> &middot; <a href="/cpp.html">C++</a> &middot; <a href="/csharp.html">C#</a> &middot; <a href="/go.html">Go</a> &middot; <a href="/rust.html">Rust</a> &middot; <a href="/zig.html">Zig</a> &middot; <a href="/kotlin.html">Kotlin</a> &middot; <a href="/swift.html">Swift</a> &middot; <a href="/dart.html">Dart</a> &middot; <a href="/scala.html">Scala</a> &middot; <a href="/elixir.html">Elixir</a> &middot; <a href="/haskell.html">Haskell</a> &middot; <a href="/ocaml.html">OCaml</a> &middot; <a href="/julia.html">Julia</a> &middot; <a href="/mojo.html">Mojo</a> &middot; <a href="/r.html">R</a> &middot; <a href="/ruby.html">Ruby</a> &middot; <a href="/php.html">PHP</a> &middot; <a href="/lua.html">Lua</a> &middot; <a href="/perl.html">Perl</a> &middot; <a href="/sql.html">SQL</a> &middot; <a href="/bash.html">Bash</a> &middot; <a href="/webassembly.html">WebAssembly</a> &middot; <a href="/cobol.html">COBOL</a></p>
+<p><a href="/compiled-vs-interpreted.html">Compiled vs interpreted</a> &middot; <a href="/jit-vs-aot.html">JIT vs AOT</a> &middot; <a href="/bytecode-vs-machine-code.html">Bytecode vs machine code</a> &middot; <a href="/languages.html">All 28 languages</a> &middot; <a href="/objections.html">Objections</a> &middot; <a href="/check-our-work.html">Check our work</a> &middot; <a href="/about.html">About the author</a> &middot; <a href="/privacy.html">Privacy</a></p>
+<p class="byline">By <a href="https://adamzacharywasserman.com/">Adam Zachary Wasserman</a>, author of <a href="https://honestcode.software">Honest Code</a>. Updated <time datetime="2026-12-14">14 December 2026</time>. Every number comes from <a href="/check-our-work.html">code you can rerun</a>.</p>
 </footer>
 </body>
 </html>

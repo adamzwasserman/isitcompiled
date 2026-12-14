@@ -3,26 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Compiled vs Interpreted: What the Words Mean</title>
-<meta name="description" content="Almost every popular language compiles your code. What differs is when the optimizer runs: before the program starts, while it runs, or never.">
+<title>Compiled vs Interpreted Languages: What Really Decides Speed</title>
+<meta name="description" content="Almost every popular language compiles your code. Speed comes from when the optimizer runs—AOT, JIT, or never—not from the compiled/interpreted label.">
 <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
 <meta name="author" content="Adam Zachary Wasserman">
 <link rel="canonical" href="https://isitcompiled.com/compiled-vs-interpreted.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0a0c'/%3E%3Ctext x='4' y='23' font-family='monospace' font-size='18' font-weight='700' fill='%232a9d8f'%3E%3E_%3C/text%3E%3C/svg%3E">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="isitcompiled.com">
-<meta property="og:title" content="Compiled vs Interpreted: What the Words Mean">
-<meta property="og:description" content="Almost every popular language compiles your code. What differs is when the optimizer runs: before the program starts, while it runs, or never.">
+<meta property="og:title" content="Compiled vs Interpreted Languages: What Really Decides Speed">
+<meta property="og:description" content="Almost every popular language compiles your code. Speed comes from when the optimizer runs—AOT, JIT, or never—not from the compiled/interpreted label.">
 <meta property="og:url" content="https://isitcompiled.com/compiled-vs-interpreted.html">
 <meta property="og:image" content="https://isitcompiled.com/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Compiled vs Interpreted: What the Words Mean">
-<meta name="twitter:description" content="Almost every popular language compiles your code. What differs is when the optimizer runs: before the program starts, while it runs, or never.">
+<meta name="twitter:title" content="Compiled vs Interpreted Languages: What Really Decides Speed">
+<meta name="twitter:description" content="Almost every popular language compiles your code. Speed comes from when the optimizer runs—AOT, JIT, or never—not from the compiled/interpreted label.">
 <meta name="twitter:image" content="https://isitcompiled.com/og.png">
 <script defer type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "805d13da81e2488a9b852d0fa519045f"}'></script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Compiled vs Interpreted: What the Words Mean", "description": "Almost every popular language compiles your code. What differs is when the optimizer runs: before the program starts, while it runs, or never.", "url": "https://isitcompiled.com/compiled-vs-interpreted.html", "mainEntityOfPage": "https://isitcompiled.com/compiled-vs-interpreted.html", "datePublished": "2026-10-05", "dateModified": "2026-12-11", "inLanguage": "en", "author": {"@type": "Person", "@id": "https://adamzacharywasserman.com/#person", "name": "Adam Zachary Wasserman", "url": "https://adamzacharywasserman.com", "sameAs": ["https://github.com/adamzwasserman", "https://adamzacharywasserman.com", "https://orcid.org/0009-0002-8865-6583", "https://www.wikidata.org/wiki/Q140256458"]}, "publisher": {"@type": "Organization", "name": "isitcompiled.com", "url": "https://isitcompiled.com/"}, "image": "https://isitcompiled.com/og.png"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Is it compiled?", "item": "https://isitcompiled.com/"}, {"@type": "ListItem", "position": 2, "name": "Compiled vs interpreted", "item": "https://isitcompiled.com/compiled-vs-interpreted.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Python compiled or interpreted?", "acceptedAnswer": {"@type": "Answer", "text": "Python is compiled to bytecode, and a virtual machine runs the bytecode. CPython has no JIT by default."}}, {"@type": "Question", "name": "Does compiled mean fast?", "acceptedAnswer": {"@type": "Answer", "text": "No. Compiled code is fast only when an optimizer works on it. C++ built with no optimization took 2,027 ns on our program, slower than CPython at 1,531 ns."}}, {"@type": "Question", "name": "What is a JIT compiler?", "acceptedAnswer": {"@type": "Answer", "text": "A just-in-time compiler turns frequently run code into machine code while the program runs. HotSpot, V8 and PyPy have one."}}, {"@type": "Question", "name": "What is bytecode?", "acceptedAnswer": {"@type": "Answer", "text": "Bytecode is a compact instruction format that a virtual machine runs. Compilers for Java, Python, Ruby and PHP produce it."}}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Compiled vs Interpreted Languages: What Really Decides Speed", "description": "Almost every popular language compiles your code. Speed comes from when the optimizer runs—AOT, JIT, or never—not from the compiled/interpreted label.", "url": "https://isitcompiled.com/compiled-vs-interpreted.html", "mainEntityOfPage": "https://isitcompiled.com/compiled-vs-interpreted.html", "datePublished": "2026-10-05", "dateModified": "2026-12-14", "inLanguage": "en", "author": {"@type": "Person", "@id": "https://adamzacharywasserman.com/#person", "name": "Adam Zachary Wasserman", "url": "https://adamzacharywasserman.com", "sameAs": ["https://github.com/adamzwasserman", "https://adamzacharywasserman.com", "https://orcid.org/0009-0002-8865-6583", "https://www.wikidata.org/wiki/Q140256458"]}, "publisher": {"@type": "Organization", "name": "isitcompiled.com", "url": "https://isitcompiled.com/"}, "image": "https://isitcompiled.com/og.png"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Is it compiled?", "item": "https://isitcompiled.com/"}, {"@type": "ListItem", "position": 2, "name": "Compiled vs interpreted", "item": "https://isitcompiled.com/compiled-vs-interpreted.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Python compiled or interpreted?", "acceptedAnswer": {"@type": "Answer", "text": "Python is compiled to bytecode, and a virtual machine executes that bytecode. CPython has no machine-code JIT by default (PyPy adds one)."}}, {"@type": "Question", "name": "Does compiled automatically mean fast?", "acceptedAnswer": {"@type": "Answer", "text": "No. Compiled code is fast only when an optimizer works on it. In our harness, AOT-compiled C++ at -O0 (2,027 ns) ran slower than CPython (1,531 ns)."}}, {"@type": "Question", "name": "What is the difference between a compiler and an interpreter?", "acceptedAnswer": {"@type": "Answer", "text": "A compiler translates source code into another form—native machine code or bytecode—before execution. A true interpreter executes source text or a syntax tree directly without producing bytecode or machine code."}}, {"@type": "Question", "name": "What is a JIT compiler?", "acceptedAnswer": {"@type": "Answer", "text": "A just-in-time (JIT) compiler monitors running bytecode and compiles frequently executed ('hot') functions into native machine code while the program runs. HotSpot, V8, RyuJIT, PyPy, and LuaJIT all use one."}}, {"@type": "Question", "name": "What is the difference between bytecode and machine code?", "acceptedAnswer": {"@type": "Answer", "text": "Bytecode is a portable instruction format for a virtual machine; machine code executes directly on a physical CPU."}}]}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Literata:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
@@ -36,51 +36,56 @@
   nav { display:flex; flex-wrap:wrap; gap:1rem; font-size:.95rem; border-bottom:1px solid var(--line); padding-bottom:.75rem; margin-bottom:1.5rem; }
   footer { border-top:1px solid var(--line); margin-top:3rem; padding-top:1rem; font-size:.9rem; color:var(--muted); }
   table { border-collapse:collapse; width:100%; font-size:.95rem; }
-  th, td { text-align:left; padding:.4rem .5rem; border-bottom:1px solid var(--line); }
+  th, td { text-align:left; padding:.4rem .5rem; border-bottom:1px solid var(--line); vertical-align:top; }
   td.n, th.n { text-align:right; }
   h1, h2, nav, .label, .stops, label.power, th, code, pre, .callout { font-family:var(--mono); }
   h1, h2 { color:var(--fg); }
   input { accent-color:var(--bar2); }
   .answer { border-left:4px solid var(--gold); background:var(--box); padding:.75rem 1rem; border-radius:0 6px 6px 0; font-size:1.05rem; }
+  .callout { border:1px solid var(--line); border-left:4px solid var(--bar2); background:var(--box); padding:.85rem 1rem; border-radius:0 6px 6px 0; font-size:.92rem; margin-top:2rem; font-family:var(--serif); }
+  .callout strong { font-family:var(--mono); color:var(--fg); }
   .byline { color:var(--muted); font-size:.9rem; }
   h3 { font-size:1rem; font-family:var(--mono); margin-top:1.5rem; }
 </style>
 </head>
 <body>
-<nav><a href="/">Speed</a><a href="/memory.html">Memory</a><a href="/languages.html">Languages</a><a href="/objections.html">Objections</a><a href="/check-our-work.html">Check our work</a></nav>
+<nav><a href="/">Speed</a><a href="/memory.html">Memory</a><a href="/languages.html">Languages</a><a href="/compiled-vs-interpreted.html">Compiled vs interpreted</a><a href="/objections.html">Objections</a><a href="/check-our-work.html">Check our work</a></nav>
 <main>
-<h1>Compiled vs interpreted: what the words mean</h1>
-<p class="answer">Almost every popular language compiles your code. The difference that matters is when the optimizer runs: before the program starts, while it runs, or never.</p>
-<h2>Four things people call compiled or interpreted</h2>
-<ol>
-<li><strong>A compiler</strong> translates your source into another form, either machine code or bytecode.</li>
-<li><strong>Machine code</strong> runs directly on the CPU. C++, Rust, Go and Swift compilers produce it before the program starts.</li>
-<li><strong>Bytecode</strong> runs on a virtual machine. A JIT compiler inside the virtual machine can turn hot bytecode into machine code while the program runs. Java, C#, JavaScript on V8 and PyPy do this.</li>
-<li><strong>A real interpreter</strong> executes the source text or the syntax tree directly and repeats the translation work as it goes. Shell scripts, early BASIC, Ruby 1.8 and Tcl before version 8.0 worked this way.</li>
-</ol>
-<table><tr><th>Kind</th><th>Examples</th><th>When the optimizer works</th></tr>
-<tr><td>Machine code</td><td>C++, Rust, Go, Swift</td><td>Before the program runs</td></tr>
-<tr><td>Bytecode with a JIT</td><td>Java, C#, JavaScript on V8, PyPy</td><td>While the program runs</td></tr>
-<tr><td>Bytecode with no JIT</td><td>CPython, standard Lua, Tcl</td><td>Never makes machine code</td></tr>
-<tr><td>Real interpreter</td><td>Shell scripts</td><td>Does not apply</td></tr></table>
-<h2>Why &ldquo;interpreted&rdquo; misleads</h2>
-<p>Python's documentation calls its virtual machine the interpreter, so many people call Python interpreted even though it compiles to bytecode first. The label also hides what decides speed. In our test, a Java program took 3,235 ns with the JIT off and 40 ns with it on. C++ took 2,027 ns with no optimization and 106 ns at -O2. <a href="/">See the measured times.</a></p>
+<h1>Compiled vs interpreted: what the words actually mean</h1>
+<p class="answer">Almost every popular programming language compiles your code—including Python, JavaScript, Ruby, and PHP. The distinction that actually decides speed is not 'compiled vs interpreted', but <strong>when the optimizer runs</strong>: ahead of time before launch (C, C++, Rust, Go), just in time while running (Java, C#, V8, Julia), or not at all (CPython, standard Lua, Bash).</p>
+<h2>The five real execution models</h2>
+<table>
+<tr><th>Property</th><th>Examples & when optimization happens</th></tr>
+<tr><td>AOT native machine code</td><td><a href="/c.html">C</a>, <a href="/cpp.html">C++</a>, <a href="/rust.html">Rust</a>, <a href="/go.html">Go</a>, <a href="/zig.html">Zig</a>, <a href="/swift.html">Swift</a>, <a href="/mojo.html">Mojo</a>, <a href="/haskell.html">Haskell</a>, <a href="/ocaml.html">OCaml</a>, <a href="/cobol.html">COBOL</a> — optimized before launch</td></tr>
+<tr><td>Bytecode + optimizing JIT</td><td><a href="/java.html">Java</a>, <a href="/csharp.html">C#</a>, <a href="/kotlin.html">Kotlin</a>, <a href="/scala.html">Scala</a>, <a href="/javascript.html">JavaScript</a> (V8), <a href="/typescript.html">TypeScript</a>, <a href="/elixir.html">Elixir</a>, <a href="/julia.html">Julia</a>, <a href="/webassembly.html">Wasm</a>, PyPy, LuaJIT — optimized while running</td></tr>
+<tr><td>Bytecode VM, no default JIT</td><td><a href="/python.html">CPython</a>, <a href="/ruby.html">Ruby</a> (without YJIT), <a href="/php.html">PHP</a> (default), <a href="/lua.html">standard Lua</a>, <a href="/r.html">GNU R</a> — compiled to bytecode, never emits machine code by default</td></tr>
+<tr><td>In-memory op tree / query plan</td><td><a href="/perl.html">Perl 5</a> (op tree in memory), <a href="/sql.html">SQL</a> (cost-based query planner + bytecode/JIT)</td></tr>
+<tr><td>True source interpreter</td><td><a href="/bash.html">Bash</a> and POSIX shells, early BASIC, Ruby 1.8 — parses and executes dynamically without bytecode compilation</td></tr>
+</table>
+<h2>How it runs your code</h2>
+<p>Calling Python or JavaScript 'interpreted' collapses two completely different mechanics into one misleading bucket. Python compiles source to bytecode (<code>.pyc</code>) and executes it on a VM; V8 compiles JavaScript to bytecode and then compiles hot functions straight into native CPU instructions. Meanwhile, Bash truly interprets commands dynamically as it reads them. Grouping all three under one label hides the mechanism that actually governs speed.</p>
+<h2>Why the label misleads on performance</h2>
+<p>In our measured harness, Java took 3,235 ns with its JIT disabled and 40 ns with its JIT enabled—an 81&times; swing on the identical bytecode. C++ took 2,027 ns with no optimization (<code>-O0</code>, slower than CPython's 1,531 ns) and 106 ns at <code>-O2</code>. Speed belongs to the optimizer inside each implementation, never to the language label. <a href="/">See all measured times.</a></p>
+
 <h2>Questions</h2>
 <h3>Is Python compiled or interpreted?</h3>
-<p>Python is compiled to bytecode, and a virtual machine runs the bytecode. CPython has no JIT by default.</p>
-<h3>Does compiled mean fast?</h3>
-<p>No. Compiled code is fast only when an optimizer works on it. C++ built with no optimization took 2,027 ns on our program, slower than CPython at 1,531 ns.</p>
+<p><a href="/python.html">Python</a> is compiled to bytecode, and a virtual machine executes that bytecode. CPython has no machine-code JIT by default (PyPy adds one).</p>
+<h3>Does compiled automatically mean fast?</h3>
+<p>No. Compiled code is fast only when an optimizer works on it. In our harness, AOT-compiled C++ at <code>-O0</code> (2,027 ns) ran slower than CPython (1,531 ns).</p>
+<h3>What is the difference between a compiler and an interpreter?</h3>
+<p>A compiler translates source code into another form—native machine code or bytecode—before execution. A true interpreter executes source text or a syntax tree directly without producing bytecode or machine code.</p>
 <h3>What is a JIT compiler?</h3>
-<p>A just-in-time compiler turns frequently run code into machine code while the program runs. HotSpot, V8 and PyPy have one.</p>
-<h3>What is bytecode?</h3>
-<p>Bytecode is a compact instruction format that a virtual machine runs. Compilers for Java, Python, Ruby and PHP produce it.</p>
-
-<p><a href="/languages.html">Check a specific language</a>.</p>
+<p>A <a href="/jit-vs-aot.html">just-in-time (JIT) compiler</a> monitors running bytecode and compiles frequently executed ('hot') functions into native machine code while the program runs. HotSpot, V8, RyuJIT, PyPy, and LuaJIT all use one.</p>
+<h3>What is the difference between bytecode and machine code?</h3>
+<p><a href="/bytecode-vs-machine-code.html">Bytecode</a> is a portable instruction format for a virtual machine; machine code executes directly on a physical CPU.</p>
+<div class="callout"><strong>Why architecture beats language labels:</strong> Across every runtime measured on this site, plain functions without hidden object state ran 2&times; to 5&times; faster than equivalent class-based code. Explore the 16 state-elimination principles in <a href="https://honestcode.software/">Honest Code</a>, the structural verification thesis in <a href="https://openhonest.org/finite-testability.html">Finite Testability</a>, or more empirical research at <a href="https://adamzacharywasserman.com/">adamzacharywasserman.com</a>.</div>
+<h2>Compare with other languages</h2>
+<p>Compare with <a href="/jit-vs-aot.html">JIT vs AOT</a> &middot; <a href="/bytecode-vs-machine-code.html">Bytecode vs machine code</a> &middot; <a href="/languages.html">All 28 languages</a> &middot; <a href="/rust.html">Rust</a> &middot; <a href="/python.html">Python</a> &middot; <a href="/java.html">Java</a> &middot; <a href="/javascript.html">JavaScript</a> &middot; <a href="/jit-vs-aot.html">JIT vs AOT</a> &middot; <a href="/bytecode-vs-machine-code.html">Bytecode vs machine code</a> &middot; <a href="/compiled-vs-interpreted.html">Compiled vs interpreted</a> &middot; <a href="/">Measured times</a></p>
 </main>
 <footer>
-<p>Is it compiled or interpreted? <a href="/python.html">Python</a> &middot; <a href="/java.html">Java</a> &middot; <a href="/javascript.html">JavaScript</a> &middot; <a href="/typescript.html">TypeScript</a> &middot; <a href="/cpp.html">C++</a> &middot; <a href="/csharp.html">C#</a> &middot; <a href="/go.html">Go language</a> &middot; <a href="/rust.html">Rust</a> &middot; <a href="/kotlin.html">Kotlin</a> &middot; <a href="/swift.html">Swift</a> &middot; <a href="/ruby.html">Ruby</a> &middot; <a href="/php.html">PHP</a> &middot; <a href="/lua.html">Lua</a> &middot; <a href="/perl.html">Perl</a></p>
-<p><a href="/compiled-vs-interpreted.html">Compiled vs interpreted</a> &middot; <a href="/languages.html">All languages</a> &middot; <a href="/objections.html">Objections</a> &middot; <a href="/check-our-work.html">Check our work</a> &middot; <a href="/about.html">About the author</a></p>
-<p class="byline">By Adam Zachary Wasserman, author of <a href="https://honestcode.software">Honest Code</a>. Updated <time datetime="2026-10-05">5 October 2026</time>. Every number comes from <a href="/check-our-work.html">code you can rerun</a>.</p>
+<p>Is it compiled or interpreted? <a href="/python.html">Python</a> &middot; <a href="/java.html">Java</a> &middot; <a href="/javascript.html">JavaScript</a> &middot; <a href="/typescript.html">TypeScript</a> &middot; <a href="/c.html">C</a> &middot; <a href="/cpp.html">C++</a> &middot; <a href="/csharp.html">C#</a> &middot; <a href="/go.html">Go</a> &middot; <a href="/rust.html">Rust</a> &middot; <a href="/zig.html">Zig</a> &middot; <a href="/kotlin.html">Kotlin</a> &middot; <a href="/swift.html">Swift</a> &middot; <a href="/dart.html">Dart</a> &middot; <a href="/scala.html">Scala</a> &middot; <a href="/elixir.html">Elixir</a> &middot; <a href="/haskell.html">Haskell</a> &middot; <a href="/ocaml.html">OCaml</a> &middot; <a href="/julia.html">Julia</a> &middot; <a href="/mojo.html">Mojo</a> &middot; <a href="/r.html">R</a> &middot; <a href="/ruby.html">Ruby</a> &middot; <a href="/php.html">PHP</a> &middot; <a href="/lua.html">Lua</a> &middot; <a href="/perl.html">Perl</a> &middot; <a href="/sql.html">SQL</a> &middot; <a href="/bash.html">Bash</a> &middot; <a href="/webassembly.html">WebAssembly</a> &middot; <a href="/cobol.html">COBOL</a></p>
+<p><a href="/compiled-vs-interpreted.html">Compiled vs interpreted</a> &middot; <a href="/jit-vs-aot.html">JIT vs AOT</a> &middot; <a href="/bytecode-vs-machine-code.html">Bytecode vs machine code</a> &middot; <a href="/languages.html">All 28 languages</a> &middot; <a href="/objections.html">Objections</a> &middot; <a href="/check-our-work.html">Check our work</a> &middot; <a href="/about.html">About the author</a> &middot; <a href="/privacy.html">Privacy</a></p>
+<p class="byline">By <a href="https://adamzacharywasserman.com/">Adam Zachary Wasserman</a>, author of <a href="https://honestcode.software">Honest Code</a>. Updated <time datetime="2026-12-14">14 December 2026</time>. Every number comes from <a href="/check-our-work.html">code you can rerun</a>.</p>
 </footer>
 </body>
 </html>

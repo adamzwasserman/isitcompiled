@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is WebAssembly Compiled or Interpreted? Portable Bytecode</title>
+<meta name="description" content="WebAssembly (Wasm) is a compiled binary bytecode target—compiled AOT from Rust/C/Go, then JIT- or AOT-compiled to native CPU machine code by runtimes.">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta name="author" content="Adam Zachary Wasserman">
+<link rel="canonical" href="https://isitcompiled.com/webassembly.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0a0c'/%3E%3Ctext x='4' y='23' font-family='monospace' font-size='18' font-weight='700' fill='%232a9d8f'%3E%3E_%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="isitcompiled.com">
+<meta property="og:title" content="Is WebAssembly Compiled or Interpreted? Portable Bytecode">
+<meta property="og:description" content="WebAssembly (Wasm) is a compiled binary bytecode target—compiled AOT from Rust/C/Go, then JIT- or AOT-compiled to native CPU machine code by runtimes.">
+<meta property="og:url" content="https://isitcompiled.com/webassembly.html">
+<meta property="og:image" content="https://isitcompiled.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Is WebAssembly Compiled or Interpreted? Portable Bytecode">
+<meta name="twitter:description" content="WebAssembly (Wasm) is a compiled binary bytecode target—compiled AOT from Rust/C/Go, then JIT- or AOT-compiled to native CPU machine code by runtimes.">
+<meta name="twitter:image" content="https://isitcompiled.com/og.png">
+<script defer type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "805d13da81e2488a9b852d0fa519045f"}'></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Is WebAssembly Compiled or Interpreted? Portable Bytecode", "description": "WebAssembly (Wasm) is a compiled binary bytecode target—compiled AOT from Rust/C/Go, then JIT- or AOT-compiled to native CPU machine code by runtimes.", "url": "https://isitcompiled.com/webassembly.html", "mainEntityOfPage": "https://isitcompiled.com/webassembly.html", "datePublished": "2026-12-14", "dateModified": "2026-12-14", "inLanguage": "en", "author": {"@type": "Person", "@id": "https://adamzacharywasserman.com/#person", "name": "Adam Zachary Wasserman", "url": "https://adamzacharywasserman.com", "sameAs": ["https://github.com/adamzwasserman", "https://adamzacharywasserman.com", "https://orcid.org/0009-0002-8865-6583", "https://www.wikidata.org/wiki/Q140256458"]}, "publisher": {"@type": "Organization", "name": "isitcompiled.com", "url": "https://isitcompiled.com/"}, "image": "https://isitcompiled.com/og.png"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Is it compiled?", "item": "https://isitcompiled.com/"}, {"@type": "ListItem", "position": 2, "name": "Is WebAssembly compiled?", "item": "https://isitcompiled.com/webassembly.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is WebAssembly compiled or interpreted?", "acceptedAnswer": {"@type": "Answer", "text": "WebAssembly is a compiled binary bytecode format. Source languages compile to .wasm ahead of time, and modern Wasm engines compile .wasm to native CPU machine code via JIT or AOT."}}, {"@type": "Question", "name": "Is WebAssembly native machine code?", "acceptedAnswer": {"@type": "Answer", "text": "No. .wasm is portable, architecture-independent bytecode for an abstract stack machine. The host runtime translates it to native x86-64 or ARM64 machine code while enforcing sandboxing."}}, {"@type": "Question", "name": "Why is WebAssembly faster to compile than JavaScript?", "acceptedAnswer": {"@type": "Answer", "text": "Because .wasm is already parsed, validated, and statically typed in a compact binary format, engines can stream-compile it directly to machine code without parsing text or guessing runtime types."}}, {"@type": "Question", "name": "Can WebAssembly run outside the browser?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. WASI (WebAssembly System Interface) and runtimes like Wasmtime, Wasmer, and WasmEdge run compiled Wasm modules on servers, CLIs, and edge platforms."}}, {"@type": "Question", "name": "How does WebAssembly compare to Java bytecode and JavaScript?", "acceptedAnswer": {"@type": "Answer", "text": "Like JVM bytecode and .NET IL, Wasm is portable typed bytecode compiled to native code by a runtime—designed to pair cleanly with JavaScript and systems languages like Rust and Zig."}}]}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Literata:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#0a0a0c; --fg:#c8c8d0; --muted:#9a9aa8; --bar:#e63946; --bar2:#2a9d8f; --bar3:#e63946; --gold:#e9c46a; --line:#1e1e26; --box:#111116; --mono:'JetBrains Mono',ui-monospace,monospace; --serif:'Literata',Georgia,serif; }
+  body { background:var(--bg); color:var(--fg); font:18px/1.6 var(--serif); max-width:42rem; margin:0 auto; padding:2rem 1rem; }
+  h1 { font-size:1.6rem; line-height:1.25; }
+  h1 em { font-style:normal; text-transform:uppercase; border-bottom:3px solid var(--bar2); }
+  h2 { font-size:1.2rem; margin-top:2rem; }
+  a { color:var(--bar2); }
+  nav { display:flex; flex-wrap:wrap; gap:1rem; font-size:.95rem; border-bottom:1px solid var(--line); padding-bottom:.75rem; margin-bottom:1.5rem; }
+  footer { border-top:1px solid var(--line); margin-top:3rem; padding-top:1rem; font-size:.9rem; color:var(--muted); }
+  table { border-collapse:collapse; width:100%; font-size:.95rem; }
+  th, td { text-align:left; padding:.4rem .5rem; border-bottom:1px solid var(--line); vertical-align:top; }
+  td.n, th.n { text-align:right; }
+  h1, h2, nav, .label, .stops, label.power, th, code, pre, .callout { font-family:var(--mono); }
+  h1, h2 { color:var(--fg); }
+  input { accent-color:var(--bar2); }
+  .answer { border-left:4px solid var(--gold); background:var(--box); padding:.75rem 1rem; border-radius:0 6px 6px 0; font-size:1.05rem; }
+  .callout { border:1px solid var(--line); border-left:4px solid var(--bar2); background:var(--box); padding:.85rem 1rem; border-radius:0 6px 6px 0; font-size:.92rem; margin-top:2rem; font-family:var(--serif); }
+  .callout strong { font-family:var(--mono); color:var(--fg); }
+  .byline { color:var(--muted); font-size:.9rem; }
+  h3 { font-size:1rem; font-family:var(--mono); margin-top:1.5rem; }
+</style>
+</head>
+<body>
+<nav><a href="/">Speed</a><a href="/memory.html">Memory</a><a href="/languages.html">Languages</a><a href="/compiled-vs-interpreted.html">Compiled vs interpreted</a><a href="/objections.html">Objections</a><a href="/check-our-work.html">Check our work</a></nav>
+<main>
+<h1>Is WebAssembly compiled or interpreted?</h1>
+<p class="answer">WebAssembly (Wasm) is compiled twice: source languages like Rust, C, C++, Go, and Zig compile ahead of time into compact, statically typed <code>.wasm</code> binary bytecode, and then the host runtime (V8, SpiderMonkey, Wasmtime, WasmEdge) compiles that <code>.wasm</code> module into native CPU machine code via streaming JIT or AOT compilation before or during execution.</p>
+<h2>WebAssembly execution model at a glance</h2>
+<table>
+<tr><th>Property</th><th>WebAssembly (V8 Liftoff/TurboFan, Wasmtime/Cranelift)</th></tr>
+<tr><td>Compilation target</td><td>Portable stack-machine binary bytecode (<code>.wasm</code>), lowered to native machine code by the host</td></tr>
+<tr><td>Execution model</td><td>AOT source -> <code>.wasm</code> binary -> streaming baseline/optimizing JIT or AOT native code in host</td></tr>
+<tr><td>AOT / JIT support</td><td>Both: browsers stream-compile with JIT; server runtimes (Wasmtime) support full AOT native compilation</td></tr>
+<tr><td>Runtime / VM</td><td>Sandboxed linear-memory Wasm engine inside browsers or standalone runtimes (Wasmtime, Wasmer)</td></tr>
+<tr><td>Typical startup vs peak speed</td><td>Millisecond streaming compile; near-native CPU speed (typically within ~10–30% of native C/Rust)</td></tr>
+</table>
+<h2>How it runs your code</h2>
+<p>WebAssembly is designed to be decoded and compiled in a single linear pass as bytes stream over the network. In Chrome/Node, V8's Liftoff compiler emits baseline native machine code immediately while TurboFan optimizes hot functions in the background. Outside browsers, runtimes like Wasmtime (using Cranelift) can pre-compile <code>.wasm</code> files ahead of time to native machine code while preserving strict memory sandboxing.</p>
+<h2>Does that make WebAssembly fast?</h2>
+<p>Because <code>.wasm</code> carries explicit static numeric types (<code>i32</code>, <code>i64</code>, <code>f32</code>, <code>f64</code>, <code>v128</code> SIMD) and flat linear memory, the runtime compiler does not have to guess types the way a JavaScript JIT does. That delivers predictable near-native speed across browsers and sandboxed edge workers.</p>
+
+<h2>Questions</h2>
+<h3>Is WebAssembly compiled or interpreted?</h3>
+<p>WebAssembly is a compiled binary bytecode format. Source languages compile to <code>.wasm</code> ahead of time, and modern Wasm engines compile <code>.wasm</code> to native CPU machine code via JIT or AOT.</p>
+<h3>Is WebAssembly native machine code?</h3>
+<p>No. <code>.wasm</code> is portable, architecture-independent bytecode for an abstract stack machine. The host runtime translates it to native x86-64 or ARM64 machine code while enforcing sandboxing.</p>
+<h3>Why is WebAssembly faster to compile than JavaScript?</h3>
+<p>Because <code>.wasm</code> is already parsed, validated, and statically typed in a compact binary format, engines can stream-compile it directly to machine code without parsing text or guessing runtime types.</p>
+<h3>Can WebAssembly run outside the browser?</h3>
+<p>Yes. WASI (WebAssembly System Interface) and runtimes like Wasmtime, Wasmer, and WasmEdge run compiled Wasm modules on servers, CLIs, and edge platforms.</p>
+<h3>How does WebAssembly compare to Java bytecode and JavaScript?</h3>
+<p>Like <a href="/java.html">JVM bytecode</a> and <a href="/csharp.html">.NET IL</a>, Wasm is portable typed bytecode compiled to native code by a runtime—designed to pair cleanly with <a href="/javascript.html">JavaScript</a> and systems languages like <a href="/rust.html">Rust</a> and <a href="/zig.html">Zig</a>.</p>
+<div class="callout"><strong>Building fast web apps without state-library bloat:</strong> Just as optimization—not the "interpreted" label—decides JavaScript speed, treating the browser DOM as your single source of state removes an entire layer of client overhead. Read <a href="https://dataos.software/">DATAOS: DOM As The Authority On State</a> (free book online) and <a href="https://honestcode.software/">Honest Code</a> by <a href="https://adamzacharywasserman.com/">Adam Zachary Wasserman</a>.</div>
+<h2>Compare with other languages</h2>
+<p>Compare with <a href="/rust.html">Rust</a> &middot; <a href="/c.html">C</a> &middot; <a href="/cpp.html">C++</a> &middot; <a href="/zig.html">Zig</a> &middot; <a href="/javascript.html">JavaScript</a> &middot; <a href="/go.html">Go</a> &middot; <a href="/dart.html">Dart</a> &middot; <a href="/jit-vs-aot.html">JIT vs AOT</a> &middot; <a href="/bytecode-vs-machine-code.html">Bytecode vs machine code</a> &middot; <a href="/compiled-vs-interpreted.html">Compiled vs interpreted</a> &middot; <a href="/">Measured times</a></p>
+</main>
+<footer>
+<p>Is it compiled or interpreted? <a href="/python.html">Python</a> &middot; <a href="/java.html">Java</a> &middot; <a href="/javascript.html">JavaScript</a> &middot; <a href="/typescript.html">TypeScript</a> &middot; <a href="/c.html">C</a> &middot; <a href="/cpp.html">C++</a> &middot; <a href="/csharp.html">C#</a> &middot; <a href="/go.html">Go</a> &middot; <a href="/rust.html">Rust</a> &middot; <a href="/zig.html">Zig</a> &middot; <a href="/kotlin.html">Kotlin</a> &middot; <a href="/swift.html">Swift</a> &middot; <a href="/dart.html">Dart</a> &middot; <a href="/scala.html">Scala</a> &middot; <a href="/elixir.html">Elixir</a> &middot; <a href="/haskell.html">Haskell</a> &middot; <a href="/ocaml.html">OCaml</a> &middot; <a href="/julia.html">Julia</a> &middot; <a href="/mojo.html">Mojo</a> &middot; <a href="/r.html">R</a> &middot; <a href="/ruby.html">Ruby</a> &middot; <a href="/php.html">PHP</a> &middot; <a href="/lua.html">Lua</a> &middot; <a href="/perl.html">Perl</a> &middot; <a href="/sql.html">SQL</a> &middot; <a href="/bash.html">Bash</a> &middot; <a href="/webassembly.html">WebAssembly</a> &middot; <a href="/cobol.html">COBOL</a></p>
+<p><a href="/compiled-vs-interpreted.html">Compiled vs interpreted</a> &middot; <a href="/jit-vs-aot.html">JIT vs AOT</a> &middot; <a href="/bytecode-vs-machine-code.html">Bytecode vs machine code</a> &middot; <a href="/languages.html">All 28 languages</a> &middot; <a href="/objections.html">Objections</a> &middot; <a href="/check-our-work.html">Check our work</a> &middot; <a href="/about.html">About the author</a> &middot; <a href="/privacy.html">Privacy</a></p>
+<p class="byline">By <a href="https://adamzacharywasserman.com/">Adam Zachary Wasserman</a>, author of <a href="https://honestcode.software">Honest Code</a>. Updated <time datetime="2026-12-14">14 December 2026</time>. Every number comes from <a href="/check-our-work.html">code you can rerun</a>.</p>
+</footer>
+</body>
+</html>

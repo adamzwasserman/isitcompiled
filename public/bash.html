@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is Bash Compiled or Interpreted? A True Interpreter</title>
+<meta name="description" content="Bash is one of the few truly interpreted languages left: it parses and executes shell commands dynamically at runtime with no bytecode compiler or JIT.">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta name="author" content="Adam Zachary Wasserman">
+<link rel="canonical" href="https://isitcompiled.com/bash.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0a0c'/%3E%3Ctext x='4' y='23' font-family='monospace' font-size='18' font-weight='700' fill='%232a9d8f'%3E%3E_%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="isitcompiled.com">
+<meta property="og:title" content="Is Bash Compiled or Interpreted? A True Interpreter">
+<meta property="og:description" content="Bash is one of the few truly interpreted languages left: it parses and executes shell commands dynamically at runtime with no bytecode compiler or JIT.">
+<meta property="og:url" content="https://isitcompiled.com/bash.html">
+<meta property="og:image" content="https://isitcompiled.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Is Bash Compiled or Interpreted? A True Interpreter">
+<meta name="twitter:description" content="Bash is one of the few truly interpreted languages left: it parses and executes shell commands dynamically at runtime with no bytecode compiler or JIT.">
+<meta name="twitter:image" content="https://isitcompiled.com/og.png">
+<script defer type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "805d13da81e2488a9b852d0fa519045f"}'></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Is Bash Compiled or Interpreted? A True Interpreter", "description": "Bash is one of the few truly interpreted languages left: it parses and executes shell commands dynamically at runtime with no bytecode compiler or JIT.", "url": "https://isitcompiled.com/bash.html", "mainEntityOfPage": "https://isitcompiled.com/bash.html", "datePublished": "2026-12-14", "dateModified": "2026-12-14", "inLanguage": "en", "author": {"@type": "Person", "@id": "https://adamzacharywasserman.com/#person", "name": "Adam Zachary Wasserman", "url": "https://adamzacharywasserman.com", "sameAs": ["https://github.com/adamzwasserman", "https://adamzacharywasserman.com", "https://orcid.org/0009-0002-8865-6583", "https://www.wikidata.org/wiki/Q140256458"]}, "publisher": {"@type": "Organization", "name": "isitcompiled.com", "url": "https://isitcompiled.com/"}, "image": "https://isitcompiled.com/og.png"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Is it compiled?", "item": "https://isitcompiled.com/"}, {"@type": "ListItem", "position": 2, "name": "Is Bash compiled?", "item": "https://isitcompiled.com/bash.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Bash compiled or interpreted?", "acceptedAnswer": {"@type": "Answer", "text": "Bash is truly interpreted. Unlike Python, JavaScript, or PHP, Bash does not compile scripts to bytecode and has no JIT compiler."}}, {"@type": "Question", "name": "Why is Bash a good contrast to Python and JavaScript?", "acceptedAnswer": {"@type": "Answer", "text": "Because Bash shows what an actual interpreter looks like: dynamic parsing, runtime string expansion, and zero bytecode compilation. Calling Python and JavaScript 'interpreted' lumps them in with Bash even though they compile code first."}}, {"@type": "Question", "name": "Can you compile a Bash script to a binary?", "acceptedAnswer": {"@type": "Answer", "text": "Tools like shc wrap a script in C code that still invokes /bin/sh or bash at runtime to interpret it—they obfuscate the script rather than genuinely compiling Bash semantics to machine code."}}, {"@type": "Question", "name": "Why are Unix pipelines in Bash fast?", "acceptedAnswer": {"@type": "Answer", "text": "Because Bash only wires file descriptors together; the actual data processing happens inside AOT-compiled native programs like rg, sed, awk, or sort."}}, {"@type": "Question", "name": "How does Bash compare to Perl and Python?", "acceptedAnswer": {"@type": "Answer", "text": "Both Perl (whole-file op tree) and Python (bytecode VM) compile an entire script before running it; Bash parses and interprets commands dynamically as execution proceeds."}}]}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Literata:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#0a0a0c; --fg:#c8c8d0; --muted:#9a9aa8; --bar:#e63946; --bar2:#2a9d8f; --bar3:#e63946; --gold:#e9c46a; --line:#1e1e26; --box:#111116; --mono:'JetBrains Mono',ui-monospace,monospace; --serif:'Literata',Georgia,serif; }
+  body { background:var(--bg); color:var(--fg); font:18px/1.6 var(--serif); max-width:42rem; margin:0 auto; padding:2rem 1rem; }
+  h1 { font-size:1.6rem; line-height:1.25; }
+  h1 em { font-style:normal; text-transform:uppercase; border-bottom:3px solid var(--bar2); }
+  h2 { font-size:1.2rem; margin-top:2rem; }
+  a { color:var(--bar2); }
+  nav { display:flex; flex-wrap:wrap; gap:1rem; font-size:.95rem; border-bottom:1px solid var(--line); padding-bottom:.75rem; margin-bottom:1.5rem; }
+  footer { border-top:1px solid var(--line); margin-top:3rem; padding-top:1rem; font-size:.9rem; color:var(--muted); }
+  table { border-collapse:collapse; width:100%; font-size:.95rem; }
+  th, td { text-align:left; padding:.4rem .5rem; border-bottom:1px solid var(--line); vertical-align:top; }
+  td.n, th.n { text-align:right; }
+  h1, h2, nav, .label, .stops, label.power, th, code, pre, .callout { font-family:var(--mono); }
+  h1, h2 { color:var(--fg); }
+  input { accent-color:var(--bar2); }
+  .answer { border-left:4px solid var(--gold); background:var(--box); padding:.75rem 1rem; border-radius:0 6px 6px 0; font-size:1.05rem; }
+  .callout { border:1px solid var(--line); border-left:4px solid var(--bar2); background:var(--box); padding:.85rem 1rem; border-radius:0 6px 6px 0; font-size:.92rem; margin-top:2rem; font-family:var(--serif); }
+  .callout strong { font-family:var(--mono); color:var(--fg); }
+  .byline { color:var(--muted); font-size:.9rem; }
+  h3 { font-size:1rem; font-family:var(--mono); margin-top:1.5rem; }
+</style>
+</head>
+<body>
+<nav><a href="/">Speed</a><a href="/memory.html">Memory</a><a href="/languages.html">Languages</a><a href="/compiled-vs-interpreted.html">Compiled vs interpreted</a><a href="/objections.html">Objections</a><a href="/check-our-work.html">Check our work</a></nav>
+<main>
+<h1>Is Bash compiled or interpreted?</h1>
+<p class="answer">Bash is a genuinely interpreted language—one of the rare mainstream languages where the word 'interpreted' is literally accurate. The <code>bash</code> shell parses commands into in-memory command structures as it reads a script, expands variables and globs dynamically on every execution, and runs builtins or forks external OS processes with no bytecode compiler and no JIT.</p>
+<h2>Bash execution model at a glance</h2>
+<table>
+<tr><th>Property</th><th>Bash (GNU Bourne-Again SHell)</th></tr>
+<tr><td>Compilation target</td><td>None (parsed into transient C command structs in memory; no bytecode or machine code)</td></tr>
+<tr><td>Execution model</td><td>True command-by-command interpreter with dynamic text expansion and OS process spawning</td></tr>
+<tr><td>AOT / JIT support</td><td>Neither AOT nor JIT (<code>bash -n</code> checks syntax without running)</td></tr>
+<tr><td>Runtime / VM</td><td>The <code>bash</code> binary itself, orchestrating POSIX builtins, pipes, and subprocesses</td></tr>
+<tr><td>Typical startup vs peak speed</td><td>Very fast startup; slow in-shell loops, fast when delegating work to compiled C/Rust CLI tools</td></tr>
+</table>
+<h2>How it runs your code</h2>
+<p>When you run a Bash script, <code>bash</code> reads a complete command (or compound block like a <code>for</code> loop), parses it into an internal command tree, performs word splitting, parameter expansion, command substitution, and pathname globbing at runtime, and either executes a shell builtin or calls <code>fork</code>/<code>exec</code> to launch external native programs like <code>grep</code>, <code>awk</code>, or <code>sort</code>.</p>
+<h2>Does that make Bash slow?</h2>
+<p>Doing heavy computation in pure Bash loops is orders of magnitude slower than compiled or JITted languages because every iteration re-runs dynamic string expansion (and spawning a subprocess inside a loop pays OS process-creation cost). Used as glue to wire compiled C or Rust utilities together with Unix pipes, Bash is fast because the native binaries do the work.</p>
+
+<h2>Questions</h2>
+<h3>Is Bash compiled or interpreted?</h3>
+<p>Bash is truly interpreted. Unlike Python, JavaScript, or PHP, Bash does not compile scripts to bytecode and has no JIT compiler.</p>
+<h3>Why is Bash a good contrast to Python and JavaScript?</h3>
+<p>Because Bash shows what an actual interpreter looks like: dynamic parsing, runtime string expansion, and zero bytecode compilation. Calling <a href="/python.html">Python</a> and <a href="/javascript.html">JavaScript</a> 'interpreted' lumps them in with Bash even though they compile code first.</p>
+<h3>Can you compile a Bash script to a binary?</h3>
+<p>Tools like <code>shc</code> wrap a script in C code that still invokes <code>/bin/sh</code> or <code>bash</code> at runtime to interpret it—they obfuscate the script rather than genuinely compiling Bash semantics to machine code.</p>
+<h3>Why are Unix pipelines in Bash fast?</h3>
+<p>Because Bash only wires file descriptors together; the actual data processing happens inside AOT-compiled native programs like <code>rg</code>, <code>sed</code>, <code>awk</code>, or <code>sort</code>.</p>
+<h3>How does Bash compare to Perl and Python?</h3>
+<p>Both <a href="/perl.html">Perl</a> (whole-file op tree) and <a href="/python.html">Python</a> (bytecode VM) compile an entire script before running it; Bash parses and interprets commands dynamically as execution proceeds.</p>
+<div class="callout"><strong>Why architecture beats language labels:</strong> Across every runtime measured on this site, plain functions without hidden object state ran 2&times; to 5&times; faster than equivalent class-based code. Explore the 16 state-elimination principles in <a href="https://honestcode.software/">Honest Code</a>, the structural verification thesis in <a href="https://openhonest.org/finite-testability.html">Finite Testability</a>, or more empirical research at <a href="https://adamzacharywasserman.com/">adamzacharywasserman.com</a>.</div>
+<h2>Compare with other languages</h2>
+<p>Compare with <a href="/perl.html">Perl</a> &middot; <a href="/python.html">Python</a> &middot; <a href="/lua.html">Lua</a> &middot; <a href="/sql.html">SQL</a> &middot; <a href="/c.html">C</a> &middot; <a href="/jit-vs-aot.html">JIT vs AOT</a> &middot; <a href="/bytecode-vs-machine-code.html">Bytecode vs machine code</a> &middot; <a href="/compiled-vs-interpreted.html">Compiled vs interpreted</a> &middot; <a href="/">Measured times</a></p>
+</main>
+<footer>
+<p>Is it compiled or interpreted? <a href="/python.html">Python</a> &middot; <a href="/java.html">Java</a> &middot; <a href="/javascript.html">JavaScript</a> &middot; <a href="/typescript.html">TypeScript</a> &middot; <a href="/c.html">C</a> &middot; <a href="/cpp.html">C++</a> &middot; <a href="/csharp.html">C#</a> &middot; <a href="/go.html">Go</a> &middot; <a href="/rust.html">Rust</a> &middot; <a href="/zig.html">Zig</a> &middot; <a href="/kotlin.html">Kotlin</a> &middot; <a href="/swift.html">Swift</a> &middot; <a href="/dart.html">Dart</a> &middot; <a href="/scala.html">Scala</a> &middot; <a href="/elixir.html">Elixir</a> &middot; <a href="/haskell.html">Haskell</a> &middot; <a href="/ocaml.html">OCaml</a> &middot; <a href="/julia.html">Julia</a> &middot; <a href="/mojo.html">Mojo</a> &middot; <a href="/r.html">R</a> &middot; <a href="/ruby.html">Ruby</a> &middot; <a href="/php.html">PHP</a> &middot; <a href="/lua.html">Lua</a> &middot; <a href="/perl.html">Perl</a> &middot; <a href="/sql.html">SQL</a> &middot; <a href="/bash.html">Bash</a> &middot; <a href="/webassembly.html">WebAssembly</a> &middot; <a href="/cobol.html">COBOL</a></p>
+<p><a href="/compiled-vs-interpreted.html">Compiled vs interpreted</a> &middot; <a href="/jit-vs-aot.html">JIT vs AOT</a> &middot; <a href="/bytecode-vs-machine-code.html">Bytecode vs machine code</a> &middot; <a href="/languages.html">All 28 languages</a> &middot; <a href="/objections.html">Objections</a> &middot; <a href="/check-our-work.html">Check our work</a> &middot; <a href="/about.html">About the author</a> &middot; <a href="/privacy.html">Privacy</a></p>
+<p class="byline">By <a href="https://adamzacharywasserman.com/">Adam Zachary Wasserman</a>, author of <a href="https://honestcode.software">Honest Code</a>. Updated <time datetime="2026-12-14">14 December 2026</time>. Every number comes from <a href="/check-our-work.html">code you can rerun</a>.</p>
+</footer>
+</body>
+</html>

@@ -1,25 +1,230 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://isitcompiled.com/</loc><lastmod>2026-12-11</lastmod></url>
-<url><loc>https://isitcompiled.com/languages.html</loc><lastmod>2026-12-11</lastmod></url>
-<url><loc>https://isitcompiled.com/compiled-vs-interpreted.html</loc><lastmod>2026-12-11</lastmod></url>
-<url><loc>https://isitcompiled.com/memory.html</loc><lastmod>2026-12-11</lastmod></url>
-<url><loc>https://isitcompiled.com/objections.html</loc><lastmod>2026-12-11</lastmod></url>
-<url><loc>https://isitcompiled.com/check-our-work.html</loc><lastmod>2026-12-11</lastmod></url>
-<url><loc>https://isitcompiled.com/about.html</loc><lastmod>2026-12-11</lastmod></url>
-<url><loc>https://isitcompiled.com/privacy.html</loc><lastmod>2026-10-05</lastmod></url>
-<url><loc>https://isitcompiled.com/python.html</loc><lastmod>2026-12-11</lastmod></url>
-<url><loc>https://isitcompiled.com/java.html</loc><lastmod>2026-12-11</lastmod></url>
-<url><loc>https://isitcompiled.com/javascript.html</loc><lastmod>2026-12-11</lastmod></url>
-<url><loc>https://isitcompiled.com/typescript.html</loc><lastmod>2026-12-11</lastmod></url>
-<url><loc>https://isitcompiled.com/cpp.html</loc><lastmod>2026-12-11</lastmod></url>
-<url><loc>https://isitcompiled.com/csharp.html</loc><lastmod>2026-12-11</lastmod></url>
-<url><loc>https://isitcompiled.com/go.html</loc><lastmod>2026-12-11</lastmod></url>
-<url><loc>https://isitcompiled.com/rust.html</loc><lastmod>2026-12-11</lastmod></url>
-<url><loc>https://isitcompiled.com/kotlin.html</loc><lastmod>2026-12-11</lastmod></url>
-<url><loc>https://isitcompiled.com/swift.html</loc><lastmod>2026-12-11</lastmod></url>
-<url><loc>https://isitcompiled.com/ruby.html</loc><lastmod>2026-12-11</lastmod></url>
-<url><loc>https://isitcompiled.com/php.html</loc><lastmod>2026-12-11</lastmod></url>
-<url><loc>https://isitcompiled.com/lua.html</loc><lastmod>2026-12-11</lastmod></url>
-<url><loc>https://isitcompiled.com/perl.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url>
+    <loc>https://isitcompiled.com/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://isitcompiled.com/languages.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://isitcompiled.com/compiled-vs-interpreted.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://isitcompiled.com/jit-vs-aot.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://isitcompiled.com/bytecode-vs-machine-code.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://isitcompiled.com/memory.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://isitcompiled.com/objections.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://isitcompiled.com/check-our-work.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://isitcompiled.com/about.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://isitcompiled.com/python.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://isitcompiled.com/java.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://isitcompiled.com/javascript.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://isitcompiled.com/typescript.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://isitcompiled.com/c.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://isitcompiled.com/cpp.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://isitcompiled.com/csharp.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://isitcompiled.com/go.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://isitcompiled.com/rust.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://isitcompiled.com/zig.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://isitcompiled.com/kotlin.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://isitcompiled.com/swift.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://isitcompiled.com/dart.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://isitcompiled.com/scala.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://isitcompiled.com/elixir.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://isitcompiled.com/haskell.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://isitcompiled.com/ocaml.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://isitcompiled.com/julia.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://isitcompiled.com/mojo.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://isitcompiled.com/r.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://isitcompiled.com/ruby.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://isitcompiled.com/php.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://isitcompiled.com/lua.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://isitcompiled.com/perl.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://isitcompiled.com/sql.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://isitcompiled.com/bash.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://isitcompiled.com/webassembly.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://isitcompiled.com/cobol.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://isitcompiled.com/privacy.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.3</priority>
+  </url>
 </urlset>

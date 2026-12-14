@@ -3,26 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Is Go Compiled or Interpreted? The Short Answer</title>
-<meta name="description" content="Go is compiled ahead of time to native machine code by its standard compiler. It has no VM, and ships a lightweight garbage-collected runtime.">
+<title>Is Go Compiled or Interpreted? Native Machine Code via gc</title>
+<meta name="description" content="Go is compiled ahead of time to native machine code by the gc compiler. No VM or JIT; binaries include a lightweight garbage-collected runtime.">
 <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
 <meta name="author" content="Adam Zachary Wasserman">
 <link rel="canonical" href="https://isitcompiled.com/go.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0a0c'/%3E%3Ctext x='4' y='23' font-family='monospace' font-size='18' font-weight='700' fill='%232a9d8f'%3E%3E_%3C/text%3E%3C/svg%3E">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="isitcompiled.com">
-<meta property="og:title" content="Is Go Compiled or Interpreted? The Short Answer">
-<meta property="og:description" content="Go is compiled ahead of time to native machine code by its standard compiler. It has no VM, and ships a lightweight garbage-collected runtime.">
+<meta property="og:title" content="Is Go Compiled or Interpreted? Native Machine Code via gc">
+<meta property="og:description" content="Go is compiled ahead of time to native machine code by the gc compiler. No VM or JIT; binaries include a lightweight garbage-collected runtime.">
 <meta property="og:url" content="https://isitcompiled.com/go.html">
 <meta property="og:image" content="https://isitcompiled.com/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Is Go Compiled or Interpreted? The Short Answer">
-<meta name="twitter:description" content="Go is compiled ahead of time to native machine code by its standard compiler. It has no VM, and ships a lightweight garbage-collected runtime.">
+<meta name="twitter:title" content="Is Go Compiled or Interpreted? Native Machine Code via gc">
+<meta name="twitter:description" content="Go is compiled ahead of time to native machine code by the gc compiler. No VM or JIT; binaries include a lightweight garbage-collected runtime.">
 <meta name="twitter:image" content="https://isitcompiled.com/og.png">
 <script defer type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "805d13da81e2488a9b852d0fa519045f"}'></script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Is Go Compiled or Interpreted? The Short Answer", "description": "Go is compiled ahead of time to native machine code by its standard compiler. It has no VM, and ships a lightweight garbage-collected runtime.", "url": "https://isitcompiled.com/go.html", "mainEntityOfPage": "https://isitcompiled.com/go.html", "datePublished": "2026-10-05", "dateModified": "2026-12-11", "inLanguage": "en", "author": {"@type": "Person", "@id": "https://adamzacharywasserman.com/#person", "name": "Adam Zachary Wasserman", "url": "https://adamzacharywasserman.com", "sameAs": ["https://github.com/adamzwasserman", "https://adamzacharywasserman.com", "https://orcid.org/0009-0002-8865-6583", "https://www.wikidata.org/wiki/Q140256458"]}, "publisher": {"@type": "Organization", "name": "isitcompiled.com", "url": "https://isitcompiled.com/"}, "image": "https://isitcompiled.com/og.png"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Is it compiled?", "item": "https://isitcompiled.com/"}, {"@type": "ListItem", "position": 2, "name": "Is Go compiled?", "item": "https://isitcompiled.com/go.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Go interpreted?", "acceptedAnswer": {"@type": "Answer", "text": "No. Go is compiled ahead of time to machine code."}}, {"@type": "Question", "name": "Does Go have a virtual machine?", "acceptedAnswer": {"@type": "Answer", "text": "No. Go programs run directly on the CPU, but they include a runtime with a garbage collector and a goroutine scheduler."}}, {"@type": "Question", "name": "Why does go run seem like a script?", "acceptedAnswer": {"@type": "Answer", "text": "It compiles your program to a temporary executable, runs it, and then discards it."}}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Is Go Compiled or Interpreted? Native Machine Code via gc", "description": "Go is compiled ahead of time to native machine code by the gc compiler. No VM or JIT; binaries include a lightweight garbage-collected runtime.", "url": "https://isitcompiled.com/go.html", "mainEntityOfPage": "https://isitcompiled.com/go.html", "datePublished": "2026-10-05", "dateModified": "2026-12-14", "inLanguage": "en", "author": {"@type": "Person", "@id": "https://adamzacharywasserman.com/#person", "name": "Adam Zachary Wasserman", "url": "https://adamzacharywasserman.com", "sameAs": ["https://github.com/adamzwasserman", "https://adamzacharywasserman.com", "https://orcid.org/0009-0002-8865-6583", "https://www.wikidata.org/wiki/Q140256458"]}, "publisher": {"@type": "Organization", "name": "isitcompiled.com", "url": "https://isitcompiled.com/"}, "image": "https://isitcompiled.com/og.png"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Is it compiled?", "item": "https://isitcompiled.com/"}, {"@type": "ListItem", "position": 2, "name": "Is Go compiled?", "item": "https://isitcompiled.com/go.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Go compiled or interpreted?", "acceptedAnswer": {"@type": "Answer", "text": "Go is strictly compiled ahead of time to native machine code by the gc compiler. There is no mainstream interpreter for running production Go programs."}}, {"@type": "Question", "name": "Does Go have a virtual machine?", "acceptedAnswer": {"@type": "Answer", "text": "No. Go binaries execute directly on the CPU with no bytecode virtual machine. They do embed the Go runtime, which provides a concurrent garbage collector and the M:N goroutine scheduler."}}, {"@type": "Question", "name": "Why does go run feel like an interpreted script?", "acceptedAnswer": {"@type": "Answer", "text": "go run compiles your package into a temporary native executable in a build cache, runs that binary, and cleans up. Because Go compiles unusually fast, it feels instantaneous like a script."}}, {"@type": "Question", "name": "How does Go compare to Rust and Java?", "acceptedAnswer": {"@type": "Answer", "text": "Like Rust and C++, Go compiles ahead of time to native machine code. Unlike Rust, Go includes a garbage collector; unlike Java and C#, Go does not emit bytecode or warm up a JIT compiler at runtime."}}, {"@type": "Question", "name": "Does Go support WebAssembly?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Setting GOOS=wasip1 GOARCH=wasm or GOOS=js GOARCH=wasm compiles Go ahead of time to WebAssembly bytecode."}}]}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Literata:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
@@ -36,39 +36,56 @@
   nav { display:flex; flex-wrap:wrap; gap:1rem; font-size:.95rem; border-bottom:1px solid var(--line); padding-bottom:.75rem; margin-bottom:1.5rem; }
   footer { border-top:1px solid var(--line); margin-top:3rem; padding-top:1rem; font-size:.9rem; color:var(--muted); }
   table { border-collapse:collapse; width:100%; font-size:.95rem; }
-  th, td { text-align:left; padding:.4rem .5rem; border-bottom:1px solid var(--line); }
+  th, td { text-align:left; padding:.4rem .5rem; border-bottom:1px solid var(--line); vertical-align:top; }
   td.n, th.n { text-align:right; }
   h1, h2, nav, .label, .stops, label.power, th, code, pre, .callout { font-family:var(--mono); }
   h1, h2 { color:var(--fg); }
   input { accent-color:var(--bar2); }
   .answer { border-left:4px solid var(--gold); background:var(--box); padding:.75rem 1rem; border-radius:0 6px 6px 0; font-size:1.05rem; }
+  .callout { border:1px solid var(--line); border-left:4px solid var(--bar2); background:var(--box); padding:.85rem 1rem; border-radius:0 6px 6px 0; font-size:.92rem; margin-top:2rem; font-family:var(--serif); }
+  .callout strong { font-family:var(--mono); color:var(--fg); }
   .byline { color:var(--muted); font-size:.9rem; }
   h3 { font-size:1rem; font-family:var(--mono); margin-top:1.5rem; }
 </style>
 </head>
 <body>
-<nav><a href="/">Speed</a><a href="/memory.html">Memory</a><a href="/languages.html">Languages</a><a href="/objections.html">Objections</a><a href="/check-our-work.html">Check our work</a></nav>
+<nav><a href="/">Speed</a><a href="/memory.html">Memory</a><a href="/languages.html">Languages</a><a href="/compiled-vs-interpreted.html">Compiled vs interpreted</a><a href="/objections.html">Objections</a><a href="/check-our-work.html">Check our work</a></nav>
 <main>
 <h1>Is Go compiled or interpreted?</h1>
-<p class="answer">Go is compiled ahead of time to native machine code by its standard compiler. It has no virtual machine, but every Go program carries a runtime that includes a garbage collector.</p>
+<p class="answer">Go is a compiled language, not an interpreted one. Its standard <code>gc</code> compiler compiles Go source code ahead of time directly into native machine code and links a single static executable. Go has no virtual machine and no JIT compiler; each binary embeds a small runtime for goroutine scheduling and garbage collection.</p>
+<h2>Go execution model at a glance</h2>
+<table>
+<tr><th>Property</th><th>Go (<code>gc</code> toolchain)</th></tr>
+<tr><td>Compilation target</td><td>Native machine code (ELF, Mach-O, PE; optional WebAssembly via <code>GOOS=js</code> / <code>wasip1</code>)</td></tr>
+<tr><td>Execution model</td><td>Ahead-of-time (AOT) compiled via SSA backend into a single statically linked binary</td></tr>
+<tr><td>AOT / JIT support</td><td>AOT only; no runtime JIT compiler (supports Profile-Guided Optimization via <code>-pgo</code>)</td></tr>
+<tr><td>Runtime / VM</td><td>No VM; embedded Go runtime handles goroutines, channels, and concurrent garbage collection</td></tr>
+<tr><td>Typical startup vs peak speed</td><td>Near-instant startup; fast compiled throughput (311 ns class code / 43 ns plain functions in our harness)</td></tr>
+</table>
 <h2>How it runs your code</h2>
-<p>The gc compiler turns Go source into machine code and usually links a single static executable. <code>go run</code> compiles your program to a temporary executable and then runs it. The runtime inside the executable schedules goroutines and collects garbage.</p>
-<h2>Does that make Go slow?</h2>
-<p>Go's optimizer works before the program runs. In the harness behind this site, Go took 311 ns on our class code and 43 ns on the plain functions, measured with go test and b.Loop.</p>
+<p>The <code>gc</code> compiler parses Go source, builds an SSA intermediate representation, optimizes it, and emits native machine code directly without going through LLVM (an alternate compiler, <code>gccgo</code>, uses GCC). Even <code>go run main.go</code> compiles your program to a temporary binary, executes it, and deletes it afterward—it never interprets source lines.</p>
+<h2>Does that make Go fast?</h2>
+<p>Go's optimizer works before the program runs, prioritizing fast compile times alongside strong static optimization. In the harness behind this site, Go took 311 ns on our class-style code and 43 ns on plain functions, measured with <code>go test</code> and <code>b.Loop</code>—showing a 7&times; gap from data layout and indirection alone.</p>
+
 <h2>Questions</h2>
-<h3>Is Go interpreted?</h3>
-<p>No. Go is compiled ahead of time to machine code.</p>
+<h3>Is Go compiled or interpreted?</h3>
+<p>Go is strictly compiled ahead of time to native machine code by the <code>gc</code> compiler. There is no mainstream interpreter for running production Go programs.</p>
 <h3>Does Go have a virtual machine?</h3>
-<p>No. Go programs run directly on the CPU, but they include a runtime with a garbage collector and a goroutine scheduler.</p>
-<h3>Why does go run seem like a script?</h3>
-<p>It compiles your program to a temporary executable, runs it, and then discards it.</p>
-<h2>Related</h2>
-<p><a href="/rust.html">Is Rust compiled?</a> &middot; <a href="/cpp.html">Is C++ compiled?</a> &middot; <a href="/swift.html">Is Swift compiled?</a> &middot; <a href="/compiled-vs-interpreted.html">Compiled vs interpreted</a> &middot; <a href="/">Why optimization decides speed</a></p>
+<p>No. Go binaries execute directly on the CPU with no bytecode virtual machine. They do embed the Go runtime, which provides a concurrent garbage collector and the M:N goroutine scheduler.</p>
+<h3>Why does go run feel like an interpreted script?</h3>
+<p><code>go run</code> compiles your package into a temporary native executable in a build cache, runs that binary, and cleans up. Because Go compiles unusually fast, it feels instantaneous like a script.</p>
+<h3>How does Go compare to Rust and Java?</h3>
+<p>Like <a href="/rust.html">Rust</a> and <a href="/cpp.html">C++</a>, Go compiles ahead of time to native machine code. Unlike Rust, Go includes a garbage collector; unlike <a href="/java.html">Java</a> and <a href="/csharp.html">C#</a>, Go does not emit bytecode or warm up a JIT compiler at runtime.</p>
+<h3>Does Go support WebAssembly?</h3>
+<p>Yes. Setting <code>GOOS=wasip1 GOARCH=wasm</code> or <code>GOOS=js GOARCH=wasm</code> compiles Go ahead of time to <a href="/webassembly.html">WebAssembly</a> bytecode.</p>
+<div class="callout"><strong>Why architecture beats language labels:</strong> Across every runtime measured on this site, plain functions without hidden object state ran 2&times; to 5&times; faster than equivalent class-based code. Explore the 16 state-elimination principles in <a href="https://honestcode.software/">Honest Code</a>, the structural verification thesis in <a href="https://openhonest.org/finite-testability.html">Finite Testability</a>, or more empirical research at <a href="https://adamzacharywasserman.com/">adamzacharywasserman.com</a>.</div>
+<h2>Compare with other languages</h2>
+<p>Compare with <a href="/rust.html">Rust</a> &middot; <a href="/cpp.html">C++</a> &middot; <a href="/c.html">C</a> &middot; <a href="/zig.html">Zig</a> &middot; <a href="/csharp.html">C#</a> &middot; <a href="/java.html">Java</a> &middot; <a href="/swift.html">Swift</a> &middot; <a href="/jit-vs-aot.html">JIT vs AOT</a> &middot; <a href="/bytecode-vs-machine-code.html">Bytecode vs machine code</a> &middot; <a href="/compiled-vs-interpreted.html">Compiled vs interpreted</a> &middot; <a href="/">Measured times</a></p>
 </main>
 <footer>
-<p>Is it compiled or interpreted? <a href="/python.html">Python</a> &middot; <a href="/java.html">Java</a> &middot; <a href="/javascript.html">JavaScript</a> &middot; <a href="/typescript.html">TypeScript</a> &middot; <a href="/cpp.html">C++</a> &middot; <a href="/csharp.html">C#</a> &middot; <a href="/go.html">Go language</a> &middot; <a href="/rust.html">Rust</a> &middot; <a href="/kotlin.html">Kotlin</a> &middot; <a href="/swift.html">Swift</a> &middot; <a href="/ruby.html">Ruby</a> &middot; <a href="/php.html">PHP</a> &middot; <a href="/lua.html">Lua</a> &middot; <a href="/perl.html">Perl</a></p>
-<p><a href="/compiled-vs-interpreted.html">Compiled vs interpreted</a> &middot; <a href="/languages.html">All languages</a> &middot; <a href="/objections.html">Objections</a> &middot; <a href="/check-our-work.html">Check our work</a> &middot; <a href="/about.html">About the author</a></p>
-<p class="byline">By Adam Zachary Wasserman, author of <a href="https://honestcode.software">Honest Code</a>. Updated <time datetime="2026-10-05">5 October 2026</time>. Every number comes from <a href="/check-our-work.html">code you can rerun</a>.</p>
+<p>Is it compiled or interpreted? <a href="/python.html">Python</a> &middot; <a href="/java.html">Java</a> &middot; <a href="/javascript.html">JavaScript</a> &middot; <a href="/typescript.html">TypeScript</a> &middot; <a href="/c.html">C</a> &middot; <a href="/cpp.html">C++</a> &middot; <a href="/csharp.html">C#</a> &middot; <a href="/go.html">Go</a> &middot; <a href="/rust.html">Rust</a> &middot; <a href="/zig.html">Zig</a> &middot; <a href="/kotlin.html">Kotlin</a> &middot; <a href="/swift.html">Swift</a> &middot; <a href="/dart.html">Dart</a> &middot; <a href="/scala.html">Scala</a> &middot; <a href="/elixir.html">Elixir</a> &middot; <a href="/haskell.html">Haskell</a> &middot; <a href="/ocaml.html">OCaml</a> &middot; <a href="/julia.html">Julia</a> &middot; <a href="/mojo.html">Mojo</a> &middot; <a href="/r.html">R</a> &middot; <a href="/ruby.html">Ruby</a> &middot; <a href="/php.html">PHP</a> &middot; <a href="/lua.html">Lua</a> &middot; <a href="/perl.html">Perl</a> &middot; <a href="/sql.html">SQL</a> &middot; <a href="/bash.html">Bash</a> &middot; <a href="/webassembly.html">WebAssembly</a> &middot; <a href="/cobol.html">COBOL</a></p>
+<p><a href="/compiled-vs-interpreted.html">Compiled vs interpreted</a> &middot; <a href="/jit-vs-aot.html">JIT vs AOT</a> &middot; <a href="/bytecode-vs-machine-code.html">Bytecode vs machine code</a> &middot; <a href="/languages.html">All 28 languages</a> &middot; <a href="/objections.html">Objections</a> &middot; <a href="/check-our-work.html">Check our work</a> &middot; <a href="/about.html">About the author</a> &middot; <a href="/privacy.html">Privacy</a></p>
+<p class="byline">By <a href="https://adamzacharywasserman.com/">Adam Zachary Wasserman</a>, author of <a href="https://honestcode.software">Honest Code</a>. Updated <time datetime="2026-12-14">14 December 2026</time>. Every number comes from <a href="/check-our-work.html">code you can rerun</a>.</p>
 </footer>
 </body>
 </html>

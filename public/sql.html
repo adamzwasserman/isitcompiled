@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is SQL Compiled or Interpreted? Plans, Bytecode &amp; JIT</title>
+<meta name="description" content="SQL is compiled by database engines into query plans, VM bytecode (SQLite), or LLVM JIT machine code (PostgreSQL)—not interpreted line by line.">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta name="author" content="Adam Zachary Wasserman">
+<link rel="canonical" href="https://isitcompiled.com/sql.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0a0c'/%3E%3Ctext x='4' y='23' font-family='monospace' font-size='18' font-weight='700' fill='%232a9d8f'%3E%3E_%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="isitcompiled.com">
+<meta property="og:title" content="Is SQL Compiled or Interpreted? Plans, Bytecode &amp; JIT">
+<meta property="og:description" content="SQL is compiled by database engines into query plans, VM bytecode (SQLite), or LLVM JIT machine code (PostgreSQL)—not interpreted line by line.">
+<meta property="og:url" content="https://isitcompiled.com/sql.html">
+<meta property="og:image" content="https://isitcompiled.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Is SQL Compiled or Interpreted? Plans, Bytecode &amp; JIT">
+<meta name="twitter:description" content="SQL is compiled by database engines into query plans, VM bytecode (SQLite), or LLVM JIT machine code (PostgreSQL)—not interpreted line by line.">
+<meta name="twitter:image" content="https://isitcompiled.com/og.png">
+<script defer type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "805d13da81e2488a9b852d0fa519045f"}'></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Is SQL Compiled or Interpreted? Plans, Bytecode & JIT", "description": "SQL is compiled by database engines into query plans, VM bytecode (SQLite), or LLVM JIT machine code (PostgreSQL)—not interpreted line by line.", "url": "https://isitcompiled.com/sql.html", "mainEntityOfPage": "https://isitcompiled.com/sql.html", "datePublished": "2026-12-14", "dateModified": "2026-12-14", "inLanguage": "en", "author": {"@type": "Person", "@id": "https://adamzacharywasserman.com/#person", "name": "Adam Zachary Wasserman", "url": "https://adamzacharywasserman.com", "sameAs": ["https://github.com/adamzwasserman", "https://adamzacharywasserman.com", "https://orcid.org/0009-0002-8865-6583", "https://www.wikidata.org/wiki/Q140256458"]}, "publisher": {"@type": "Organization", "name": "isitcompiled.com", "url": "https://isitcompiled.com/"}, "image": "https://isitcompiled.com/og.png"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Is it compiled?", "item": "https://isitcompiled.com/"}, {"@type": "ListItem", "position": 2, "name": "Is SQL compiled?", "item": "https://isitcompiled.com/sql.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is SQL compiled or interpreted?", "acceptedAnswer": {"@type": "Answer", "text": "SQL is compiled by the database engine into an optimized execution plan—and often into bytecode (SQLite's VDBE) or native machine code via LLVM JIT (PostgreSQL)—before executing against table data."}}, {"@type": "Question", "name": "Does SQLite compile SQL to bytecode?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. SQLite compiles every SQL query into a bytecode program for its internal Virtual Database Engine (VDBE). Running EXPLAIN SELECT ... prints the compiled bytecode instructions."}}, {"@type": "Question", "name": "Does PostgreSQL have a JIT compiler?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Since PostgreSQL 11, PostgreSQL includes an LLVM-based JIT compiler that compiles expensive WHERE clauses, projections, and tuple deforming directly to native machine code."}}, {"@type": "Question", "name": "Why are prepared statements faster in SQL?", "acceptedAnswer": {"@type": "Answer", "text": "Prepared statements let the database parse, analyze, and compile the query plan once and reuse that compiled plan across repeated executions with different parameter values."}}, {"@type": "Question", "name": "Why is SQL different from languages like Python or Rust?", "acceptedAnswer": {"@type": "Answer", "text": "SQL is a declarative query language rather than a general-purpose imperative language, so its compiler chooses entire algorithms (hash join vs nested loop, index scan vs full scan) automatically."}}]}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Literata:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#0a0a0c; --fg:#c8c8d0; --muted:#9a9aa8; --bar:#e63946; --bar2:#2a9d8f; --bar3:#e63946; --gold:#e9c46a; --line:#1e1e26; --box:#111116; --mono:'JetBrains Mono',ui-monospace,monospace; --serif:'Literata',Georgia,serif; }
+  body { background:var(--bg); color:var(--fg); font:18px/1.6 var(--serif); max-width:42rem; margin:0 auto; padding:2rem 1rem; }
+  h1 { font-size:1.6rem; line-height:1.25; }
+  h1 em { font-style:normal; text-transform:uppercase; border-bottom:3px solid var(--bar2); }
+  h2 { font-size:1.2rem; margin-top:2rem; }
+  a { color:var(--bar2); }
+  nav { display:flex; flex-wrap:wrap; gap:1rem; font-size:.95rem; border-bottom:1px solid var(--line); padding-bottom:.75rem; margin-bottom:1.5rem; }
+  footer { border-top:1px solid var(--line); margin-top:3rem; padding-top:1rem; font-size:.9rem; color:var(--muted); }
+  table { border-collapse:collapse; width:100%; font-size:.95rem; }
+  th, td { text-align:left; padding:.4rem .5rem; border-bottom:1px solid var(--line); vertical-align:top; }
+  td.n, th.n { text-align:right; }
+  h1, h2, nav, .label, .stops, label.power, th, code, pre, .callout { font-family:var(--mono); }
+  h1, h2 { color:var(--fg); }
+  input { accent-color:var(--bar2); }
+  .answer { border-left:4px solid var(--gold); background:var(--box); padding:.75rem 1rem; border-radius:0 6px 6px 0; font-size:1.05rem; }
+  .callout { border:1px solid var(--line); border-left:4px solid var(--bar2); background:var(--box); padding:.85rem 1rem; border-radius:0 6px 6px 0; font-size:.92rem; margin-top:2rem; font-family:var(--serif); }
+  .callout strong { font-family:var(--mono); color:var(--fg); }
+  .byline { color:var(--muted); font-size:.9rem; }
+  h3 { font-size:1rem; font-family:var(--mono); margin-top:1.5rem; }
+</style>
+</head>
+<body>
+<nav><a href="/">Speed</a><a href="/memory.html">Memory</a><a href="/languages.html">Languages</a><a href="/compiled-vs-interpreted.html">Compiled vs interpreted</a><a href="/objections.html">Objections</a><a href="/check-our-work.html">Check our work</a></nav>
+<main>
+<h1>Is SQL compiled or interpreted?</h1>
+<p class="answer">SQL is compiled by the database engine before it executes, not interpreted textually row by row. When you send a SQL query, the database parses it into an AST, runs a cost-based query optimizer to build an execution plan, and compiles that plan into VM bytecode (as in SQLite) or even native machine code via LLVM JIT (as in PostgreSQL and DuckDB).</p>
+<h2>SQL execution model at a glance</h2>
+<table>
+<tr><th>Property</th><th>SQL (PostgreSQL / SQLite / MySQL / DuckDB)</th></tr>
+<tr><td>Compilation target</td><td>Physical query execution plan; VDBE bytecode (SQLite); optional LLVM JIT native code (PostgreSQL)</td></tr>
+<tr><td>Execution model</td><td>Parse -> rewrite -> cost-based optimizer -> bytecode VM, vectorized engine, or JIT-compiled native expressions</td></tr>
+<tr><td>AOT / JIT support</td><td>Prepared statements cache compiled plans; PostgreSQL 11+ and SingleStore JIT-compile expensive queries via LLVM</td></tr>
+<tr><td>Runtime / VM</td><td>Database query execution engine (e.g., SQLite VDBE bytecode VM, DuckDB vectorized engine)</td></tr>
+<tr><td>Typical startup vs peak speed</td><td>Microseconds to plan; speed is dominated by index selection, query optimization, and vectorized/JIT execution</td></tr>
+</table>
+<h2>How it runs your code</h2>
+<p>Because SQL is declarative—you describe <em>what</em> rows you want, not <em>how</em> to loop over them—every serious SQL database embeds a compiler and optimizer. SQLite literally compiles every SQL statement into bytecode for its Virtual Database Engine (VDBE; inspectable with <code>EXPLAIN</code>). PostgreSQL builds a physical plan tree and, above a cost threshold, invokes LLVM to JIT-compile expression evaluation and tuple deforming into native machine code.</p>
+<h2>Does that make SQL fast?</h2>
+<p>SQL is the ultimate example of this site's thesis: the query optimizer decides everything. The exact same SQL query can take 10 seconds with a sequential table scan or 0.1 milliseconds with an index seek—a 100,000&times; difference driven entirely by optimization, not by whether you call SQL 'compiled' or 'interpreted'.</p>
+
+<h2>Questions</h2>
+<h3>Is SQL compiled or interpreted?</h3>
+<p>SQL is compiled by the database engine into an optimized execution plan—and often into bytecode (SQLite's VDBE) or native machine code via LLVM JIT (PostgreSQL)—before executing against table data.</p>
+<h3>Does SQLite compile SQL to bytecode?</h3>
+<p>Yes. SQLite compiles every SQL query into a bytecode program for its internal Virtual Database Engine (VDBE). Running <code>EXPLAIN SELECT ...</code> prints the compiled bytecode instructions.</p>
+<h3>Does PostgreSQL have a JIT compiler?</h3>
+<p>Yes. Since PostgreSQL 11, PostgreSQL includes an LLVM-based JIT compiler that compiles expensive WHERE clauses, projections, and tuple deforming directly to native machine code.</p>
+<h3>Why are prepared statements faster in SQL?</h3>
+<p>Prepared statements let the database parse, analyze, and compile the query plan once and reuse that compiled plan across repeated executions with different parameter values.</p>
+<h3>Why is SQL different from languages like Python or Rust?</h3>
+<p>SQL is a declarative query language rather than a general-purpose imperative language, so its compiler chooses entire algorithms (hash join vs nested loop, index scan vs full scan) automatically.</p>
+<div class="callout"><strong>Why architecture beats language labels:</strong> Across every runtime measured on this site, plain functions without hidden object state ran 2&times; to 5&times; faster than equivalent class-based code. Explore the 16 state-elimination principles in <a href="https://honestcode.software/">Honest Code</a>, the structural verification thesis in <a href="https://openhonest.org/finite-testability.html">Finite Testability</a>, or more empirical research at <a href="https://adamzacharywasserman.com/">adamzacharywasserman.com</a>.</div>
+<h2>Compare with other languages</h2>
+<p>Compare with <a href="/python.html">Python</a> &middot; <a href="/r.html">R</a> &middot; <a href="/rust.html">Rust</a> &middot; <a href="/c.html">C</a> &middot; <a href="/bash.html">Bash</a> &middot; <a href="/jit-vs-aot.html">JIT vs AOT</a> &middot; <a href="/bytecode-vs-machine-code.html">Bytecode vs machine code</a> &middot; <a href="/compiled-vs-interpreted.html">Compiled vs interpreted</a> &middot; <a href="/">Measured times</a></p>
+</main>
+<footer>
+<p>Is it compiled or interpreted? <a href="/python.html">Python</a> &middot; <a href="/java.html">Java</a> &middot; <a href="/javascript.html">JavaScript</a> &middot; <a href="/typescript.html">TypeScript</a> &middot; <a href="/c.html">C</a> &middot; <a href="/cpp.html">C++</a> &middot; <a href="/csharp.html">C#</a> &middot; <a href="/go.html">Go</a> &middot; <a href="/rust.html">Rust</a> &middot; <a href="/zig.html">Zig</a> &middot; <a href="/kotlin.html">Kotlin</a> &middot; <a href="/swift.html">Swift</a> &middot; <a href="/dart.html">Dart</a> &middot; <a href="/scala.html">Scala</a> &middot; <a href="/elixir.html">Elixir</a> &middot; <a href="/haskell.html">Haskell</a> &middot; <a href="/ocaml.html">OCaml</a> &middot; <a href="/julia.html">Julia</a> &middot; <a href="/mojo.html">Mojo</a> &middot; <a href="/r.html">R</a> &middot; <a href="/ruby.html">Ruby</a> &middot; <a href="/php.html">PHP</a> &middot; <a href="/lua.html">Lua</a> &middot; <a href="/perl.html">Perl</a> &middot; <a href="/sql.html">SQL</a> &middot; <a href="/bash.html">Bash</a> &middot; <a href="/webassembly.html">WebAssembly</a> &middot; <a href="/cobol.html">COBOL</a></p>
+<p><a href="/compiled-vs-interpreted.html">Compiled vs interpreted</a> &middot; <a href="/jit-vs-aot.html">JIT vs AOT</a> &middot; <a href="/bytecode-vs-machine-code.html">Bytecode vs machine code</a> &middot; <a href="/languages.html">All 28 languages</a> &middot; <a href="/objections.html">Objections</a> &middot; <a href="/check-our-work.html">Check our work</a> &middot; <a href="/about.html">About the author</a> &middot; <a href="/privacy.html">Privacy</a></p>
+<p class="byline">By <a href="https://adamzacharywasserman.com/">Adam Zachary Wasserman</a>, author of <a href="https://honestcode.software">Honest Code</a>. Updated <time datetime="2026-12-14">14 December 2026</time>. Every number comes from <a href="/check-our-work.html">code you can rerun</a>.</p>
+</footer>
+</body>
+</html>
