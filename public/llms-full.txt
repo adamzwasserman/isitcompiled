@@ -9,7 +9,7 @@ Python is often called interpreted, but it is compiled to bytecode first, and a 
 
 CPython compiles each source file to bytecode when you run or import it, and it saves the result in .pyc files. A virtual machine then runs the bytecode. Python's own documentation calls that virtual machine “the interpreter”, and the name causes most of the confusion. A real interpreter executes the source text or the syntax tree directly and repeats the translation work as it goes. Shell scripts, early BASIC, Ruby 1.8 and Tcl before version 8.0 worked that way. CPython does not.
 
-CPython 3.11 and later adapt the bytecode as the program runs, which speeds up code that runs often. CPython 3.14 has an experimental JIT that is off by default. We turned it on, and our program did not get faster. PyPy, a different Python implementation, has a full JIT. It ran our program about five times faster than CPython.
+CPython 3.11 and later adapt the bytecode as the program runs, which speeds up code that runs often. CPython 3.14 and 3.15 ship an experimental JIT (opt-in via PYTHON_JIT=1, off by default; 3.15 added a tracing frontend and register allocation). We turned it on, and our program did not get faster. PyPy, a different Python implementation, has a full JIT. It ran our program about five times faster than CPython.
 
 Times in nanoseconds per call (class code, plain functions):
 - CPython 3.14, no JIT: 1,531, 708
