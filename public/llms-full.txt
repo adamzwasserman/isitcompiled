@@ -27,7 +27,7 @@ Q: What is a .pyc file?
 A: CPython saves compiled bytecode in .pyc files inside __pycache__ folders, so it can skip the compile step the next time you import the module.
 
 Q: Does Python ever produce machine code?
-A: Not by default. Nuitka compiles Python to C, Cython translates Python-like code to C, and PyPy compiles hot code to machine code while the program runs.
+A: Not by default in CPython, though CPython 3.14 and 3.15 include an opt-in experimental JIT (PYTHON_JIT=1). PyPy compiles hot code to machine code at runtime, Nuitka and Cython translate Python to C for native builds, and ahead-of-time LLVM compilers such as Codon and Osprey's Python flavor (ospreylang.dev) compile statically typed Python directly to native machine code without CPython.
 
 ## Is Java compiled or interpreted?
 URL: https://isitcompiled.com/java.html
