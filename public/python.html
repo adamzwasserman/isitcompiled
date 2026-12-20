@@ -53,12 +53,12 @@
 <p class="answer">Python is compiled to bytecode first and then executed by a virtual machine, not interpreted directly from source text. CPython automatically compiles <code>.py</code> files into bytecode (cached in <code>.pyc</code> files) and runs it on the Python Virtual Machine (PVM). Because CPython disables its JIT by default, only alternatives like PyPy emit machine code at runtime.</p>
 <h2>Python execution model at a glance</h2>
 <table>
-<tr><th>Property</th><th>Python (CPython / PyPy)</th></tr>
+<tr><th>Property</th><th>Python (CPython / PyPy / Osprey)</th></tr>
 <tr><td>Compilation target</td><td>Python bytecode (<code>.pyc</code> files in <code>__pycache__</code>)</td></tr>
 <tr><td>Execution model</td><td>Compiled to bytecode at run/import time, then executed by the Python Virtual Machine (PVM)</td></tr>
 <tr><td>AOT / JIT support</td><td>CPython 3.14 &amp; 3.15: experimental JIT shipped in official binaries (opt-in via <code>PYTHON_JIT=1</code>, off by default); PyPy: full tracing JIT; Nuitka/Cython: AOT via C; Codon &amp; <a href="https://ospreylang.dev/docs/flavors/">Osprey</a> (Python flavor): AOT to native machine code via LLVM</td></tr>
-<tr><td>Runtime / VM</td><td>Python Virtual Machine (CPython reference counting + cyclic GC; PyPy tracing-JIT VM)</td></tr>
-<tr><td>Typical startup vs peak speed</td><td>Fast startup; slower peak CPU speed in CPython (1,531 ns class / 708 ns functions), ~5x faster in PyPy (270 ns / 135 ns)</td></tr>
+<tr><td>Runtime / VM</td><td>Python Virtual Machine (CPython reference counting + cyclic GC; PyPy tracing-JIT VM); none in AOT compilers like Osprey (native binary with ARC or GC)</td></tr>
+<tr><td>Typical startup vs peak speed</td><td>Fast startup; slower peak CPU speed in CPython (1,531 ns class / 708 ns functions), ~5&times; faster in PyPy (270 ns / 135 ns), and 9.2&times; faster than CPython in Osprey Python flavor AOT (29 ns ARC / 32 ns GC vs 266 ns CPython 3.15 on Apple M2)</td></tr>
 </table>
 <h2>How it runs your code</h2>
 <p>CPython compiles each source file to bytecode when you run or import it, and it saves the result in <code>.pyc</code> files. A virtual machine then runs the bytecode. Python's own documentation calls that virtual machine &ldquo;the interpreter&rdquo;, and the name causes most of the confusion. A real interpreter executes the source text or the syntax tree directly and repeats the translation work as it goes. Shell scripts, early BASIC, Ruby 1.8 and Tcl before version 8.0 worked that way. CPython does not.</p>
