@@ -364,7 +364,7 @@ Q: How does Zig compare to C and Rust?
 A: All three compile AOT to native machine code with no VM or GC. C is the minimal baseline, Rust enforces memory safety via a borrow checker, and Zig focuses on simplicity, explicit allocators, and seamless C interoperability.
 
 ## Is Dart compiled or interpreted?
-URL: https://isitcompiled.com/dart.html
+URL: https://isitcompiled.com/languages.html#dart
 
 Dart is a compiled language that deliberately supports both JIT and AOT compilation. During development (such as Flutter hot reload), the Dart VM JIT-compiles code for instant iteration; for production mobile, desktop, and server releases, dart compile exe compiles Dart ahead of time directly into native ARM or x86-64 machine code—and to JavaScript or WebAssembly on the web.
 
@@ -384,7 +384,7 @@ Q: How does Dart compare to Kotlin, Swift, and TypeScript?
 A: Like Swift, production Dart compiles AOT to native code; like Kotlin, it targets multiple platforms; on the web it competes directly with TypeScript.
 
 ## Is Elixir compiled or interpreted?
-URL: https://isitcompiled.com/elixir.html
+URL: https://isitcompiled.com/languages.html#elixir
 
 Elixir is a compiled language, not an interpreted one. The Elixir compiler expands macros, translates Elixir source into Erlang Abstract Format, and compiles it to BEAM bytecode (.beam files). At runtime, Erlang/OTP's BEAM virtual machine uses its built-in BeamAsm JIT compiler to translate BEAM bytecode directly into native machine code.
 
@@ -404,7 +404,7 @@ Q: How does Elixir compare to Ruby and Go?
 A: Though Elixir's syntax resembles Ruby, its runtime is the battle-tested Erlang BEAM VM with load-time JIT and immutable processes—closer in concurrency goals to Go.
 
 ## Is R compiled or interpreted?
-URL: https://isitcompiled.com/r.html
+URL: https://isitcompiled.com/languages.html#r
 
 Modern GNU R compiles functions to bytecode before running them on a virtual machine, rather than interpreting raw source text. Since R 3.4, R's built-in bytecode compiler (compiler::enableJIT(3)) is enabled by default, compiling loops and functions to bytecode on the fly—while most heavy numerical work executes inside pre-compiled C, C++, and Fortran libraries.
 
@@ -424,7 +424,7 @@ Q: Can you write compiled code inside an R package?
 A: Yes. Packages routinely use Rcpp or R's C/Fortran API to compile performance-critical functions ahead of time into native shared libraries.
 
 ## Is Scala compiled or interpreted?
-URL: https://isitcompiled.com/scala.html
+URL: https://isitcompiled.com/languages.html#scala
 
 Scala is a compiled language, not an interpreted one. Its compiler, scalac, performs static type checking and compiles Scala source ahead of time into standard JVM bytecode (.class files), which HotSpot then JIT-compiles to native machine code at runtime. Scala can also compile directly to JavaScript (Scala.js) or native machine code via LLVM (Scala Native).
 
@@ -444,7 +444,7 @@ Q: How does Scala compare to Kotlin and Haskell?
 A: Like Kotlin and Java, Scala primarily targets JVM bytecode + JIT. Its functional type system draws heavily from Haskell and OCaml.
 
 ## Is Haskell compiled or interpreted?
-URL: https://isitcompiled.com/haskell.html
+URL: https://isitcompiled.com/languages.html#haskell
 
 Haskell is a compiled language. The Glasgow Haskell Compiler (ghc) compiles Haskell source ahead of time through Core and STG intermediate representations into optimized native machine code (using GHC's native code generator or LLVM). GHC also ships ghci, an interactive bytecode interpreter used for development and REPL exploration rather than production.
 
@@ -464,7 +464,7 @@ Q: How does Haskell compare to OCaml and Rust?
 A: Like OCaml, Haskell compiles AOT to native code with a GC and rich static types (OCaml is strict by default). Unlike Rust, Haskell embeds a garbage-collected runtime.
 
 ## Is Mojo compiled or interpreted?
-URL: https://isitcompiled.com/mojo.html
+URL: https://isitcompiled.com/languages.html#mojo
 
 Mojo is a compiled language, not an interpreted one. Despite its Python-compatible syntax, Mojo compiles ahead of time through MLIR (Multi-Level Intermediate Representation) and LLVM directly into native CPU and GPU machine code, with no bytecode virtual machine and no tracing garbage collector. Static types and compile-time metaprogramming run before execution.
 
@@ -484,7 +484,7 @@ Q: How does Mojo compare to Rust, Julia, and Python?
 A: Like Rust and C++, Mojo compiles AOT with no GC. Like Julia, it targets high-performance scientific and AI workloads without leaving a high-level syntax.
 
 ## Is Julia compiled or interpreted?
-URL: https://isitcompiled.com/julia.html
+URL: https://isitcompiled.com/languages.html#julia
 
 Julia is a compiled language—specifically, just-in-time (JIT / ahead-of-first-execution) compiled directly to native machine code through LLVM. The first time you call a Julia function with a given set of argument types, Julia infers concrete types, specializes the method, and compiles it via LLVM into native CPU instructions—no bytecode VM loop runs your hot code.
 
@@ -504,7 +504,7 @@ Q: How does Julia compare to Python, R, and Mojo?
 A: Unlike Python and R (which rely on C/Fortran extensions for fast loops), Julia compiles user loops directly with LLVM. Mojo pursues similar goals with AOT compilation and no GC.
 
 ## Is Bash compiled or interpreted?
-URL: https://isitcompiled.com/bash.html
+URL: https://isitcompiled.com/languages.html#bash
 
 Bash is a genuinely interpreted language—one of the rare mainstream languages where the word 'interpreted' is literally accurate. The bash shell parses commands into in-memory command structures as it reads a script, expands variables and globs dynamically on every execution, and runs builtins or forks external OS processes with no bytecode compiler and no JIT.
 
@@ -524,7 +524,7 @@ Q: How does Bash compare to Perl and Python?
 A: Both Perl (whole-file op tree) and Python (bytecode VM) compile an entire script before running it; Bash parses and interprets commands dynamically as execution proceeds.
 
 ## Is WebAssembly compiled or interpreted?
-URL: https://isitcompiled.com/webassembly.html
+URL: https://isitcompiled.com/languages.html#webassembly
 
 WebAssembly (Wasm) is compiled twice: source languages like Rust, C, C++, Go, and Zig compile ahead of time into compact, statically typed .wasm binary bytecode, and then the host runtime (V8, SpiderMonkey, Wasmtime, WasmEdge) compiles that .wasm module into native CPU machine code via streaming JIT or AOT compilation before or during execution.
 
@@ -544,7 +544,7 @@ Q: How does WebAssembly compare to Java bytecode and JavaScript?
 A: Like JVM bytecode and .NET IL, Wasm is portable typed bytecode compiled to native code by a runtime—designed to pair cleanly with JavaScript and systems languages like Rust and Zig.
 
 ## Is COBOL compiled or interpreted?
-URL: https://isitcompiled.com/cobol.html
+URL: https://isitcompiled.com/languages.html#cobol
 
 COBOL is a compiled language, not an interpreted one. On mainframes, IBM Enterprise COBOL compiles COBOL source ahead of time directly into native z/Architecture machine code (leveraging hardware decimal arithmetic instructions). On Linux, macOS, and Windows, GnuCOBOL compiles COBOL to C and then compiles that C via GCC or Clang into native machine code.
 
@@ -564,7 +564,7 @@ Q: How does COBOL compare to C and Java?
 A: Like C, mainframe COBOL compiles AOT to native hardware instructions with no VM; enterprise systems often pair COBOL batch cores with Java or C# services.
 
 ## Is OCaml compiled or interpreted?
-URL: https://isitcompiled.com/ocaml.html
+URL: https://isitcompiled.com/languages.html#ocaml
 
 OCaml is a compiled language that ships two official compilers from the same codebase: ocamlopt compiles OCaml ahead of time directly into fast native machine code (no virtual machine, no JIT), while ocamlc compiles OCaml into portable bytecode run by a lightweight C virtual machine (ocamlrun) for rapid iteration and debugging.
 

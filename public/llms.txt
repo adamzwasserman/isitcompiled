@@ -17,28 +17,28 @@
 - [Is Zig compiled or interpreted?](https://isitcompiled.com/zig.html): AOT native machine code (LLVM / self-hosted). No JIT. comptime + static opt.
 - [Is Go compiled or interpreted?](https://isitcompiled.com/go.html): AOT native machine code + embedded GC runtime. No JIT. PGO supported.
 - [Is Swift compiled or interpreted?](https://isitcompiled.com/swift.html): AOT native machine code (swiftc + SIL/LLVM). No JIT in prod (ARC).
-- [Is Mojo compiled or interpreted?](https://isitcompiled.com/mojo.html): AOT native CPU/GPU code via MLIR + LLVM. AOT default; JIT for scripts.
-- [Is Haskell compiled or interpreted?](https://isitcompiled.com/haskell.html): AOT native machine code (GHC + RTS). No JIT (GHCi bytecode REPL).
-- [Is OCaml compiled or interpreted?](https://isitcompiled.com/ocaml.html): AOT native (ocamlopt) or bytecode (ocamlc). No JIT.
-- [Is COBOL compiled or interpreted?](https://isitcompiled.com/cobol.html): AOT native mainframe / C-backed machine code. No JIT.
-- [Is Dart compiled or interpreted?](https://isitcompiled.com/dart.html): AOT native (prod) / Dart VM JIT (dev) / JS & Wasm. Both: JIT in dev, AOT in prod.
+- [Is Mojo compiled or interpreted?](https://isitcompiled.com/languages.html#mojo): AOT native CPU/GPU code via MLIR + LLVM. AOT default; JIT for scripts.
+- [Is Haskell compiled or interpreted?](https://isitcompiled.com/languages.html#haskell): AOT native machine code (GHC + RTS). No JIT (GHCi bytecode REPL).
+- [Is OCaml compiled or interpreted?](https://isitcompiled.com/languages.html#ocaml): AOT native (ocamlopt) or bytecode (ocamlc). No JIT.
+- [Is COBOL compiled or interpreted?](https://isitcompiled.com/languages.html#cobol): AOT native mainframe / C-backed machine code. No JIT.
+- [Is Dart compiled or interpreted?](https://isitcompiled.com/languages.html#dart): AOT native (prod) / Dart VM JIT (dev) / JS & Wasm. Both: JIT in dev, AOT in prod.
 - [Is Java compiled or interpreted?](https://isitcompiled.com/java.html): Bytecode on the JVM (or GraalVM Native Image). Yes, two-tier C1/C2 JIT.
 - [Is C# compiled or interpreted?](https://isitcompiled.com/csharp.html): IL on .NET CLR (or NativeAOT machine code). Yes, tiered RyuJIT + AOT option.
 - [Is Kotlin compiled or interpreted?](https://isitcompiled.com/kotlin.html): JVM bytecode, Kotlin/Native (LLVM), JS, Wasm. JVM: yes; Native: AOT.
-- [Is Scala compiled or interpreted?](https://isitcompiled.com/scala.html): JVM bytecode, Scala Native (LLVM), or Scala.js. JVM: yes; Native: AOT.
-- [Is Elixir compiled or interpreted?](https://isitcompiled.com/elixir.html): BEAM bytecode (.beam) on Erlang BEAM VM. Yes, load-time BeamAsm JIT.
-- [Is Julia compiled or interpreted?](https://isitcompiled.com/julia.html): Type-specialized native code via LLVM. Yes, LLVM JIT on first call.
+- [Is Scala compiled or interpreted?](https://isitcompiled.com/languages.html#scala): JVM bytecode, Scala Native (LLVM), or Scala.js. JVM: yes; Native: AOT.
+- [Is Elixir compiled or interpreted?](https://isitcompiled.com/languages.html#elixir): BEAM bytecode (.beam) on Erlang BEAM VM. Yes, load-time BeamAsm JIT.
+- [Is Julia compiled or interpreted?](https://isitcompiled.com/languages.html#julia): Type-specialized native code via LLVM. Yes, LLVM JIT on first call.
 - [Is JavaScript compiled or interpreted?](https://isitcompiled.com/javascript.html): Bytecode + multi-tier JIT inside JS engine. V8/JSC/SpiderMonkey: yes. QuickJS: no.
 - [Is TypeScript compiled or interpreted?](https://isitcompiled.com/typescript.html): Compiled to JS (types erased), then JS engine. V8/JSC: yes.
-- [Is WebAssembly compiled or interpreted?](https://isitcompiled.com/webassembly.html): Portable binary bytecode (.wasm) -> native code. Streaming JIT or AOT in host.
+- [Is WebAssembly compiled or interpreted?](https://isitcompiled.com/languages.html#webassembly): Portable binary bytecode (.wasm) -> native code. Streaming JIT or AOT in host.
 - [Is Python compiled or interpreted?](https://isitcompiled.com/python.html): Bytecode (.pyc) on CPython VM (or PyPy). CPython: no default JIT. PyPy: yes.
 - [Is Ruby compiled or interpreted?](https://isitcompiled.com/ruby.html): YARV bytecode on CRuby VM. Optional (YJIT / TruffleRuby).
 - [Is PHP compiled or interpreted?](https://isitcompiled.com/php.html): Zend Engine opcodes (cached by OPcache). Optional (PHP 8 tracing/fn JIT).
 - [Is Lua compiled or interpreted?](https://isitcompiled.com/lua.html): Register-based bytecode on tiny VM. Standard Lua: no. LuaJIT: yes.
-- [Is R compiled or interpreted?](https://isitcompiled.com/r.html): Bytecode on GNU R VM + C/Fortran libraries. Bytecode compiler on; no native JIT.
+- [Is R compiled or interpreted?](https://isitcompiled.com/languages.html#r): Bytecode on GNU R VM + C/Fortran libraries. Bytecode compiler on; no native JIT.
 - [Is Perl compiled or interpreted?](https://isitcompiled.com/perl.html): Compiled in-memory op tree (no saved bytecode). No JIT (Perl 5).
 - [Is SQL compiled or interpreted?](https://isitcompiled.com/sql.html): Optimized query plan, VDBE bytecode, or LLVM JIT. PostgreSQL 11+: LLVM JIT.
-- [Is Bash compiled or interpreted?](https://isitcompiled.com/bash.html): True command-by-command shell interpreter. No compiler, no JIT.
+- [Is Bash compiled or interpreted?](https://isitcompiled.com/languages.html#bash): True command-by-command shell interpreter. No compiler, no JIT.
 
 ## Author & related work
 - Adam Zachary Wasserman — https://adamzacharywasserman.com/ (ORCID 0009-0002-8865-6583, Wikidata Q140256458)
